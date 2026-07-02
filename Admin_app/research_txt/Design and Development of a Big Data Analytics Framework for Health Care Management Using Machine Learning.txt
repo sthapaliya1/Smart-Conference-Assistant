@@ -1,0 +1,936 @@
+--- Page 1 ---
+2025 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC) | 979-8-3315-6587-9/25/$31.00 ©2025 IEEE | DOI: 10.1109/ICAAIC64647.2025.11330503
+
+Proceedings of the 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC-2025)
+
+IEEE XPlore Part Number: CFP25BC3-ART; ISBN: 979-8-3315-6587-9
+
+Design and Development of a Big Data Analytics
+Framework for Health Care Management using
+Machine Learning
+
+Dr. K. Premalatha
+Associate Professor
+Department of Management
+Dr. SNS Rajalakshmi College of Arts
+and Science
+Coimbatore, Tamilnadu, India.
+skpremalatha@gmail.com
+
+Dr. M.Umamaheswari
+Associate Professor
+Department of Business Administration
+Dr. SNS Rajalakshmi College of Arts
+and Science
+Coimbatore, Tamilnadu, India.
+dr.umamaheswari.mn@gmail.com
+
+Abstract— Breast cancer is the second most frequent
+malignancy in women and the primary cause of death from
+metastases. Breast cancer typically originates in the lymph
+nodes. Early detection is very important for good treatment.
+Low level risk patients will avoid costly chemotherapy
+treatment, which is often reserved for high-risk cases because to
+long-term negative effects. Early identification and treatment
+have considerably increased survival rates. This research aims
+to improve breast cancer categorization and diagnosis by
+developing and implementing improved Convolutional Neural
+Network (CNN) techniques. Breast cancer detection is
+challenging owing to concerns with noise, color contrast, and
+accurate feature extraction. To address these challenges, the
+research introduces a novel CNN based framework that
+integrates several sophisticated techniques for enhanced
+efficiency. Experimental results reveal that the proposed model
+outperforms traditional methods in accuracy, specificity, Area
+under the curve (AUC), F1 score, and sensitivity. The findings
+demonstrates that the suggested framework can potentially
+transform cancer in breast classification methodologies, to aid
+in the early detection and diagnosis of cancer in breast patients.
+
+Keywords—Artificial Intelligence, Industries, Climate
+Change, Farmers, Agricultural, Economy.
+
+I. INTRODUCTION
+
+Cancer research was probably the significant research
+issue in medicine. Breast cancer is a heterogeneous
+malignancy that affects several types of cells across women.
+It was the second most often kind of female cancer patients.
+Metastatic disease is the most typical reason of death among
+women. It's thought that breast cancer is the primary reason
+of mortality in women because of the presence of Cells with
+cancer in breast tissue. [1] The breast has about 20 lobules,
+which are subsequently divided into smaller lobules. Lobular
+carcinoma was a kind of tumor that typically commences in
+the lobes in females. A duct is a thin channel that connects
+lobules. It's critical to diagnose breast cancer early for
+determining optimal treatment options based on risk levels
+(low or high), based on clinical study. Low-risk patients can
+avoid pricey chemotherapy; it's typically utilized for high-
+risk cancers of the breast and can have long-term negative
+effects. To decrease treatment expenses, proper
+
+Dr. R.K. Sudhamathi
+Associate Professor
+Department of Management Studies
+Dr. N.G.P. Institute of Technology
+Coimbatore, Tamilnadu, India.
+rksudhamathi@gmail.com
+
+Dr. D. Santhanakrishnan
+Associate Professor and Head
+Department of Commerce
+Ramakrishna College of Arts & Science
+Coimbatore, Tamilnadu, India.
+sk@srcas.ac.in
+
+Dr. S. Mohan
+Professor and Head
+Department of Management Studies
+Dr.N.G.P.Arts and Science College
+Coimbatore, Tamilnadu, India
+mohan@drmgpasc.ac.in
+
+Dr. V. Maheswari
+Assistant professor
+Department of Management
+Shiri Kumaran College of Arts and
+Science
+Coimbatore, Tamilnadu, India.
+maheskalai85@gmail.com
+
+categorization of two receptors and prognosis categories is
+needed to improve survival rates for patients with Breast
+cancer. Managing tools that discriminate between receptor
+and prognosis groups is crucial for making timely decisions
+with available treatment options. [2] There is a need to
+identify gene expression indicators to categorize BC into two
+forecasting categories: beneficial and negative. Many women
+acquire breast cancer examinations in advanced stages due to
+a lack of understanding about the disease.
+
+Early identification leads to greater survival rates for
+cancer in breast patients. Breast carcinoma is a tissue-based
+cancer that causes tumors in the breast. Obesity, hormone
+replacement therapy, alcohol intake, and age are all
+significant indicators of risk for breast cancer. Cancer cells
+can form in the milk ducts and lobules that feed them with
+milk. Advancements in therapy, early identification, and
+screening lead to much higher survival rates.
+
+Breast cancer is one of the greatest diverse and deadly
+illnesses in today's world, affecting the lives of many women.
+Several techniques are employed for detecting precise
+detection of cancer in breast. The conventional approach
+implements efficient image pre-processing techniques to
+provide databases that reduce the computing time required by
+neural networks and increase accuracy and classification
+rates. However, the validation data needs to be employed to
+tune the parameters and make adjustments to the networks are
+necessary.
+
+Therefore, the stacked-based ensemble ML strategy for
+estimating the life expectancy of cancer in breast patients
+with the aid of Convolution Neural Network (CNN) and RF
+is employed. Nevertheless, it still needs to be validated using
+other cancer in breast data sets. Hence, a network model
+based on heterogeneous Deep learning (DL) for precise
+multimodal data-based cancer in breast predictions is utilized
+to overthrow the issues mentioned above. However, this
+method frequently relies on a single method and might not
+deliver precise forecasts for case survival. As a consequence,
+this research proposed a feature extraction technique with a
+novel classification topology to overcome the aforesaid
+problems.
+
+979-8-33 15-6587-9/25/$3 1.00 ©2025 IEEE
+
+874
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+Proceedings of the 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC-2025)
+
+IEEE XPlore Part Number: CFP25BC3-ART; ISBN: 979-8-3315-6587-9
+
+II. AI BASED TECHNIQUES
+
+Machine learning allows algorithms to lear
+autonomously which then make them capable of predicting
+outcomes and decision making based on the data. This whole
+process entails training the algorithm using large datasets to
+understand the patterns and utilize them to make predictions
+about new datasets. [3] Traditional techniques for plant leaf
+disease diagnosis were a long process and less accurate and
+not widely available at all places. A few techniques from
+supervised and unsupervised briefly discussed below:
+
+Machine Learning
+
+Unsupervised
+
+Fig. 1. Block diagram of ML types
+
+Supervised Learning: In this approach, the dataset is labeled,
+which means the algorithm effectively recognizes the features
+and makes predictions accordingly. [4]
+
+a) Support Vector Machines: SVM is an impressive
+algorithm of machine learning technique and is largely
+utilized for regression tasks and classification tasks. The main
+goal of the SVM is to detect the optimal hyperplane (It is
+decision boundaries effectively discrete data points of distinct
+classes in feature space). SVM can be performed slowly if the
+data is large in size, which affects the performance, and SVM
+cannot handle noisy and overlapping data, which also impacts
+the outcome [8].
+
+b) Random Forest: The RF technique is the collective
+learning method that associates prediction with various
+decision trees to make prediction better. And also have the
+capability to recognize a substantial portion of a dataset. How
+data is processed illustrates how it flows from top to bottom,
+while data is always chosen randomly, which is contained in
+smaller sets. Various subsets of the input features and dataset
+are utilized to train every tree in the forest. The algorithm
+makes an end prediction by aggregating the final prediction of
+all the trees in the forest. Because of this prediction,
+sometimes it suffers from an overfitting problem. RF can be
+computationally intensive, especially with large datasets.
+There may be a large number of decision tree present in the
+random forest classifier. Every individual tree receives the
+extracted feature vector, which finally moves towards the
+development of a decision tree [9].
+
+c) K-Nearest Neighbors (KNN): It is a kind of learning that
+is supervised, meaning that it needs labeled data for training.
+The accuracy of the prediction really can vary based on how
+close data points are to each other. This algorithm is utilized
+for both regression and also classification use cases due to the
+simplicity of the algorithm. Sometimes, algorithm
+performance is disturbed due to the selection of K and the
+metric of distance [10].
+
+d) Artificial Neural Network (ANN): ANN replicates the
+brain of a human. Data is processed in a similar way in the
+computer system. As brain neurons connect to each other to
+understand patterns in a better way and also gain knowledge
+from each data, and then according to all the learning, it
+
+generates predictions. Similarly, ANN works with neurons
+that are connected with each other. ANN neurons receive and
+process all the information from the adjacent neurons before
+transmitting it to the other neurons. It takes a longer time to
+process because its generic layer structure makes it difficult to
+understand how the classification is performed [12].
+
+Unsupervised Learning: In this approach, Data is not labeled
+because of the unknown dataset the main focus of this
+approach is to find patterns and relationships with any existing
+help. The types of unsupervised learnings are
+
+a) Clustering: This is a technique that forms a grouping of
+unlabeled data on the basis of resemblances or differences.
+
+b) Association rules: This type of unsupervised learning
+technique utilizes rule-based learning to uncover rules that
+explain a big part of the given data. It performs by discovering
+relationships between various instances in a given dataset.
+
+c) Dimensionality reduction: It concentrates on saving
+important information from the dataset and decreasing the
+number of data inputs to a further extent.
+
+Deep learning is a subset of ML technique that applies
+multiple hidden layered neural networks that help to resolve
+both regression and classification issues. For deep neural
+networks created for diseased plant leaf applications to be
+accurate and better, a proper and detailed analysis of deep
+learning methods and a realistic examination are important.
+Nowadays advanced techniques generates high-level input
+data, these techniques expand the accuracy of plant disease
+predictions.
+
+II]. RELATED WORKS
+
+Naji et al. [4] employed ML techniques to enhance breast
+cancer identification and prediction. The Wisconsin
+Diagnostic Cancer in breast dataset, processed using five
+algorithms, showed SVM's_ best accuracy (97.2%),
+demonstrating the impending of ML in improving healthcare
+outcomes.
+
+Gopal et al. [5] described a system that achieves excellent
+precision, recall, F-Measure, and accuracy rates for early
+breast cancer diagnosis utilizing IoT devices and ML
+algorithms. When it involves error rates, the MLP predictor
+operates better than LR and RF, as shown by the results,
+which could indicate to its usefulness in enhancing cancer in
+breast early detection and prediction.
+
+Dar et al. [6] employed a variety of imaging techniques and
+Al strategies to objectively evaluate cancer in breast detection
+strategies. The study emphasizes the potential of DL for
+clinical applications and real-world validations, but
+acknowledges limitations such as the need for more research
+and potential biases.
+
+To intelligently predict and stage breast malignancy, in
+Siddiqui et al. [7] offered IPBCS-DL, a cloud-based strategy
+for the IOMT. The model gains outstanding accuracies of
+98.86% and 97.81% during the validation and training phases
+by extracting features from image data through the use of DL
+techniques. It is noteworthy that it achieves 99.69%, 99.32%,
+98.96%, and 99.32% accuracy rates for different forms of
+cancer in breast. The IPBCS-DL approach, despite challenges
+like generalization and real-world integration, has the
+
+979-8-33 15-6587-9/25/$3 1.00 ©2025 IEEE 875
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+Proceedings of the 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC-2025)
+
+IEEE XPlore Part Number: CFP25BC3-ART; ISBN: 979-8-3315-6587-9
+
+potential to enhance breast cancer detection accuracy and
+potentially reduce death rates.
+
+Priyanka [8] focused on identifying breast cancer based on
+image data using CNNs, a DL technology, for better early
+detection. CNNs outperform conventional ML methods in
+capturing important information from photos, but face
+challenges like heterogeneous datasets and processing
+requirements.
+
+Rautela et al. [9] gave a detailed analysis of cancer in breast
+detection strategies with an emphasis on the prospective
+advantages and limitations of DL for improved diagnosis.
+This study explores breast cancer research, assessing
+performance indicators, datasets, and approaches, seeking to
+offer a thorough overview, stimulate novel investigations,
+and showcase the promise of Deep Learning.
+
+Abunasser et al. [10] introduced a DL model (BCCNN) that
+beat fine-tuned pre-trained algorithms with an Fl-score
+accuracy of 98.28% when used to classify breast cancer using
+MRI data. Gathering and improving the dataset significantly
+improved detection. The 400 X MRI resolution yielded the
+finest findings. The approach has the potential to improve
+breast cancer diagnosis accuracy, but it has to be validated on
+larger datasets before it can be widely used.
+
+Mohamed et al. [11] proposed a deep learning-based
+technique for identifying cancer in breast tissue using biopsy
+microscopy pictures. To increase accuracy, the impacts of
+different data preparation approaches are investigated,
+including combined learning. Resnet101's accuracy increases
+to 92.5% with data enrichment, segmentation, and ensemble
+learning, but limitations include computing resources and
+dataset reliance, necessitating more validation and
+investigation.
+
+Jadoon et al. [12] proposed a heterogeneity DL network
+strategy for precise multimodal data-based breast cancer
+predictions, aiming to improve patient survival predictions by
+utilizing diverse stacking methods.
+
+H. Chen et al. [13] have presented breast cancer as a hybrid
+data processing strategy and used ML to build a cancer in
+breast auxiliary diagnosis strategy that was more precise and
+efficient. Secondary feature selection using character
+removal in mutual information filtering improves ML-based
+breast cancer testing accuracy, dependability, and utility,
+requiring further study and clinical application.
+
+Majumdar et al. [14] evolved a strategy employing the
+Gamma function, involving breast histopathology imaging
+data. Since it employs adaptive precedence based on the
+assurance score of the classifiers for each illustration to be
+predict, this rank-based combination achieves superior than
+typical assembly procedure.
+
+IV. BREAST CANCER DISEASE DETECTION PROCESS
+
+Figure 2 shows a general architecture/ process of detecting
+disease and also classifying them. The process has two phases:
+training and testing. Before entering into the training phase,
+
+image dataset is split in three i.e., training data (which is the
+biggest chunk of all three), validation data and test data.
+
+Training phase: This phase begins with collecting images
+of a particular area of the plant like leaves, stems, branches,
+etc. Images are sometimes not appropriate for the training, to
+correct different misrepresentations, decrease the noise from
+the image, improve the blurriness from the image, correction
+of grey level. The process of segmentation separates the
+important area from the background and recognizes more than
+one diseased or infected part of the plant leaf for training.
+After segmentation process, feature vectors of the important
+area are extracted from the segmented data utilized to training
+the classifier from better accuracy.
+
+Testing phase: In this phase, new test data of plant leaf
+images passes through complete flow including data
+preprocessing, data segmentation, feature extraction and
+others. After training classifier easily identifies the infected
+part of the given test image sample.
+
+Data acquisition: Data acquisition is very crucial for the
+better accuracy of the model because it depends on the quality
+of image data samples. Image quality depends on the type of
+camera and its positioning. People capture pictures through
+digital high-resolution cameras and android cameras.
+
+Data pre-processing: This is a distortion and noise-
+removing process that makes further processing easier.
+General pre-processing techniques are cropping, image
+enhancement, conversion of color space, etc. The
+functionality of the process always differs because it also
+depends on image quality.
+
+Data segmentation: The data segmentation process
+eliminates the noisy data that are irrelevant or inconsistent
+with the rest of the information [11]. The main characteristics
+or features of segmented images considerably enhance the
+identification process of plant leaf disease and allow the
+accurate differentiation between diseased and healthy plant
+leaves.
+
+Feature Extraction: This process differentiates one
+specific region of the image from the rest of the image. This
+process always comes before the classification process,
+examines the object, and then assigns class labels precisely. It
+works around color, texture, and shape for better identification
+and recognition [12]. This process is very important because
+the classification process of the plant leaf disease is
+immensely dependent on feature extraction.
+
+Classification: The classification process is based on the
+identification and recognition of plant leaf disease. It starts by
+taking images from a training set that are employed to train
+the classifier, and then this trained classifier recognizes the
+images from the test dataset. The main aim of the classifier is
+to identify unhealthy leaves. [13]
+
+.
+
+nee |
+
+Data Segmentation
+
+——
+
+Feature extraction }
+
+:
+
+Classification ]
+
+Fig. 2. Architecture of Classification process
+
+979-8-33 15-6587-9/25/$3 1.00 ©2025 IEEE 876
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+Proceedings of the 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC-2025)
+IEEE XPlore Part Number: CFP25BC3-ART; ISBN: 979-8-3315-6587-9
+
+V. PROPOSED RESEARCH WORK
+
+The depth and breadth of CNN capabilities are controlled
+when the accuracy of predictions is great. Firstly, the input
+breast image is pre-processed using a Weiner filter to enhance
+color contrast and remove noises to prevent edges. The pre-
+processed image is segmented into patches with the support
+of the Fuzzy C-Means approach due to its larger size thereby
+resulting in reduced training time. All essential features from
+the segmented patch images get efficiently removed assisted
+by the Gray Level Co-occurrence Matrix (GLCM) extraction
+of the feature approach. Finally, the Artificial Bee Colony
+(ABC) Optimized CNN technique is engaged to attain more
+accurate prediction, which results in early diagnosis of
+patients. The overall framework is simulated using
+MATLAB shows the efficacy of the proposed classification
+approach and outperforms well in prediction.
+
+As one of the generally common diseases affecting women,
+breast cancer carries a significant risk of death and causes
+great agony. Consequently, the fundamental strategy for
+treating this illness continues to be rapid evaluation of breast
+malignancy.
+
+Preprocessing reduces noise, improves image characteristics,
+partitions images for accurate localization, and extracts data
+for feature extraction, aiding in precise diagnosis and
+treatment of breast cancer cases.
+
+Mean filters replace linear filters in image denoising, while
+Wiener filter reduces drawbacks. K-means approach for
+image segmentation, but weaker discriminative power limits
+its use. Thus, it is preferred to use the Fuzzy C-means (FCM)
+approach to segment the image to achieve more accurate
+results. Many researchers recommend Independent
+Component Analysis (ICA), one of the important approaches,
+to overcome all these challenges because it performs
+optimally in efficiently extracting the ideal independent
+image features from the collection of vectors.
+
+GLCM, a unique approach, is introduced to extract features
+from breast cancer stages, overcoming computational cost
+limitations, and classification using various methods. One of
+the bio-inspired algorithms is particle swarm optimization
+(PSO), it appears for the best option inside the issue's domain
+straight forwardly. Therefore, a unique ABC-optimized CNN
+is used in this approach to accurately detection the presence
+of breast malignancy as illustrated in Figure 3.
+
+PRE-
+PROCESSING
+WIENER FILTER
+
+INPUT
+MANAGEMENT
+
+OUTPUT
+
+SEGMENTATION
+FCM
+
+CNN
+CLASSIFICATION
+
+GLCM FEATURE
+EXTRACTION
+
+ABC
+OPTIMIZATION
+
+Fig. 3. Proposed System Framework
+
+PREPROCESSING BY WIENER FILTER
+
+Initially, the image captured is of low quality with disturbance,
+which requires proper preprocessing to further process. The
+proposed work utilizes a wiener filter to filter noise, aiming to
+create an ideal estimate of the original image by imposing a
+smallest squared average error restriction. An ideal filter is a
+wiener filter. Wiener filtering reduces MSE by utilizing noise
+smoothing and inverse filtering, allowing for accurate
+estimation of unknown signals, thereby eliminating obscuring
+and noise. Wiener filtering is a method that minimizes chaotic
+components to effectively redesign the initial signal, ensuring
+accurate estimation of the original image. Radiologist
+proposes a wiener filter to improve mammographic image
+visibility, minimizing mean squared error and handling noise
+and degrading function, using Fuzzy C-Mean method for
+precise analysis.
+
+SEGMENTATION BY FUZZY C-MEAN
+
+According to the fuzzy rule, a pixel's membership values for
+each cluster added together must equal 1. It is more likely for
+a pixel to belong to a cluster if the membership value is larger.
+By minimizing an objective function represented in the below
+equation, the FCM clustering is produced: Where m is a
+parameter greater than | that controls the degree of fuzziness.
+
+vw sve mu 2
+Im = ict jt Uy x; - Cll ,l<m<o
+
+Using equation (2), it is possible to determine the centroid of
+kth cluster:
+
+n m
+_ Maza BixPi
+
+Vk = yn ,m
+i=1 ik
+
+With the help of equation (3), the fuzzy membership table is
+calculated.
+
+1
+Mik = Z
+we [Pim VEL m2
+
+_1(_.,)
+1=1 po
+
+Color image clustering in the RGB color space has been added
+to this technique. Consequently, equation (1)'s computation
+for Euclidean distance between pi and vkis adjusted in
+equation (4) to include RGB colors:
+
+[pi — Vel = di=1 Pir — Ver)? + (Dig — Vee)? + (Dis — Veo)?
+
+The segmented output by the FCM approach is further
+processed for the extraction of all essential features. In this
+work, the GLCM feature extraction approach is used, which
+is discussed in the following section Fig 4.
+
+979-8-33 15-6587-9/25/$3 1.00 ©2025 IEEE 877
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+Proceedings of the 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC-2025)
+
+IEEE XPlore Part Number: CFP25BC3-ART; ISBN: 979-8-3315-6587-9
+
+Image
+
+Customize Parameters
+
+Calculate cluster
+centroid
+
+Calculate Cluster Membership
+Values
+
+Compute Objective Function
+Defuzzification and Clustering
+
+Fig. 4. Flowcharts for FCM
+
+FEATURE EXTRACTION BY GLCM
+
+Statistical texture features are extracted in this study using
+initial-order mathematical and a second-order texture GLCM.
+Only the initial three features, skewness, standard deviation,
+and mean, and the second five features, energy, contrast,
+entropy, homogeneity, and correlation are computed. Energy
+measures image smoothness, while contrast measurement
+captures local level differences, with low contrast images
+having low values and high contrast images having high
+values. GLCM's homogeneity degree is used to equally
+disperse the elements. Its range is from 0 to 1. For diagonal
+GLCM Homogeneity equals 1. Uncertain behavior is
+measured by entropy. The proposed work uses an
+optimization approach alongside CNN _ for accurate
+classification of cancer types or tumor groups.
+
+ABC OPTIMIZED CNN
+
+CNNs, including ResNet, DenseNet, and VGG, are powerful
+image recognition models with distinct benefits for processing
+and feature extraction from image data. CNNs methods
+analyze the input data, create the feature maps, then compress
+them using the pooling layer to increase the computational
+accuracy and feature representation. The output layer assigns
+class labels, which increase decision making and prediction
+skills. CNNs perform exceptionally good in image-based
+classification works due to the combination of convolution,
+pooling, and classification layers, which results in excellent
+accuracy. This makes CNNs an important tool in a wide range
+of applications, such as healthcare prediction, FLP, and object
+recognition. Figure 5 explains a CNN architecture based on
+LeNet5.
+
+Pooling
+
+Pooling Feature maps Feature maps
+
+Feature maps Feature maps
+
+iain
+
+| Full Full Full
+Convolutions Pooling connection connection connection
+
+Convolutions Pooling
+
+Fig. 5. CNN structure based on LeNet-5
+
+ABC method serves a main role in improve the robustness of
+breast cancer categorization. By imitating bee foraging
+behavior, ABC methods perfectly utilize the feature space,
+maximizing the selection of perfect key qualities for good
+classification. This versatility guarantees that the model can
+manage the intricacies and unpredictability present in breast
+cancer data, hence boosting its capacity to discern between
+malignant and benign instances. The ABC methods help to
+reduce the classification false by repeatedly improving the
+model, resulting in more reliable diagnostic results and better-
+informed treatment options for patients.
+
+Initialization
+
+Employed Bee Step
+
+Onlooker Bee Step
+
+Scout Bee Step
+
+Final Best Solution
+
+Fig. 6. Artificial bee colony (ABC) algorithm flow chart
+
+ABC optimization uses its capacity to optimize CNN
+parameters to enhance the accuracy of classification using
+medical imaging data, showing effective prediction skills for
+breast cancer. By use of repeated optimization, ABC enhances
+the performance of the CNN model, so permitting accurate
+prediction and highly reliable and effective early diagnosis of
+breast cancer patients.
+
+VI. RESULTS ANALYSIS
+
+Mammograms are acquired using the findings of the
+methodology's validation, which is done in MATLAB. Of the
+683 records that make up the data set, 65% are used for
+training and 35% are used for testing. Since there are 444
+records involved in the training process, there are 239 records
+involved in the testing process. In the training data set,
+approximately 184 records are malignant and 260 records are
+harmless; in the testing data set, 55 records are malignant and
+184 recordings are relatively harmless. Images are divided
+into categories based on nodule growth, with malignant
+conditions being those with more nodules and benign
+conditions being those with fewer nodules.
+
+The Wiener filter effectively preserves edge information
+during noise reduction despite the input image's noise
+contamination as shown in Figure 7.
+
+979-8-33 15-6587-9/25/$3 1.00 ©2025 IEEE 878
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+Proceedings of the 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC-2025)
+
+IEEE XPlore Part Number: CFP25BC3-ART; ISBN: 979-8-3315-6587-9
+
+ORIGINAL IMAGE BLURRED IMAGE FILTERED IMAGE
+
+Ad bd Li
+
+Fig. 7. Filtered Output
+
+The Wiener filter creates better visual quality about the
+intricacies of the input image as compared to traditional filters
+and it also preserves minor features throughout the image.
+The FCM segmentation process enhances breast cancer
+identification by accurately measuring correspondence
+between object pairings in the diseased area. The FCM
+locates sparse and dense areas, revealing relationships and
+general distribution patterns among picture characteristics as
+shown in Figure 8.
+
+"ay
+
+Fig. 8. Segmented Output
+
+Energy, correlation, homogeneity, entropy, and contrast
+properties are extracted from the segmented picture using the
+GLCM approach that has been used. Figure 9 depicts the
+classification output.
+
+Fig. 9. Classification output
+
+The retrieved features and training data are compared
+using ABC optimized CNN classifier. The resulting feature
+is compared to the trained data and if it does, the CNN
+classifier records the trained data.
+
+Comparison of Performance Metrices
+
+ACCURACY SPECIFICITY SENSITIVITY
+
+sANN =CNN sABCCNN
+Fig. 10. Comparison of performance matrices
+
+The comparison of several classifiers including Artificial
+Neural Networks (ANN), CNN, and ABC CNN is shown in
+Figure 10. A variety of performance criteria, including
+accuracy, specificity, and sensitivity are used in the
+comparison showing the proposed work performs better in
+contrast to other similar approaches.
+
+The metrics that are presented below are used to evaluate
+the model performance are standard evaluation metrics that
+are used in classification tasks in neural networks and
+machine learning in general. The following pointers will be
+useful to understand the performance metrics:
+
+True Positives (TP): the values that are predicted to be
+true and are actually true
+
+True Negatives (TN): values that are predicted to be false
+and are actually false
+
+False Positives (FP): values which are predicted to be true
+but are actually false
+
+False Negatives (FN): that were true but predicted to be
+false
+
+Accuracy is,
+(TP +TN)
+TP+TN+FP+FN
+
+Precision:
+
+To shows correct model, the exact outputs are classified.
+It can be expressed as in below equation,
+
+TP
+TP +FP
+Recall:
+
+True Positive is detected exactly in this model. This is
+represents in the below equation,
+
+TP
+TP+FN
+Fl-score:
+
+The harmonic mean of precision and recall is evaluated.
+This is represents in the below equation,
+
+Precision * Recall
+xX ———
+Precision + Recall
+
+979-8-33 15-6587-9/25/$3 1.00 ©2025 IEEE 879
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+Proceedings of the 4th International Conference on Applied Artificial Intelligence and Computing (ICAAIC-2025)
+
+IEEE XPlore Part Number: CFP25BC3-ART; ISBN: 979-8-3315-6587-9
+
+Actual values
+
+1 0
+
+TP FP
+Predicted
+
+values
+
+0 FN TN
+
+Fig. 11. Block diagram for confusion matrix
+
+The performance of the suggested system has been
+thoroughly examined in this section, with a variety of
+measures used to evaluate its efficacy.
+
+VII. CONCLUSIONS
+
+The research work explains the investigation of breast
+cancer prediction using deep learning methods highlights the
+involvement of transformative advancements in medical
+diagnostics. Future research might incorporate more imaging
+modalities, clinical features, and larger datasets in order to
+increase prediction accuracy and expand the application of
+early diagnosis and intervention strategies. It provides a firm
+foundation for future advancements in breast cancer diagnosis
+and therapy. To denoise and increase the quality of the
+pictures, this research combines the Wiener filter and the
+Cascaded fuzzy C-means (FCM) technique for segmentation.
+The Gray Level Co-occurrence Matrix (GLCM) is then
+utilized to extract features, followed by the specific ABC-
+CNN approach for classification. Improving _ the
+computational efficiency of the model to shorten processing
+times might be advantageous for future applications. It could
+entail investigating parallel processing methods and refining
+the DL architecture. Furthermore, including clinical features
+like age and family history in addition to a variety of methods
+for imaging such as ultrasonography and MRI might improve
+the dataset's accuracy in predicting illness.
+
+[1]
+
+[2]
+
+[3]
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+
+[9]
+
+[10]
+
+[11]
+
+[12]
+
+[13]
+
+[14]
+
+REFERENCES
+
+M. Sivaraman, P. Kumar, and P. Sivakumar, "Data mining approaches
+in healthcare industry," in Proc. 5th Int. Conf. Inventive Research in
+Computing Applications (ICIRCA), 2023, pp. 1019-1025.
+
+R. Sivakumar, V. B. Kirubanand, and et al "Building smarter systems
+with advanced computational techniques," in Proc. 2025 Int. Conf.
+Inventive Computation Technologies (ICICT), 2025, pp. 772-777.
+
+K. K. Karthick, V. Ganesan, R. Sivakumar, M. Sivaraman, A. K.
+Natarajan, and A. S. Shahina, "A computing assisted test method in
+healthcare industry using artificial intelligence," in Proc. 2025 Int.
+Conf. Frontier Technologies and Solutions (ICFTS), 2025, pp. 1-6.
+
+M. A. Naji, S. El Filali, and et al, "Machine learning algorithms for
+breast cancer prediction and diagnosis," Procedia Computer Science,
+vol. 191, pp. 487-492, 2021.
+
+V. N. Gopal, F. Al-Turjman, R. Kumar, L. Anand, and M. Rajesh,
+"Feature selection and classification in breast cancer prediction using
+IoT and machine learning," Measurement, vol. 178, p. 109442, 2021.
+
+R. A. Dar, M. Rasool, and A. Assad, "Breast cancer detection using
+deep learning: Datasets, methods, and challenges ahead," Computers
+in Biology and Medicine, vol. 149, p. 106073, 2022.
+
+S. Y. Siddiqui, A. Haider, and et al "IoMT cloud-based intelligent
+prediction of breast cancer stages empowered with deep learning,"
+IEEE Access, vol. 9, pp. 146478-146491, 2021.
+
+K. S. Priyanka, "A review paper on breast cancer detection using deep
+learning," in IOP Conf. Ser.: Mater. Sci. Eng., vol. 1022, no. 1, p.
+012071, 2021.
+
+K. Rautela, D. Kumar, and V. Kumar, "A systematic review on breast
+cancer detection using deep learning techniques," Archives of
+Computational Methods in Engineering, vol. 29, no. 7, pp. 4599-4629,
+2022.
+
+B.S. Abunasser, M. R. J. Al-Hiealy, I. S. Zaqout, and S. S. Abu-Naser,
+"Convolution neural network for breast cancer detection and
+classification using deep learning," Asian Pacific Journal of Cancer
+Prevention, vol. 24, no. 2, pp. 531-538, 2023.
+
+A. Mohamed, E. Amer, N. Eldin, M. Hossam, N. Elmasry, and G. T.
+Adnan, "The impact of data processing and ensemble on breast cancer
+detection using deep learning," Journal of Computing and
+Communication, vol. 1, no. 1, pp. 27-37, 2022.
+
+E. K. Jadoon, F. G. Khan, S. Shah, A. Khan, and M. Elaffendi, "Deep
+learning-based multi-modal ensemble classification approach for
+human breast cancer prognosis," IEEE Access, 2023.
+
+H. Chen, K. Mei, Y. Zhou, N. Wang, and G. Cai, "Auxiliary diagnosis
+of breast cancer based on machine learning and hybrid strategy," IEEE
+Access, 2023.
+
+S. Majumdar, P. Pramanik, and R. Sarkar, "Gamma function based
+ensemble of CNN models for breast cancer detection in histopathology
+images," Expert Systems with Applications, vol. 213, p. 119022, 2023.
+
+979-8-33 15-6587-9/25/$3 1.00 ©2025 IEEE 880
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.

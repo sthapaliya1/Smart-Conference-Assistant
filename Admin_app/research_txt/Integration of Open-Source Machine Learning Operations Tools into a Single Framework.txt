@@ -1,0 +1,621 @@
+--- Page 1 ---
+2023 International Conference on Computing, Communication, and Intelligent Systems (ICCCIS) | 979-8-3503-0611-8/23/531.00 ©2023 IEEE | DOI: 10.1109/ICCCIS60361.2023.10425558
+
+2023 International Conference on Computing, Communication, and Intelligent Systems (ICCCIS)
+
+Integration of Open-Source Machine Learning
+Operations Tools into a Single Framework
+
+T Vishwambari
+Department of Electronics and Communication Engineering
+Amrita School of Engineering, Bengaluru
+Amrita Vishwa Vidyapeetham, India
+
+Abstract— Machine learning lifecycle management is a cyclic
+process followed by most data science projects. It involves various
+steps, from understanding the business objectives to monitoring
+the model once deployed. Various open-source tools are present to
+maintain the accuracy of the deployed model by performing
+experiment tracking, model monitoring, feature storing, model
+registry, etc. Most open-source tools focus on completing a
+particular task at a time. Integrating all these tools into a single
+framework increases productivity and scalability. It reduces the
+cost for the organization. This paper provides a method to
+integrate open-source tools for model monitoring, feature storing,
+and machine learning experiment tracking operations into a single
+framework. All these tools are integrated into a single framework
+in MLflow. The results obtained for the integrated framework are
+coded in Python using Jupyter Notebook.
+
+Keywords—Machine learning operations, Experiment tracking,
+Model monitoring, Feature storing, Machine learning lifecycle
+
+I. INTRODUCTION
+
+Machine Learning Operations (MLOps) [1] is a cutting-edge
+field that has gained prominence in recent years as machine
+learning has become more widely used in a variety of
+businesses [2]. MLOps tackles the critical issues of scaling up,
+administering, and maintaining machine learning models [3] in
+production environments. It integrates machine learning,
+DevOps [4], and software engineering approaches [5] to
+provide an efficient and dependable process throughout the
+machine learning lifecycle. One of MLOps key goals is to
+provide a standardized pipeline that allows collaboration among
+data scientists, ML (Machine Learning) engineers [6]-[7], and
+other stakeholders participating in the machine learning
+lifecycle. MLOps supports model reliability, transparency, and
+traceability by creating best practices and utilizing version
+control systems, allowing for seamless cooperation among team
+members.
+
+MLOps strives to streamline model creation, automate
+deployment processes, ensure model performance and stability,
+and facilitate collaboration between data scientists and IT
+operations teams by incorporating best practices, techniques,
+and technologies [8]-[9].
+
+Scalability and resource management are some of the
+challenges that MLOps addresses [10]. It also helps models to
+scale effectively and handle growing workloads using
+containerization technology and cloud computing platforms.
+Organizations can use these technologies to dynamically assign
+resources, assuring optimal performance and cost-effectiveness
+[11].
+
+This paper's main contribution is integrating tools for model
+monitoring, feature storing, and experiment tracking operations
+of machine learning into a single framework that increases
+productivity and scalability. MLflow, Evidently AI, and
+
+ISBN: 979-8-3503-061 1-8/23/$3 1.00 ©2023 IEEE
+
+Sonali Agrawal
+Department of Electronics and Communication Engineering
+Amrita School of Engineering, Bengaluru
+Amrita Vishwa Vidyapeetham, India
+
+FEAST are chosen as tools for experiment tracking, model
+monitoring, and feature storing, respectively.
+
+The rest of the paper is organized as follows - Section II
+provides state of the art about the previous research in machine
+learning lifecycle. Section III discusses the different phases of
+the machine learning lifecycle once the model is deployed.
+Section IV focuses on the methodology that is followed to
+integrate open-source tools for various machine-learning
+operations into a single framework. Section V presents the
+results and discussions. Finally, section VI concludes this
+article.
+
+Il. STATE OF THE ART
+
+The governance, data, model cataloguing, and version tracking
+are the three main areas that the K2E framework focuses on to
+assist organizations in managing their machine learning
+projects efficiently. By offering a complete solution, this
+framework overcomes the difficulties in managing machine
+learning projects [12]. The framework emphasizes on
+governance by making sure that there are precise instructions
+and documentation for managing data and models. This keeps
+the organization's accountability and openness intact.
+Organizations can construct catalogues of their datasets and
+models using the framework. This streamlines the workflow by
+making it simpler to identify, retrieve, and reuse useful data and
+models. Version control and tracking are heavily emphasized in
+the framework, enabling professionals to follow updates to both
+data and models from development through deployment. It
+makes sure that the development of the project is well-recorded
+and comprehended.
+
+S. Das and S. Shiva et al. [13] describe an extended Machine
+Learning (ML) application lifecycle that tries to improve the
+standard ML development cycle. Particular attention is placed
+on interpretability, explainability, and security issues in this
+modified method. The many steps of this extended lifecycle
+include data collection and preprocessing, model building and
+training, deployment, continuing monitoring, and maintenance.
+This extended lifetime strongly emphasizes on comprehending
+and explaining how ML models make decisions, which is one
+of its most important components. It encourages openness and
+fosters stakeholder trust. To further protect against potential
+weaknesses like hostile attacks or unauthorized access to
+sensitive data, security safeguards are embedded throughout the
+entire system. Organizations may develop and deploy reliable,
+durable, and trustworthy machine learning applications by
+integrating explanation and security into the ML application
+lifecycle. By doing this, it is made sure that these applications
+not only adhere to moral principles and legal criteria but also to
+user expectations. This strategy is a thorough and innovative
+
+335
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+2023 International Conference on Computing, Communication, and Intelligent Systems (ICCCIS)
+
+method for creating and overseeing machine learning
+applications.
+
+A similar ensemble framework for feature selection is
+discussed in Das, Saikat et al. [14] to detect DDoS attacks.
+
+Various tools to perform model monitoring, feature storing,
+and experiment tracking are discussed in [15].
+
+Overall, the survey on the MLOps tool, provides in-depth
+information on the tools present to assist MLOps practices. It
+offers information on the characteristics, benefits, and potential
+drawbacks of various tools. The information in the paper makes
+it easier to integrate MLOps procedures into operations [16].
+
+M. M. John, H. H. Olsson, and J. Bosch et al. [17] discuss a
+complete technique for imposing MLOps practices in
+companies. MLOps is answerable for ensuring reliability and
+scalability in production centers. The paper discusses key
+components of MLOPS, including statistics management,
+vision improvement, implementation, tracking and governance.
+The paper aims to assist organizations in implementing MLOps
+process and obtain the best machine learning model.
+
+E. Kauhanen, J. K. Nurminen, T. Mikkonen and M.
+Pashkovskiy et al. [18] present a solution that improves the
+efficiency and efficacy of the continuous integration process by
+shortening test execution time while preserving test coverage.
+
+Ill. BACKGROUND
+
+This section explains the various steps involved in the machine
+learning life cycle after the model is deployed.
+
+A. Experiment Tracking
+
+Experiment tracking is a systematic procedure for carefully
+compiling and arranging vital data pertaining to machine
+learning studies. It entails keeping track of information like the
+hyperparameters used, the data preparation techniques utilized,
+the evaluation metrics employed, and other pertinent elements
+as the experiment progresses. Experiment tracking's major
+objective is to ensure that machine learning research adheres to
+fundamental concepts like accountability, transparency, and
+reproducibility. Researchers can duplicate their work, evaluate
+various strategies, and come to solid conclusions from their
+findings by keeping thorough records of their studies. This
+practice encourages knowledge sharing across the research
+community and helps to document the decision-making process
+as well as understand how different decisions affect a model's
+performance. In short, experiment tracking is a crucial
+procedure that promotes productive teamwork, preserves the
+research integrity, and advances machine learning.
+
+B. Model Monitoring
+
+Model monitoring is a continual process that monitors and
+evaluates machine learning models deployed in real-world
+situations to ensure they function well, remain dependable, and
+remain successful. This procedure entails carefully monitoring
+the model's behaviour and performance in actual circumstances,
+gathering essential data, and analyzing it to detect any
+deviations or problems that may develop over time. Model
+monitoring's primary goal is to spot issues like concept drift,
+where the distribution of the underlying data varies, or model
+degradation, where the model's performance deteriorates.
+Practitioners can proactively resolve these problems by
+routinely monitoring the model. It could entail updating the
+model's training set with new data or changing its parameters.
+
+Model monitoring ensures that the model continues to be
+accurate, valid, and in line with its intended objectives. It
+ensures that the deployed model continues to meet the relevant
+requirements and produces accurate forecasts or judgments in
+actual production settings. In the end, model monitoring is
+crucial for maintaining the dependability and efficacy of
+machine learning models over the course of their lifespans.
+
+C. Feature Storing
+
+Feature storing [19] is a technique for methodically gathering
+and keeping track of the input traits or qualities (also referred
+to as features) that are employed by machine learning models
+during their training and prediction phases. The predictions or
+classifications made by the model are built on top of these
+characteristics. The original form of these features is kept for
+future research and reference. The main goal of feature storing
+is guaranteeing traceability, reproducibility, and interpretability
+of the model's predictions. Researchers and practitioners can
+understand the elements that affect a particular prognosis or
+conclusion by keeping the input attributes. It makes it easier to
+examine and evaluate the significance and influence of
+elements on the model’s effectiveness. Additionally, feature
+storing helps with error analysis and model debugging. Access
+to stored features makes it easier to find potential reasons and
+fix faults with the model or the data if any problems with the
+model's predictions occur. Feature storing also facilitates
+continual model performance monitoring and assessment. By
+retaining the original features, practitioners can track the
+model's performance and behaviour over time, spot any changes
+or shifts in the input distribution, and take the appropriate steps
+to uphold or enhance the model's accuracy. The capacity to
+analyze and improve model predictions is ensured by feature
+storage, a crucial machine learning practice that preserves the
+input features utilized during model training and inference.
+Integrating machine learning open-source tools into a single
+framework involves combining various software tools and
+resources from the open-source community to create a unified
+and cohesive platform or environment. This integration aims to
+streamline the usage and interoperability of these tools,
+allowing users to leverage their collective functionalities
+seamlessly. By integrating open-source tools, developers and
+practitioners can harness the diverse capabilities of different
+software components, libraries, and frameworks, effectively
+combining their strengths to build more comprehensive and
+robust solutions. This unified framework enables easier
+collaboration, enhances productivity, and promotes innovation
+by providing a consolidated platform that combines the best
+features and functionalities from multiple open-source tools,
+facilitating efficient development and deployment processes.
+
+IV. METHODOLOGY
+
+Various open-source tools are present to perform experiment
+tracking, feature storing, and model monitoring. This section
+discusses and provides a comparison among open-source tools
+to perform the tasks.
+
+A. Experiment Tracking
+
+As mentioned earlier, experiment tracking keeps track of all the
+experiment-related results. The following tables in this section
+compare various open-source tools present to perform
+experiment tracking, model monitoring, and feature storing.
+
+336
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+2023 International Conference on Computing, Communication, and Intelligent Systems (ICCCIS)
+
+Table I compares three different open-source tools present for
+experiment tracking.
+
+B. Model Monitoring
+
+Model monitoring monitors the model and sees to it that the
+model has an acceptable accuracy level. Table II is a
+comparison table that compares open-source tools present for
+model monitoring.
+
+C. Feature Storing
+
+Feature storing captures and stores the input features used in
+machine learning models during the training and prediction
+processes. Table III is a comparison table that compares open-
+source tools present for feature storing.
+
+From the comparison Tables I, II, and III, it can be
+concluded why MLflow, Evidently AI, and FEAST are chosen
+as the tools for experiment tracking, model monitoring, and
+feature storing, respectively.
+
+MLflow [20] is a tool that manages the end-to-end machine
+learning lifecycle. It is widely used in experiment tracking. In
+the table view, the tool keeps track of each experiment run that
+is performed. Each experiment has a run name when the
+experiment was created, the duration taken for it to be executed,
+the source, and the model. The chart view helps compare runs
+based on the metrics and the parameters. The description,
+parameters, and associated metrics with any run and its artifacts
+can be obtained by clicking on the run. Each run has a run name
+and run ID.
+
+Evidently-AI [21] is a model monitoring tool that provides
+information about the drifts in data, target, and prediction. It
+provides a wide range of test presets and metric presets. A wide
+range of test suits are also offered by the tool. The tool also
+provides the flexibility to generate custom test suits and reports.
+
+It integrates with Prometheus and Grafana to generate
+interactive reports, schedule tests, and log results.
+
+FEAST [22] is an open-source feature-storing tool that keeps
+track of historical and live data. This feature-storing tool
+provides offline as well as online feature-storing capabilities.
+The offline feature store is used to generate the training data,
+whereas the online feature store is used to store the latest
+features.
+
+All these tools are integrated together into a single
+framework in MLflow. The features stored in FEAST are
+logged in as parameters in MLflow. Furthermore, the accuracy
+scores are also logged in as parameters. The reports obtained
+through Evidently AI are logged in as artifacts in MLflow. Fig
+1. represents the block diagram of the system.
+
+Experiment Tracking with ML Flow
+
+Model Monitoring with Evidently AI
+
+Feature Storing with FEAST
+
+Integrate all the tools together into ML
+Flow
+
+Fig. 1. System block diagram
+
+TABLE I
+COMPARISON AMONG EXPERIMENT TRACKING TOOLS LIKE MLFLOW, GUILD AI, and DVC STUDIO
+Tools Focus Integration with other tools Coding requirements Price
+ML Lifecycle Minimal change in the coding is required for
+MLflow Management Yes tracking Free
+Guild AI Experiment Limited No code change is required for basic Free
+Management tracking
+DVC Data Versioning Yes Minimal change in the coding is required for Free/Paid
+Studio tracking
+
+TABLE II
+COMPARISON AMONG VARIOUS MODEL MONITORING TOOLS LIKE EVIDENTLY, SELDON, QUALDO
+Tools Focus Integration with other tools Reports Price
+Evidently Model Three drift reports and three model
+oe Yes Free
+Al Monitoring performance reports
+Seldon Model Yes Advanced metrics, Request logging, Free for small-
+Core deployment Explainers, Outlier detectors scale projects
+Model Data Drifts, Data Quality Metrics, Data
+Qualdo Monitorin Yes Anomalies, Model failure Metrics, Alerts, Paid
+oniroring and Notifications, Advanced Visualization
+
+337
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+2023 International Conference on Computing, Communication, and Intelligent Systems (ICCCIS)
+
+TABLE III
+COMPARISON AMONG VARIOUS FEATURE STORE TOOLS LIKE HOPSWORKS, FEAST
+
+Tools Focus Integration with Other Tools UI/ Feature Computation Price
+Hopsworks Feature Store Yes Yes Paid
+FEAST Feature Store Yes No Free
+TABLE IV
+V. RESULTS AND DISCUSSIONS
+. . . METRIC RESULTS OBTAINED USING ML FLOW IN THE
+The results obtained for the integrated framework are coded in INTEGRATED FRAMEWORK
+Python using Jupyter Notebook. The results are obtained for the ;
+iris dataset. The dashboard provides information about the run Metric Value
+name, source, model, and when the run was created. It also MAE 0.026
+keeps track of all the runs in each experiment. Each experiment
+has a run name that provides information about the parameters R2_Score 0.956
+stored and when the run was created. Each run name has a run
+ID associated with it. The code uses the Decision Tree RMSE 0.162
+Classifier model with the number of random states equal to 10.
+. . Accuracy 0.974
+The random state is hence logged in as a parameter. The
+features stored in FEAST are also stored as parameters in this
+TABLE V
+
+run. The features are split into the predictors features and the
+target feature in FEAST.
+
+The iris data set has four features, namely, Sepal length,
+Sepal width, Petal length, and Petal width. These features are
+used to classify the iris flower into its respective species. Table
+IV provides the accuracy scores obtained for the Decision Tree
+Classifier model. The accuracy scores calculated are Mean
+Absolute Error (MAE), R square score, Root Mean Square
+Error (RMSE), and accuracy score. All these values are logged
+in as metrics in MLflow. Data quality reports, multi-class
+categorical drift reports, Dataset Drift reports, and classification
+preset reports are generated using Evidently-AI and are logged
+in as artifacts in MLflow.
+
+1 2 3
+
+MODEL QUALITY METRICS OBTAINED FROM CLASSIFICATION
+
+PRESET USING EVIDENTLY-AI IN THE INTEGRATED FRAMEWORK
+Reference Dataset Current Dataset
+Model Metrics (Iris dataset for (Iris dataset in
+model training) production
+Accuracy 0.026 0.167
+Precision 0.956 0.167
+Recall 0.162 1.0
+Fl 0.974 0.286
+4 5 6 7
+
+Petal Length (cm)
+
+Fig. 2. Multi-class categorical target drift report for current dataset (iris dataset in production)
+
+338
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+2023 International Conference on Computing, Communication, and Intelligent Systems (ICCCIS)
+
+count
+
+wn
+
+1 2 3 +
+
+target
+
+EEG,
+SDN eo
+N
+
+_
+
+oa
+~
+
+5
+
+Petal length (cm)
+
+Fig. 3. Multi-class categorical target drift report for reference dataset (iris dataset for model training)
+
+Table V provides the accuracy comparison the model
+acquires when using the training dataset (reference dataset) and
+the production dataset (current dataset) using Evidently AI.
+These values are a part of the multi-class categorical target drift
+report. The model acquired the respective accuracy values in
+Table V from the training or reference dataset. These values are
+compared with the production dataset or the real-time values,
+which help in predicting the model drift in determining the
+respective target or the iris flower class. The data quality report
+provides information about the feature statistics and feature
+behaviour. The multi-class categorical report includes
+information about the prediction of the target based on the
+behaviour of the features used for making predictions.
+
+Fig. 2. and Fig. 3 represent the multi-class categorical target
+drift for the current and the reference dataset for the petal length
+feature. The horizontal axis marks the feature for which the drift
+is being detected, while the vertical axis marks the number of
+flowers pertaining to each class in the dataset. The dataset drift
+report provides information about the drifts present in the
+datasets by comparing the data present in the reference and the
+production dataset.
+
+VI. CONCLUSION
+
+This paper explains a method for integrating open-source tools
+that perform experiment tracking, model monitoring, and
+machine learning feature-storing operations into a single
+framework. An integrated framework provides a streamlined
+workflow, improves collaboration, and increases productivity.
+It also allows centralized data management, making it easier for
+an organization to maintain information. Furthermore, it
+optimizes cost and resource utilization.
+
+In future, the integrated framework can be expanded or
+integrated with additional functionalities such as Feature
+Engineering, Data Versioning, and Model registry to
+accommodate growth and changing demands.
+
+REFERENCES
+
+[1] Sridhar Alla and Suman Kalyan Adari, “What Is MLOps?”, pages 79-124.
+
+Apress, Berkeley, CA, 2021.
+
+[2] Tabassam, A. I "MLOps: A Step Forward to Enterprise Machine
+
+Learning." arXiv preprint arXiv:2305.19298, 2023.
+
+[3] R. Ashmore, R. Calinescu, and C. Paterson, “Assuring the machine
+
+learning lifecycle: Desiderata, methods, and challenges,” ACM Computing
+
+Surveys, vol. 54, no. 5, 2019.
+
+[4] Azad, Nasreen, and Sami Hyrynsalmi. "DevOps critical success factors—
+
+A systematic literature review." Information and Software Technology:
+
+107150, 2023.
+
+[5] M. Testi et al., "MLOps: A Taxonomy and a Methodology," in IEEE
+
+Access, vol. 10, pp. 63606-63618, 2022.
+
+[6] F. Lanubile, S. Martinez-Fernandez and L. Quaranta, "Training future ML
+
+engineers: a project-based course on MLOps," in IEEE Software, doi:
+
+10.1109/MS.2023.3310768, 2023.
+
+[7] Shankar, Shreya, Rolando Garcia, Joseph M. Hellerstein, and Aditya G.
+
+Parameswaran. "Operationalizing machine learning: An interview study."
+
+arXiv preprint arXiv:2209.09125, 2022.
+
+[8] Makinen, S., Skogstrém, H., Laaksonen, E., & Mikkonen, T. (2021). Who
+
+Needs MLOps: What Data Scientists Seek to Accomplish and How Can
+
+MLOps Help? ArXiv. /abs/2103.08942, 2021.
+
+[9] Schlegel, Marius, and Kai-Uwe Sattler. "Management of machine learning
+lifecycle artifacts: A survey." ACM SIGMOD Record 51, no. 4, pp:18-35,
+2023.
+
+[10] D. Kreuzberger, N. Kiihl and S. Hirschl, "Machine Learning Operations
+(MLOps): Overview, Definition, and Architecture," in IEEE Access, vol.
+11, pp. 31866-31879, 2023.
+
+[11] Kumar, Deepak, and A. K. Sampath. "Orchestration of ML/AI models
+using MLOps/AJOps frameworks." AlOps Frameworks, June 19, 2022.
+
+[12] G. Zarate, R. Minion, J. Diaz-de-Arcaya and A. I. Torre-Bastida, "K2E:
+Building MLOps Environments for Governing Data and Models
+Catalogues while Tracking Versions," 2022 IEEE 19th International
+Conference on Software Architecture Companion (ICSA-C), Honolulu, HI,
+USA, 2022.
+
+[13] S. Das and S. Shiva, "Machine Learning application lifecycle augmented
+with explanation and security," 2021 IEEE 12th Annual Ubiquitous
+Computing, Electronics & Mobile Communication Conference
+(UEMCON), New York, NY, USA, 2021.
+
+[14] Das, Saikat, et al. "Empirical evaluation of the ensemble framework for
+feature selection in ddos attack." 2020 7th IEEE International Conference
+on Cyber Security and Cloud Computing (CSCloud)/2020 6th IEEE
+International Conference on Edge Computing and Scalable Cloud
+(EdgeCom). IEEE, 2020.
+
+[15] G. Symeonidis, E. Nerantzis, A. Kazakis and G. A. Papakostas, "MLOps
+- Definitions, Tools and Challenges," 2022 IEEE 12th Annual Computing
+
+339
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+2023 International Conference on Computing, Communication, and Intelligent Systems (ICCCIS)
+
+and Communication Workshop and Conference (CCWC), Las Vegas, NV,
+USA, 2022.
+
+16] Hewage, Nipuni, and Dulani Meedeniya. "Machine learning operations: A
+
+survey on MLOps tool support." arXiv preprint arXiv:2202.10169, 2022.
+
+17] M. M. John, H. H. Olsson and J. Bosch, "Towards MLOps: A Framework
+
+and Maturity Model," 2021 47th Euromicro Conference on Software
+
+Engineering and Advanced Applications (SEAA), Palermo, Italy, 2021.
+
+18] E. Kauhanen, J. K. Nurminen, T. Mikkonen and M. Pashkovskiy,
+
+"Regression Test Selection Tool for Python in Continuous Integration
+
+Process," 2021 IEEE International Conference on Software Analysis,
+
+Evolution and Reengineering (SANER), Honolulu, HI, USA, 2021.
+
+19] G. Cerar, B. Bertalani¢é, M. Mohoréié, M. Grobelnik and C. Fortuna,
+"Feature Management for Machine Learning Operation Pipelines in AI
+Native Networks," 2023 International Balkan Conference on
+Communications and Networking (BalkanCom), istanbul, Turkiye, pp:1-
+5, 2023.
+
+[20] MLflow documentation, “MLflow - A platform for the machine learning
+
+lifecycle | MLflow’”, URL.
+
+[21] Evidently AI documentation, “Evidently AI - Open-Source Machine
+
+Learning Monitoring”, URL.
+[22] FEAST documentation, “Introduction - Feast”, URL.
+
+340
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.

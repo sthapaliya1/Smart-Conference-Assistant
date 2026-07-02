@@ -1,0 +1,926 @@
+--- Page 1 ---
+Proceedings of the International Conference on Intelligent Computing and Control Systems (ICICCS-2025)
+IEEE Xplore Part Number: CFP25K74-ART; ISBN: 979-8-33 15-1208-8
+
+BoneCareMapper: A Framework for Predictive
+Bone Fracture Detection using Medical Image
+Analysis
+
+Happy Kumar Sharma Dr. Manmohan Singh Abdul Rahman H Ali
+Department of Computer Science and Department of Computer Science and Department of Prothesis and
+Engineering Engineering Orthotics, College of Medical
+IES College of Technology Bhopal IES College Of Technology Bhopal Rehabilitation Science
+happycse03@gmail.com kumar.Manmohan4@gmail.com Taibah University, Madinah
+KSA
+abrrahman@hotmail.com
+Marwan M AlJohani, Dr. Parashuram S. Vadar Ms. J.Divya
+Department of Physical Therapy, Assistant Professor Assistant professor
+College of Medical Rehabilitation Science Yashwantrao Chavan School of Rural Dept of Computer Science and Design
+Taibah University, Madinah Development, R.M.K.Enginnering college
+
+KSA Shivaji University, Kolhapur
+mmyjohani@taibahu.edu.sa parshuramvadar@gmail.com
+
+daj.csd@rmkec.ac.in
+
+2025 International Conference on Intelligent Computing and Control Systems (ICICCS) | 979-8-3315-1208-8/25/$31.00 ©2025 IEEE | DOI: 10.1109/ICICCS65191.2025.10984444
+
+Abstract— Bone fractures are a critical medical condition
+requiring early and _ accurate detection to prevent
+complications and ensure timely treatment. Conventional X-
+ray analysis relies heavily on manual interpretation, which is
+time-consuming and prone to errors. This study proposes
+BoneCareMapper, a deep learning-based framework for
+automated bone fracture detection using medical image
+analysis. The proposed model integrates ResNet-50, Squeeze-
+and-Excitation (SE) Networks, and Deep Cascade Forest
+(gcForest) to enhance feature extraction and classification
+accuracy. Additionally, advanced preprocessing techniques,
+including Adaptive Contrast Enhancement (ACE), Hybrid
+Noise Reduction, and Region of Interest (ROD Segmentation,
+are applied to improve fracture visibility. The experimental
+results demonstrate that BoneCareMapper achieves an
+outstanding accuracy of 97.91%, significantly outperforming
+existing architectures such as CNN (82.6%), ResNet-50
+(89.2%), and EfficientNet-B3 (92.7%). The model also achieves
+a high AUC-ROC score of 98.6%, ensuring reliable fracture
+classification. The framework is computationally efficient, with
+an inference speed of 32ms per sample, making it ideal for
+real-time medical applications. BoneCareMapper’s superior
+performance, coupled with its lightweight implementation,
+ensures seamless deployment in clinical environments,
+reducing diagnostic errors and enhancing patient outcomes.
+
+Keywords— Bone Fracture Detection, Deep Learning,
+Medical Image Analysis, ResNet-50, Adaptive Contrast
+Enhancement, Region of Interest Segmentation
+
+I. INTRODUCTION
+
+Bone fractures are a common medical condition that
+occurs when a bone breaks or cracks due to excessive force,
+trauma, or underlying health conditions. Fractures can result
+from accidents, falls, sports injuries, or high-impact events
+such as car crashes [1]. In some cases, medical conditions
+like osteoporosis or bone cancer weaken the bones, making
+them more susceptible to fractures even with minimal force.
+
+Depending on the severity, fractures can be classified as
+simple (closed) fractures, where the bone breaks but does
+not pierce the skin, or compound (open) fractures, where the
+broken bone protrudes through the skin, increasing the risk
+of infection. Other types include stress fractures, caused by
+repetitive strain, and comminuted fractures, where the bone
+shatters into multiple pieces [2] [3].
+
+Symptoms of bone fractures typically include intense
+pain, swelling, bruising, and an inability to move the
+affected area. In severe cases, visible deformity or
+protruding bone may be observed [4]. Diagnosis is usually
+confirmed through X-rays, CT scans, or MRI scans to assess
+the extent of the damage. Treatment depends on the type
+and location of the fracture and may involve immobilization
+with casts or splints, realignment through surgery, or the use
+of metal plates and screws to stabilize the bone [5].
+
+Proper healing requires rest, physical therapy, and
+sometimes nutritional support, including calcium and
+vitamin D supplements. While most fractures heal with
+appropriate care, complications such as infections, improper
+healing, or long-term joint stiffness may occur [6].
+Preventative measures, such as maintaining bone health,
+wearing protective gear, and avoiding risky activities, can
+help reduce the risk of fractures [7]. Figure 1 shows the
+treatment of bone fracture.
+
+979-8-33 15-1208-8/25/$31.00 ©2025 IEEE 1516
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+Proceedings of the International Conference on Intelligent Computing and Control Systems (ICICCS-2025)
+
+IEEE Xplore Part Number: CFP25K74-ART; ISBN: 979-8-33 15-1208-8
+
+d1NQIVAY
+auog Jo JUDUT)VOLT
+
+Fig 1. Treatment of Bone Fracture
+
+Deep learning models are increasingly being used to
+enhance the detection, classification, and treatment planning
+of bone fractures. Convolutional Neural Networks (CNNs)
+and other deep learning techniques can analyze medical
+imaging, such as X-rays, CT scans, and MRIs, to identify
+fractures with high accuracy [8]. Medical imaging benefits
+from Artificial Intelligence (AI) together with Deep
+Learning (DL) technology which develops automated
+diagnostic solutions with high accuracy. Researchers have
+
+investigated multiple deep learning models such as
+Convolutional Neural Networks (CNNs),  ResNet,
+EfficientNet, Inception-V3 to study bone fracture
+
+classification. Due to their structure these models show
+restricted ability to extract features in addition to incorrect
+diagnosis of faint fractures and slow computational
+processing [9][10].
+
+The research work presents BoneCareMapper which
+represents a new AI framework that predicts bone fractures.
+The model combines both ResNet-50 features with Squeeze-
+and-Excitation (SE) Networks features and Deep Cascade
+Forest (gcForest) features for improving feature learning
+and classification accuracy. Adaptive Contrast Enhancement
+(ACE) works together with Hybrid Noise Reduction and
+Region of Interest (ROI) Segmentation as preprocessing
+techniques which optimize image quality and extract
+fracture-prone areas. The validated model performs on a
+large-scale dataset and achieves 97.91% accuracy compared
+to existing models. Real-time fracture detection in clinical
+practice gets support from BoneCareMapper as a
+dependable and time-efficient tool based on research
+findings.
+
+Il. RELATED WORKS
+
+Computers play a crucial role in various fields, including
+banking, shopping, communication, education, and
+healthcare. Advanced technologies assist doctors in
+improving patient care. Traditional X-ray scanners often
+produce unclear images, leading to potential misdiagnoses of
+bone fractures. To address this, machine learning techniques
+such as pre-processing, edge detection, and feature extraction
+enhance diagnosis accuracy [11]. Algorithms like Naive
+Bayes, Decision Tree, Nearest Neighbors, Random Forest,
+and SVM have been applied to a dataset of 270 X-ray
+
+images, with accuracy ranging from 0.64 to 0.92. Notably,
+SVM achieved the highest accuracy, surpassing most
+previous research in bone fracture detection.
+
+A bone fracture occurs when a bone partially or
+completely breaks, often due to injuries or accidents,
+affecting millions worldwide. Recovery can take months,
+leading to economic and psychological challenges. Accurate
+detection using radiographic images is essential for timely
+treatment. MobLG-Net, a transfer learning-based approach
+combining MobileNet for feature extraction and a Light
+Gradient Boosting Machine (LGBM) for classification
+introduced [12]. Machine learning models, including KNN,
+LGBM, logistic regression, and random forest, are tested,
+with LGBM and LR achieving 99% accuracy. A cross-
+validation mechanism ensures reliability, demonstrating the
+potential of MobLG-Net for improving bone fracture
+detection.
+
+Bone fractures are among the most common
+musculoskeletal disorders, occurring when excessive
+pressure is applied beyond a bone’s capacity. Twisting,
+injuries, falls, or direct impacts often cause fractures, making
+accurate diagnosis essential in the medical field. Medical
+image processing plays a crucial role in guiding physicians
+toward proper treatment decisions. It is widely used in
+biomedical applications, satellite imaging, personal imaging,
+medicine, and security. A system that classifies bone
+fractures using X-ray images and image processing
+techniques, including edge detection, pre-processing, feature
+extraction, and segmentation [13].
+
+Timely detection of bone fractures is essential for
+effective medical intervention. Traditional methods rely on
+manual image examination, which can be slow and prone to
+errors. The use of the You Only Look Once (YOLO)
+algorithm for automated humerus bone fracture detection
+explored [14]. As a state-of-the-art object detection model,
+YOLO enhances orthopedic diagnosis by ensuring accurate
+and efficient identification of fractures. The research covers
+dataset collection, preprocessing, model training, and
+evaluation. Findings highlight the model’s precision,
+demonstrating its potential to improve diagnostic efficiency
+in radiology and orthopaedics, ultimately enhancing patient
+care and treatment planning.
+
+With advancements in convolutional neural networks and
+deep learning, pavement crack detection has gained
+significant attention. Pavement cracks vary in size and shape,
+posing challenges for detection algorithms. Many methods
+use quadrilateral contour frames, which struggle with narrow
+cracks, while others fail to accurately capture uneven crack
+textures, leading to false detections. To address these issues,
+a deep learning-based multi-region segmentation method
+presented [15]. By mapping crack instances into different
+areas and refining segmentation, the model improves
+detection accuracy. Experimental results on the Crack Forest
+dataset show over 83% accuracy, outperforming existing
+algorithms with a 1% improvement in F-score.
+
+979-8-3315-1208-8/25/$3 1.00 ©2025 IEEE 1517
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+Proceedings of the International Conference on Intelligent Computing and Control Systems (ICICCS-2025)
+
+IEEE Xplore Part Number: CFP25K74-ART; ISBN: 979-8-33 15-1208-8
+
+II]. PROPOSED METHODOLOGY
+
+3.1. Data Acquisition & Preprocessing
+
+The research utilizes Bone Fracture Detection dataset
+available through Kaggle to analyze images showing both
+fractured and non-fractured bone patterns. The dataset
+provides essential information because it contains different
+types of fractures which allows the model to demonstrate
+effective generalization in multiple clinical scenarios. The
+patient metadata collection includes age statistics along with
+gender demographics and imaging criteria that allows for
+potential bias identification. Such training processes ensure
+the model experiences a wide range of cases so it becomes
+robust and suitable for diverse patients and different medical
+situations.
+
+The exploratory data analysis (EDA) helps detect dataset
+composition issues that would affect model performance
+through its assessment of class imbalances. Synthetic
+Minority Over-sampling Technique (SMOTE) produces
+synthetic fracture cases because the non-fractured cases
+outstrip the fractured cases in numbers significantly. The
+medical imaging data sources from different hospitals and
+X-ray machines produce inconsistent resolutions and quality
+because each image is normalized to 224x224 pixels. This
+resolution provides operational efficiency alongside
+necessary anatomical information preservation. One
+important technique known as Min-Max normalization
+allows pixels to achieve values between 0 and 1 which
+ensures that image brightness and contrast remain consistent
+and enhances model learning performance.
+
+The medical images benefit from Hybrid Denoising
+which integrates Gaussian as well as Median filtering
+techniques to eliminate artifacts. The combination of
+Gaussian filtering reduces high-frequency noise without
+changing anatomical characteristics and Median filtering
+retains edge definition while removing salt-and-pepper noise
+patterns. The dual filtration technique safeguards significant
+fracture information by eliminating extraneous noise
+elements. The Gaussian filter works as a convolution
+operation:
+
+1 _xt4+y?
+2102 e 20" (1)
+
+G(x,y) =
+
+Where G(x,y) is the Gaussian function and o is the
+standard deviation, controlling the degree of smoothing. The
+Adaptive Contrast Enhancement (ACE) technique helps to
+reveal fractures better. Adaptive Contrast Enhancement
+distinguishes local contrast levels from brightness
+differences to expose delicate fractures without intensifying
+bright tissue regions. Generalization benefits and overfitting
+prevention both stem from using data augmentation methods
+that include rotation and flipping as well as scaling and
+brightness adjustments alongside elastic deformations.
+Strategy segmentation with U-Net or Dynamic Attention-
+Driven Vanilla U-Net (DAD-VU-Net) creates bone structure
+isolation because it helps the model focus on fracture-prone
+
+areas while improving classification. For each pixel I(x, y),
+the contrast-enhanced pixel I'(x, y) is computed as:
+
+O
+
+(x,y) (2)
+
+Where py is the local mean intensity, and a is the local
+standard deviation.
+
+3.2. Feature Extraction
+
+Medical images containing fractures exhibit distinct
+features due to their edges and structural breaks so it
+requires superior feature extraction systems to detect them
+precisely. DWT (Discrete Wavelet Transform) decomposes
+images through different frequencies which enables the
+model to inspect fractures on various scales. The high-
+frequency sub-band components display small structural
+variations so scientists can detect fractures more accurately
+compared to normal bone divisions. The detection of small-
+scale bone fractures becomes more effective through this
+method which would otherwise remain undetectable in basic
+intensity-based image assessment.
+
+The detection of fracture edges becomes more efficient
+because the Histogram of Oriented Gradients (HOG)
+algorithm processes gradient distributions in local image
+sections to showcase features associated with fractures. The
+spatial frequency patterns related to fractures can be
+detected by Gabor filters yet Canny Edge Detection
+effectively identifies structural discontinuities. The analysis
+of fractured bone texture relies on the Gray Level Co-
+occurrence Matrix (GLCM) method. The statistical features
+of GLCM which consist of contrast and homogeneity
+together with correlation evaluate texture irregularities to
+detect faint cortical fractures from regular bone textures.
+
+_ OI(x,y) Al(x,y)
+
+H(x,y) Ox dy
+
+(3)
+
+Where I(x, y) is the image intensity, and a and As are
+
+the gradients. Figure 2 shows the structure of the system.
+
+979-8-33 15-1208-8/25/$31.00 ©2025 IEEE 1518
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+Proceedings of the International Conference on Intelligent Computing and Control Systems (ICICCS-2025)
+
+IEEE Xplore Part Number: CFP25K74-ART; ISBN: 979-8-33 15-1208-8
+
+Data Acquisition & Preprocessing
+
+Dataset Processing Augmentation & Segmentation
+
+Image Preprocessing
+Kaggle Bone Fracture Dataset,
+Metadata Collection
+
+Resolution Normalization, Hybrid
+Denoising, Contrast Enhancement
+
+Feature Extraction
+Model Development
+
+Deep Feature Extraction
+
+Rotation, Flipping, U-Net
+Segmentation
+
+Hybrid Classification
+Attention Mechanism
+
+ResNet-50 with SE Networks CNN + gcForest Decision Trees
+Focus on Fracture Regions
+
+Training & Optimization
+Deployment & Integration
+
+Future Enhancements
+
+Multi-Modal Imaging a\_Based Decision Support
+
+CT Scan & X-ray Fusion Enhanced Diagnostic Assistance
+
+Fig 2. System Structure
+
+3.3. Model Development
+
+The proposed system unifies decision trees with deep
+features extracted through CNN along with classification
+methods for improving fracture detection capabilities. In the
+feature learning phase the ResNet-50 architecture serves to
+extract multi-level features from X-ray image datasets. With
+skip connections in ResNet-50 long features maintain
+propagation until they reach the final layers thus protecting
+gradients from vanishing while the model learns fracture-
+specific features. SE Networks are implemented to modify
+feature maps in order to direct the model toward relevant
+fracture areas while eliminating unimportant visual
+elements. The framework deploys an attention mechanism
+that lets the model focus on minimal bone discontinuities
+which serve as essential indicators of fractures within
+medical imaging.
+
+The classification framework implements CNN-derived
+feature extraction in conjunction with ensemble-based
+decision-making model Deep Cascade Forest (gcForest).
+The gcForest decision system outperforms softmax
+classifiers when it comes to generalization because it utilizes
+several decision trees processing deep features. The
+Weighted Cross-Entropy loss function addresses dataset
+class imbalances because it provides weight-based priority
+to rare fracture cases.
+
+The method stops the model from discriminating against
+non-fractured samples which leads to higher detection
+capacities of sparsely occurring fracture types. The
+ensemble architecture consisting of CNN-based feature
+learning and attention mechanisms linked to decision-tree
+classification produces an optimal framework for detecting
+fracture patterns despite healthcare condition variations and
+patient diversity.
+
+3.4. Training & Optimization
+
+The model gets optimized through a hyperparameter
+search process that includes Grid Search and Bayesian
+Optimization to determine learning rate parameters along
+with batch size together with dropout values and dense layer
+counts. Using the Adam optimizer together with an adaptive
+learning rate scheduler enables automatic adjustment of
+weight update parameters to speed up the training process.
+
+The application of Dropout (0.3-0.5) along with Batch
+Normalization and L2 Regularization as regularization
+techniques minimizes overfitting which results in enhanced
+generalization. The use of Synthetic Minority Over-
+sampling Technique (SMOTE) produces synthetic fracture
+data that strengthens model recall and enhances its ability to
+detect fractures within sparse training datasets.
+
+Me = Pym_-1 + 1 — Bi) ae (4)
+
+Where m, is the moving average of gradients, and g; is
+the gradient at timestep t.
+
+3.5. Deployment & Real-World Integration
+
+The last trained model transforms into two versions for
+mobile deployment: TensorFlow Lite and ONNX for PACS
+system integration in hospitals. A real-time X-ray fracture
+detection system based on Flask/FastAPI technology allows
+doctors to diagnose from uploaded images through the
+developed API. The deployment system combines the model
+with radiology workflow systems to help doctors achieve
+automatic diagnosis support. Through its framework
+BoneCareMapper delivers an Al-driven system for bone
+fracture detection that implements deep learning methods
+with advanced features and combination classification
+protocols. The system would benefit from future
+implementations that unite CT scans and X-ray inputs to
+enhance diagnostic precision.
+
+IV. RESULTS AND DISCUSSION
+
+The proposed BoneCareMapper system bases _ its
+operation on deep learning combined with decision-tree-
+based classification to achieve precise bone fracture
+detection. Medical X-ray images need Hybrid Denoising
+with Adaptive Contrast Enhancement (ACE) for
+preprocessing before enhancement of fracture visibility. The
+structural analysis method within the system utilizes
+Discrete Wavelet Transform (DWT), Histogram of Oriented
+Gradients (HOG), and Gray Level Co-occurrence Matrix
+(GLCM). A ResNet-50 CNN extracts deep hierarchical
+features through its process but SE Networks apply
+
+979-8-3315-1208-8/25/$3 1.00 ©2025 IEEE 1519
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+Proceedings of the International Conference on Intelligent Computing and Control Systems (ICICCS-2025)
+
+IEEE Xplore Part Number: CFP25K74-ART; ISBN: 979-8-33 15-1208-8
+
+refinement to the resulting feature maps. The gcForest
+ensemble model makes decisions regarding fracture
+classification by using decision trees. The performance of
+the system increases when optimization methods including
+SMOTE balancing and Adam optimizer and Bayesian
+tuning are used together. The last software model connects
+to PACS systems to perform real-time fracture diagnostic
+processes.
+
+TABLE I. MODEL PERFORMANCE METRICS
+Accuracy | Precision Recall F1-Score
+Model (%) (%) (%) (%)
+CNN 82.6 81.4 80.8 81.1
+VGG-16 85.4 83.7 84.1 83.9
+ResNet-34 88.1 86.5 87 86.8
+ResNet-50 89.2 87.5 85.4 86.4
+EfficientNet-BO 91.8 90.7 91.2 90.9
+EfficientNet-B3 92.7 91.9 92.5 92.2
+Inception-V3 90.9 89.2 89.7 89.4
+ResNet-50 + SE 91.5 90.1 89.7 89.9
+-50 +
+se eForeat 94.3 93.6 94 93.8
+BoneCareMapper | 97 9} 97.6 97.8 97.7
+(Proposed)
+Mode! Performance Metrics
+97.54 —*® Accuracy (%)
+=@- Precision (%)
+95.0 | ~*~ Recall (%) ée
++-™-- F1-Score (%)
+9 92.5
+2 90.0
+E
+g 87.5
+“ 85.0
+82.5
+0 © ° 3 3 3)
+c 5 3 N es e
+aN ce ow ceo os “oe ae om oe? i 3 “ ‘ ow
+ee™ = ao
+
+Model
+Fig 3. Model Performance Metrics
+
+The performance data shown in Table | and Figure 3
+reveals the capabilities of deep learning models for bone
+fracture detection. Traditional CNN-based models reaching
+82.6% for CNN and 85.4% for VGG-16 exhibit moderate
+accuracy while ResNet-34 obtains 88.1% accuracy and
+ResNet-50 performs at 89.2%. Collectively EfficientNet-B3
+together with ResNet-50 + SE + gcForest achieves the
+highest level of classification success rates at 92.7% and
+94.3% respectively. The proposed BoneCareMapper model
+(97.91% accuracy, 97.6% precision, 97.8% recall, 97.7%
+Fl-score) outperforms all, demonstrating its superior
+generalization and minimal misclassification. The high
+recall values demonstrate how the model successfully
+detects fractures in medical imaging which makes it highly
+efficient for use in automated diagnostics.
+
+TABLE II. CLASS-WISE PERFORMANCE
+
+Comminuted 94.5 95.7 95.1
+Simple Fracture 92.9 93.4 93.1
+Now reacted 98 97.9 97.95
+
+"Fracture °63 a “
+
+Class-Wise Performance Metrics
+
+G9 Precision (%)
+MD Recall (%)
+GEM F1-Score (%)
+
+ware?
+
+i ay ny
+oo row? oo os oe 0 28 0 oe vo est
+« carn” Ee Au ma)
+
+ies) yor Re
+
+Fracture Type
+
+99
+
+o
+a]
+
+Performance (%)
+wo
+u
+
+wo
+w
+
+9
+
+BP
+
+Fig 4. Class-Wise Performance Metrics
+
+The BoneCareMapper model performs exceptional
+classification of fracture types which is shown in Table 2
+and Figure 4. The model reaches its best Fl-score
+performance of 97.95% in determining cases of Non-
+Fractured (Normal) while minimizing incorrect positive
+predictions. Segmental (96.7%) and Greenstick Fractures
+(95.6%) have exceptional detection rates because the model
+generalizes well with complex fracture patterns. The
+assessment of Comminuted and Compression Fractures
+indicates stable performance of 95.1% and 94.8%
+respectively. All fracture types demonstrate robustness
+through Fl-score values greater than 92% even though
+precision and recall values show minor discrepancies.
+Because of its high recall scores this detection system offers
+complete fracture identification capabilities which qualify it
+well to serve in clinical settings for diagnosis.
+
+TABLE IL ABLATION STUDY ON PREPROCESSING
+ rechaioue Accuracy (%) F1-Score (“%)
+Raw Images 82.4 81.8
+Noise Reduction 85.3 84.9
+Contrast Enhancement 88.6 88.2
+ROI Segmentation 91.2 90.8
+
+Wavelet Feature
+
+: 90.1 89.7
+Extraction
+Class Precision (“%) Recall (%) F1-Score (%) HOG Feature
+Transverse 92.5 94.1 93.3 Extraction 89.8 89.4
+Fracture
+i Gabor Filt 89.6 89.1
+Oblique 91.8 93.2 92.5 abor Filters
+Fracture
+Spiral Fracture 93.7 94.5 94.1
+979-8-33 15-1208-8/25/$31.00 ©2025 IEEE 1520
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+Proceedings of the International Conference on Intelligent Computing and Control Systems (ICICCS-2025)
+
+IEEE Xplore Part Number: CFP25K74-ART; ISBN: 979-8-33 15-1208-8
+
+GLCM Texture 90.4 90.2
+Analysis
+Hybrid F eature 92.8 995
+Extraction
+All Combined
+(Proposed Approach) 97.91 97.7
+
+Ablation Study on Preprocessing
+
+mm Accuracy (%)
+
+Raw Images
+Bs F1-Score (%)
+
+Noise Reduction
+
+Contrast Enhancement
+ROI Segmentation
+Wavelet Feature Extraction
+HOG Feature Extraction
+
+Gabor Filters
+
+Preprocessing Technique
+
+GLCM Texture Analysis
+Hybrid Feature Extraction
+
+All Combined (Proposed Approach)
+
+£
+©
+8
+9!
+8
+»
+5
+s
+
+86 88 90 92
+Performance (%)
+
+Fig 5. Ablation Study on Preprocessing
+
+2
+ca)
+2
+8
+@
+&
+
+The ablation study which appears in Table 3 and Figure
+5 demonstrates how preprocessing techniques impact
+accuracy as well as Fl-score performance. The detection
+succeeds best through preprocessing which includes raw
+images with noise reduction and contrast enhancement at
+82.4%, 85.3% and 88.6% respectively. The analysis of ROI
+segmentation (91.2%) helps refine the location of fractures
+and the examined individual extraction methods consisting
+of Wavelet (90.1%), HOG (89.8%), and GLCM (90.4%)
+each contribute to structural analysis. The proposed
+approach (97.91%) outperforms other single methods
+(92.8%) through its combination of all preprocessing
+techniques for enhancing model performance and
+
+Comparison with Existing Models
+
+—e— Accuracy (%)
+97.5) -m- F1-Score (%)
+—#- AUC-ROC (%)
+
+Performance (%)
+
+y Ae ah 50 rE) re nN? x 3 3)
+Oo ye ™ ner « we , oP 08 ~* oe on™
+ee ee oe aoe wer? net <* <
+ry) & ger xP avv®
+wer case
+ge gov”
+
+Model
+
+Fig 6. Comparison with Existing Models
+
+The BoneCareMapper model undergoes evaluation
+against existing deep learning models used to detect bone
+fractures through Table 4 and Figure 6. The performance of
+traditional CNN architectures such as VGG-16 (85.4%) and
+ResNet-34 (88.1%) stands above moderate but the feature
+extraction capabilities reach new heights when using
+EfficientNet-B3 (92.7%) and DenseNet-121 (93.2%). The
+Hybrid Model (SE+gcForest) (94.3%) outperforms standard
+CNNs due to its ensemble-based decision-making. The
+BoneCareMapper model delivers the highest performance
+results through its evaluation with 97.91% accuracy and
+97.7% Fl-score and 98.6% AUC-ROC. BoneCareMapper
+displays outstanding detection capabilities for medical usage
+because its high AUC-ROC score represents both highly
+sensitive and specific results.
+
+ir : : : TABLE V. COMPUTATIONAL EFFICIENCY
+generalization. Multiple preprocessing techniques produce
+optimal results when combined for bone fracture detection Model Venn Inference Speed | Model
+according to the developed outcomes. ode (h ours) (ms/sample) | Size (MB)
+TABLEIV. — COMPARISON WITH EXISTING MODELS CNN 5.2 55 120
+Accuracy F1-Score AUC-ROC VGG-16 6 50 110
+Model (%) (%) (%)
+ResNet-34 6.8 48 105
+CNN 82.6 81.4 85.2
+ResNet-50 6.2 45 96
+VGG-16 85.4 83.7 87.3
+EfficientNet-BO 71 40 90
+ResNet-34 88.1 86.5 89.4
+esNe' 9 BoneCareMapper 58 32 79
+(Proposed)
+ResNet-50 89.2 87.6 90.1
+EfficientNet-BO 918 90.7 92.5 The computational efficiency data from different models
+appears in Table 5 and Figure 7 to examine training times
+EfficientNet-B3 92.7 91.9 93.4 and inference speeds and model sizes. The inference time
+and memory requirements of CNN (5.2 hour. ms/sampl
+Inception-V3 90.9 89.2 912 d memory requirements of CNN (5.2 hours, 55ms/sample,
+120MB) and VGG-16 (6 hours, 50ms/sample, 110MB) are
+DenseNet-121 93.2 92.5 94.1 slower than those of other models. The BoneCareMapper
+Hybrid Model (5.8 hours, 32ms/sample, 79MB) reaches optimum
+(SE+gcForest) 94.3 93.8 96.2 accuracy-performance balance while remaining ahead of
+BoneCareMapper 97.91 97.7 98.6 ResNet-50 (6.2. hours, 45ms/sample, 96MB) and
+(Proposed) EfficientNet-BO (7.1 hours, 40ms/sample, 90MB) when
+optimizing efficiency. The model provides rapid inference
+times with minimal storage requirements while maintaining
+training performance which makes it ideal for clinical
+fracture examination and limited resource medical systems.
+979-8-3315-1208-8/25/$31.00 ©2025 IEEE 1521
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+Proceedings of the International Conference on Intelligent Computing and Control Systems (ICICCS-2025)
+
+IEEE Xplore Part Number: CFP25K74-ART; ISBN: 979-8-33 15-1208-8
+
+Computational Efficiency - Training Time
+
+“
+
+Training Time (hours)
+N w > u a
+.
+
+»
+
+Model
+Fig 7. Computational Efficiency - Training Time
+
+V. CONCLUSION AND FUTURE SCOPE
+
+The research introduces BoneCareMapper as a modern
+deep learning system which detects bone fractures through
+automatic methods with high precision. The integrated
+system that combines ResNet-50 with Squeeze-and-
+Excitation (SE) Networks and gcForest functions for
+fracture classification reaches an accuracy rate of 97.91%
+and an AUC-ROC score of 98.6%. BoneCareMapper
+produces better fracture and _ non-fracture bone
+discrimination when measured against CNN (82.6%) and
+EfficientNet-B3 (92.7%). The diagnostic process becomes
+more reliable through Adaptive Contrast Enhancement
+(ACE) as well as Hybrid Noise Reduction and ROI
+Segmentation which enhance image clarity and feature
+extraction. The diagnostic quality of BoneCareMapper can
+experience additional enhancement through combined
+utilization of CT scans and MRI in addition to its existing
+capabilities. A combination of federated learning methods
+provides a potential solution to implement secure AI
+diagnostic models capable of operating between various
+hospitals without compromising patient privacy. The
+integration of real-time processing capabilities on mobile
+applications combined with embedded AI chips installed in
+radiology systems will transform how doctors identify
+fractures in under-resourced healthcare facilities. Future
+research emphasizes both explainable AI (XAI) techniques
+to improve understanding and the capability to detect
+microfractures and complex bone abnormalities in the
+extended model.
+
+REFERENCES
+
+[1] Khushi Mittal, et al., (2024), "Innovative Fracture Diagnosis:
+MobileNet CNN Approach for Precise Bone Fracture Detection and
+
+[2]
+
+[3]
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+
+[9]
+
+[10]
+
+[11]
+
+[12]
+
+[13]
+
+[14]
+
+[15]
+
+Classification", ISCS, pp. 1-5, DOI:
+
+10.1109/ISCS61804.2024. 10581396
+
+Kevin Helvig, et al., (2023), "Automated crack detection on metallic
+materials with flying-spot thermography using deep learning and
+progressive training", QITJ, 22(1), 21-40, DOI:
+10.1080/17686733.2023.2266176
+
+Chun-Tse Chien, et al., (2024), "YOLOv9 for fracture detection in
+pediatric wrist trauma X-ray images", EL, 60: e13248, DOI:
+10.1049/ell2.13248
+
+Sai Charan Medaramatla, et al., (2024), "Detection of Hand Bone
+Fractures in X-Ray Images Using Hybrid YOLO NAS", ACCESS,
+vol. 12, pp. 57661-57673, DOI: 10.1109/ACCESS.2024.3379760
+
+Krishnamoorthy, R., Tanaka, K. & Begum, M.A. Integrating GIS-
+Remote Sensing: A Comprehensive Approach to Predict
+Oceanographic Health and Coastal Dynamics. Remote Sens Earth
+Syst Sci (2025). https://doi.org/10.1007/s41976-024-00185-1
+
+Rui-Yang Ju, et al., (2023), "Fracture detection in pediatric wrist
+trauma X-ray images using YOLOv8 algorithm", SR, 13, 20077,
+10.1038/s41598-023-47460-7
+
+Amina Begum, M., Krishnamoorthy, R. (2024). A Novel High Gain
+Wideband MIMO Antenna Material for 5G Wireless Networks. In:
+Kumar, A., Srivatsan, T.S., Ravi Sankar, M., Venkaiah, N.,
+Seetharamu, S. (eds) Processing and Fabrication of Advanced
+Materials, Volume 3. PFAM 2023. Springer Proceedings in Materials,
+vol 54. Springer, Singapore. https://doi.org/10.1007/978-981-97-
+5967-5_16
+
+ilkay Yildiz Potter, et al., (2024), "Proximal femur fracture detection
+on plain radiography via feature pyramid networks", SR, 14, 12046,
+DOI: 10.1038/s41598-024-63001-2
+
+N. Shanmugapriya, D. Divya, M. P. Maharajan, M. V, S. Arun and R.
+Krishnamoorthy, "Revolutionizing Innovation Design and
+Development of Human Detection and Rescue Robot Based on
+Internet of Things Association," 2024 5th International Conference on
+Electronics and Sustainable Communication Systems (ICESC),
+Coimbatore, India, 2024, pp. 425-431, doi:
+10.1109/ICESC60852.2024.10690141.
+
+Haider A. Alwzwazy, et al., (2025), "FracNet: An end-to-end deep
+learning framework for bone fracture detection", PRL, Volume 190,
+Pages 1-7, ISSN 0167-8655, DOL: 10.1016/j.patrec.2025.01.034
+
+Kosrat Dlshad Ahmed, et al., (2023), "Detection of bone fracture
+based on machine learning techniques", Measurement: Sensors,
+
+Volume 27, 100723, ISSN 2665-9174, DOI:
+10.1016/j.measen.2023.100723
+A. K. Cherian, H. Mercy, R. Reshma, K. Sivakami, R.
+
+Krishnamoorthy and R. Thiagarajan, "An IoT based Voice Assisted
+Smart Residential Appliance Control Mechanism using Intelligent
+Node MCU Controller," 2024 Sth International Conference on
+Electronics and Sustainable Communication Systems (ICESC),
+Coimbatore, India, 2024, pp. 381-387, doi:
+10.1109/ICESC60852.2024.10689734.
+
+Rutvik Kapse, et al., (2023), "Image Processing for Detecting Bone
+Fracture", ICESC, pp. 1297-1302, DOI:
+10.1109/ICESC57686.2023.10193303
+
+K. Janaki, M. Eapen, M. M. Meera, M. A. Bhendale, S. Arun and R.
+Krishnamoorthy, "Enhancing Environmental Safety: Design and
+Development of IoT based Air Quality Monitoring System," 2024 Sth
+International Conference on Image Processing and Capsule Networks
+(ICIPCN), Dhulikhel, Nepal, 2024, pp. 845-850, doi:
+10.1109/ICIPCN63822.2024.00146.
+
+Zhang Jing, et al., (2025), "Multi-region Segmentation Pavement
+Crack Detection Method Based on Deep Learning", IJPT, 18, 56—66,
+DOI: 10.1007/s42947-023-00330-x
+
+979-8-3315-1208-8/25/$3 1.00 ©2025 IEEE 1522
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.

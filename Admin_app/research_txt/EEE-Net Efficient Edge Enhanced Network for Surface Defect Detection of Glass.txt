@@ -1,0 +1,1619 @@
+--- Page 1 ---
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 72, 2023
+
+5029013
+
+EEE-Net: Efficient Edge Enhanced Network for
+Surface Defect Detection of Glass
+
+Yongqi Chen®, Jiawei Pan®, Jiayu Lei®, Deyu Zeng”, Zongze Wu®,
+
+and Changsheng Chen
+
+Abstract— Surface defect detection is essential for ensuring
+product quality. Intelligent defect detection is widely studied and
+applied in many industrial fields. However, glass defect detection
+is a daunting task because the optical properties of glass present
+unique challenges, e.g., intraclass difference, low contrast, and
+ambiguous edges. In this article, we propose an efficient edge
+enhancement network (KEE-Net) to address the above challenges.
+EEE-Net employs efficient transformer blocks to compose the
+pyramid network; each block combines a sequence reduction
+block (SRB) for efficient long-range contextual modeling and
+feature refinement. We propose three modules for edge enhance-
+ment: an encoder for edge feature (En-edge), a decoder for edge
+feature (De-edge), and an edge information fusion (EIF) module.
+En-edge and De-edge are encoders and decoders of edge features.
+They extract and enhance the edge information of the network
+at each layer, respectively, focusing on the edge change points
+of the network. The EIF module is used to fuse multiple layers
+of feature and edge information, enabling the network to obtain
+accurate defect outlines. Experimental results on glass surface
+defect (GSD) and mobile phone screen surface defect (MSD)
+datasets show the superiority of the proposed model and its
+feasibility for real-time industrial applications.
+
+Index Terms— Defect detection, edge enhancement, efficient
+edge enhancement network (EEE-Net), glass defect, transformer.
+
+I. INTRODUCTION
+
+URFACE defect detection is a part of the quality control
+and assurance process [1], [2], [3], which aims to recog-
+nize potential defects, errors, anomalies, and issues with prod-
+
+Manuscript received 4 July 2023; revised 30 August 2023;
+accepted 11 September 2023. Date of publication 2 October 2023;
+date of current version 17 October 2023. This work was _ supported
+in part by the Grants of the National Key Research and Development
+Program of China under Grant 2020AAA0108302, in part by the Shenzhen
+University 2035 Program for Excellent Research under Grant 00000224, and
+in part by the Open Research Fund from Guangdong Laboratory of Artificial
+Intelligence and Digital Economy (SZ). The Associate Editor coordinating
+the review process was Dr. Hongrui Wang. (Corresponding author: Deyu
+Zeng.)
+
+Yongqi Chen and Changsheng Chen are with the Guangdong Key Labora-
+tory of Intelligent Information Processing and the Shenzhen Key Laboratory
+of Media Security, Shenzhen University, Shenzhen 518060, China, and also
+with the Shenzhen Institute of Artificial Intelligence and Robotics for Society,
+Shenzhen 518172, China (e-mail: chenyungchi @foxmail.com).
+
+Jiawei Pan is with the School of Automation, Guangdong University of
+Technology, Guangzhou 510006, China.
+
+Jiayu Lei is with the Meizhou Academy of Medical Sciences, Meizhou
+514031, China.
+
+Deyu Zeng is with the College of Mechatronics and Control Engineering
+and the College of Computer Science and Software Engineering, Shenzhen
+University, Shenzhen 518060, China (e-mail: deyuzeng @szu.edu.cn).
+
+Zongze Wu is with the College of Mechatronics and Control Engineering,
+Shenzhen University, Shenzhen 518060, China.
+
+Digital Object Identifier 10.1109/TIM.2023.3320746
+
+® Senior Member, [EEE
+
+Ground truth
+
+Fig. 1. Two different pictures of glass defects. (a) Scratches and tin ash.
+(b) Bubbles.
+
+ucts or devices [4]. It can detect pertinent information on the
+test sample, including the category, outline, location, and size
+of surface defects [5]. This information can be transmitted to
+the manufacturing plant for targeted process improvements to
+improve product qualification rates. Detecting product surface
+defects is critical to ensure product qualification rates and reli-
+ability. The conventional method for detecting defects is man-
+ual detection [6], but this method is inefficient; the detection
+results are susceptible to human subjectivity and cannot meet
+the requirements of real-time detection. Therefore, it is nec-
+essary for the machine to learn how to detect surface defects.
+
+Surface defects contain various varieties depending on the
+material, e.g., stains and tears in fabric production, breaks
+and dents in metal products, and bubbles and scratches in
+glass products. In particular, the transparent nature and unique
+
+1557-9662 © 2023 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+5029013
+
+optical properties of glass present challenges to machine
+detection of defects [3], [7], which have attracted the attention
+of researchers in related fields in recent years [8] due to its vast
+potential applications in some medical equipment or mobile
+phone manufacturing testing. Specifically, there are three main
+challenges in detecting surface defects in glass.
+
+1) Intraclass Difference: In industrial products, the defect
+has an irregular shape. As shown in Fig. 1(a), the scales
+of scratch defects of the same class are vastly distinct.
+
+2) Low Contrast: The transparent nature of glass and the
+effects of light can produce images with low contrast
+between the defects and the background. Fig. |(a) and
+(b) demonstrates that the defects in the red circles are
+barely discernible.
+
+3) Ambiguous Edge: There is no obvious change in the
+pixel gradient between the edges and the background.
+Fig. 1(a) shows that the pixel value span of the scratch
+edge is 7 and the difference in pixel values between the
+edge and background is 2. Fig. 1(b) shows that the pixel
+value span of the bubble edge is 3 and the difference in
+pixel values between the edge and background is 1.
+
+Therefore, the research of surface defect detection in glass
+is significant and glass has a broad range of applications in
+medical equipment and electronic devices [9].
+
+Existing research on this task is divided into two cat-
+egories: traditional detection approaches and deep-learning-
+based detection approaches. Traditional detection approaches
+based on machine vision typically rely on manually designed
+features and require algorithm design optimization following
+actual detection requirements [10], [11]. These approaches
+lack stability and robustness, resulting in subpar segmen-
+tation performance in the presence of highly variable
+defects. Deep-learning approaches based on convolutional
+neural network (CNN) achieve better performance than tra-
+ditional machine-learning approaches [12]. The CNN-based
+approaches [13], [14] focus on high-level features extracted
+from the deep layers and lack low-level features extracted
+from the shallow layers, e.g., edge, texture, and grayscale
+information, making it difficult to detect defects with low
+contrast and ambiguous edge. Recently, a vision transformer
+(ViT) [15] was developed to handle pictures as a succession of
+patches and to combine features globally via a self-attention
+mechanism [16]. Transformers are applied to several defect
+detection tasks [17], [18] and transformer-based models attain
+the best levels of accuracy and efficiency in their respective
+domains. However, these approaches merely use a transformer
+as an improved module for feature learning, ignoring the
+possible importance of edge information and global context
+at multiple scales, which is not conducive to a comprehensive
+description of edge outlines.
+
+In this article, we propose an efficient edge enhancement
+network (EEE-Net) for detecting glass surface defects (GSDs).
+For challenge 1), one class of defect has different sizes and
+shapes, which is easy to cause misidentification. Through
+multilevel feature extraction, information at multiple scales
+can be obtained more comprehensively while maintaining
+the context. Especially, for defects with large spans, obtain-
+
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 72, 2023
+
+ing the global context information and establishing detailed
+feature connections is necessary for better recognition. EEE-
+Net adopts the pyramid ViT v2 (PVTv2) [16] to construct
+a pyramid network with four layers of efficient transformer
+blocks. Each block embeds a sequence reduction block (SRB)
+to capture more local information and establish internal infor-
+mation relationships. For challenge 2), the clear delineation of
+ambiguous edges can separate defects from the background,
+and this delineated edge contributes significantly to the final
+segmentation result. Edge key points are generated in the
+regions where it is difficult to judge the edge accurately. Clear
+edge recognition can be obtained effectively by limiting the
+model’s attention to these key points. Specifically, the encoder
+for the edge feature block (En-edge) enhances the modeling
+of local edges in coarse features and constrains the model’s
+attention to edge key points. A decoder for edge feature block
+(De-edge) incorporates edge knowledge into multiple embed-
+dings to enhance edge features and facilitate the transfer of
+multilayer edge information. For challenge 3), the refined edge
+embedding obtained on one scale and the fusion of feature
+information on another scale can obtain edge information more
+thoroughly. The low-level embedding focuses on local details,
+whereas the high-level embedding considers broad semantic
+information. An edge information fusion (EIF) module is
+developed in the decoder section to fuse the edge information
+of multiple layers, contributing to the enhancement of the edge
+and the network’s attainment of a distinct edge outline.
+To summarize, our contributions are as follows.
+
+1) Compared to other defect detection tasks, we define
+problems unique to glass defects, propose three chal-
+lenges, and address them in this article. The following
+are three unique challenges: 1) intraclass difference; 2)
+low contrast; and 3) ambiguous edge.
+
+2) We propose the EEE-Net based on a transformer, which
+utilizes SRB, En-edge, De-edge, and EIF to solve the
+three challenges presented above, respectively. SRB is
+for the model to better capture the intrinsic correlation
+of data or features. It is embedded in an efficient trans-
+former block, which can retain more detailed features
+while performing remote context modeling.
+En-edge and De-edge are designed to distinguish defects
+from the background, which are used to obtain prior
+edge information of the constrained model and to imple-
+ment edge supervision. In addition, the edge information
+is communicated with the subsequent cross-scale. EIF is
+to make the edge description more clear and accurate.
+It integrates the edge information learned at one scale
+into the features at another scale through a cross-scale
+attention mechanism.
+Extensive tests conducted on the GSD and mobile phone
+screen surface defect (MSD) datasets reveal that the
+proposed method reliably improves the performance of
+surface defect detection. Not only can it achieve state-
+of-the-art results, but it can also accommodate real-time
+detecting applications.
+
+3
+
+wm
+
+4
+
+wm
+
+The rest of this article is organized as follows. We introduce
+related work on defect detection in Section I. Section III
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+CHEN et al.: EEE-Net FOR SURFACE DEFECT DETECTION OF GLASS
+
+describes our proposed EEE-Net in detail. Section IV discusses
+comparative experimental results. Finally, Section V concludes
+this article.
+
+II. RELATED WORK
+
+This section introduces the technical development process
+of defect detection and the related algorithms and techniques
+that apply to this network, ViIT, and edge enhancement.
+
+A. Defect Detection
+
+The approaches based on computer vision for surface defect
+detection can be categorized into traditional and deep-learning-
+based detection approaches. The traditional machine-vision
+approaches rely on feature engineering that can remove irrel-
+evant and redundant features to ensure the effectiveness of
+modeling. Generally, the key features need to be handcrafted
+from data to suit a certain domain and then use learning-based
+classifiers such as support vector machines (SVM) [10],
+Decision Tree [11], and k-nearest neighbor (KNN) [19] to
+make decisions. These methods rely considerably on feature
+engineering and are only suitable for simple and obvious
+surface defect recognition, for which the performance is rel-
+atively lower when used in more complex scenarios. Later,
+deep-learning structures are used for surface defect detection
+and achieve good results. Ma et al. [20] used the VGG-16
+model combined with data augmentation to detect defects
+in lap joints of galvanized steel. Luo et al. [21] proposed
+a decoupled two-stage object detection framework based on
+CNN, which decouples the localization task and the classi-
+fication task by two specific modules. Tabernik et al. [22]
+proposed a segmentation-based deep-learning architecture that
+is designed for the detection and segmentation of surface
+anomalies and enables the model to be trained with a small
+number of samples. The spatial-based and channel-based atten-
+tion approaches leverage the attention mechanism to improve
+defect modeling. The performance reaches a higher score,
+but the surface defect’s low contrast and ambiguous edges
+are still hard to recognize. To address the challenge of low
+contrast, Yang et al. [23] proposed a scratch detection method
+combining deep learning and image segmentation algorithm
+to realize recognition and segmentation of scratches with low
+contrast and small size. For the challenge of edge ambiguous,
+Zhou et al. [24] proposed an edge-aware multilevel interactive
+network that allows the network to focus on strip steel defect
+edges while failing to deal with ambiguous edges due to
+an insufficient application of edge-aware knowledge. Several
+recent researches deploy transformer-based networks for sur-
+face defect segmentation [17], [18], as a result of the great
+success achieved by the ViT. It addresses the issue of huge
+variances amongst defects of the same class by gathering data
+information. However, they are unable to resolve the issue of
+ambiguous edges. In our work, we can pay attention to more
+edge information through the cross-scale edge enhancement
+module based on the attention mechanism, which achieves
+excellent results.
+
+B. Vision Transformer
+
+Transformer is originally presented as a tool for natural
+language processing [25] and makes tremendous strides in
+
+5029013
+
+computer vision. The first use of a transformer in image
+processing is the ViT [15], which proposes to divide an
+image into a predetermined number of patches and insert
+features using self-attention blocks. Since then, the transformer
+rapidly progressed in image classification tasks and exhibits
+capabilities exceeding CNN-based models. Some works [26]
+provide methods for enhancing training accuracy, which is
+achieved by strengthening the long—short attention module and
+adding cross-scale embedding layers. Initially, the transformer
+is developed to investigate more global contextual infor-
+mation. However, several researchers [16], [27] demonstrate
+that the transformer also requires local information, which
+can be obtained by multilayer architectures or local window
+shifting [16], [28], [29]. Cas-VSwin transformer [17] and
+reconstructive and discriminative anomaly detection (RDAD)
+[18] acquire the most outstanding results in their respective
+fields when a transformer is applied to surface defect segmen-
+tation, demonstrating the effectiveness of transform in defect
+segmentation. Although these models produce successful out-
+comes, they do not consider the multiscale complementarity of
+local edge information and global information, which is crucial
+for segmenting the defects of ambiguous edges. EEE-Net
+intends to address this issue using a cross-scale EIF module
+and by constructing a network purely based on attention.
+
+C. Edge Enhancement Module
+
+Accurate detection of ambiguous edges is one of the
+most challenging difficulties in the segmentation of surface
+defects. There are many efforts to solve this problem by edge-
+enhancement-based modules. By merging edge information
+and global object information, a multitask learning network
+(FDSNet) [30] is built to identify significant edge features.
+An improved cycle consistent generating adaptive network
+(CycleGAN) [31] proposes a new defect attention module
+to better eliminate weak signal defects such as small areas
+and low contrast, and improve the recognition accuracy of
+template images. DeepCrack [32] fuses the multiscale deep
+convolution features learned in the hierarchical convolution
+stage, captures the line structure, and makes a more detailed
+representation in the feature mapping of larger scale, and
+more comprehensive representation in the feature mapping of
+smaller scale. These edge-enhancement-based solutions sup-
+plement the models’ knowledge of the edge by postprocessing
+or incorporating an external knowledge base of the object’s
+edge to improve segmentation quality. We introduce the edge
+information into the transformer and map a series of edge
+points in the transformer, and then the mapped points supervise
+the transformer to enhance the edge features.
+
+III. PROPOSED SEGMENTATION NETWORK
+A. Overall Scheme
+
+Fig. 2 shows the EEE-Net framework for detecting defects
+on glass surfaces. EEE-Net consists of two parts: the encoder
+and the mix edge enhancement network (MEE-Net). The
+encoder part is composed of multiple hierarchical transformers
+stacked to extract features from defect images. Expressly, SRB
+is incorporated into the efficient transformer block to facilitate
+the transformer’s acquisition of enriched multiscale data and
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+5029013 IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 72, 2023
+Input (H x W x 3) Output (H x W x 3)
+Overlap Patch Embedding Multi-scale feature maps fusion En-edge De-edge — Encoder|Block
+Efficient Transformer HW
+Block Xm UX aX 64 9
+> ft
+Overlap Patch Embedding
+Efficient Transformer H WwW
+Block XM gg % 128 fo (4 ft
+Overlap Patch Embedding , 52
+1
+ie fs é
+JB 3
+Overlap Patch Embedding
+Efficient Transformer mw 0 fi
+xn,
+Block 4 xg x 512 J fa i. rs &
+Encoder MEE-Net
+OS —s. .
+I 1
+H i
+{ n
+1 @ 4
+I oO I
+1 | |Z Poe) z| |<
+i~4S a8 grag s !
+i 13 5 8 =| [2 8
+1 O83 g 3 ;
+f 3 0 a S. 1
+i o 1
+1
+H i
+! i
+\ Efficient Transformer Block Encoder Block a
+Fig. 2. Overview of EEE-Net structure. The network structure consists of the encoder and MEE-Net. The encoder is divided into four stages, each of
+
+which is comprised of an overlap patch embedding layer and {nj} , layer efficient transformer blocks. Coarse features { Aye , are obtained after multiscale
+feature fusion, and in MEE-Net, after En-edge and DE-edge, each scale features { Aye 1 refinement extraction is obtained. In decoder block, features Sign
+and edge embedding nigh at high scale are upsampled after EIF and fused with features Faw and edge embedding &joy at low scale after EIF. After that, the
+segmentation image (SL , are predicted and finally output after upsampling and fusion.
+
+enhance computing efficiency. MEE-Net employs three key
+edge enhancement mechanisms: En-edge, De-edge, and EIF.
+En-edge is used to investigate the local environment, which
+improves the modeling of the local edge while keeping the
+global context. De-edge is suggested to explicitly extract edge
+information into several embeddings, with each embedding
+representing edge information at a different scale. EIF is a
+cross-scale attention mechanism for fusing various scales of
+edge information. Details of each part of our framework are
+presented in Sections II-B and III-C.
+
+B. Efficient Transformer Block
+
+As transformer makes significant breakthroughs in computer
+vision tasks, many studies have shown that transformers can
+obtain features with more global information than those pro-
+duced by CNN in image feature extraction scenarios [16].
+Inspired by the above findings, a transformer is incorporated
+into the defect detection task. We adopt the structure of PVTv2
+and construct a hierarchical transformer encoder to capture
+
+TABLE I
+DETAILED SETTING OF TRANSFORMER ENCODER AT STAGE L
+
+Define Value
+nI the number of encoder layers [3, 6, 40, 3]
+kK, the patch of the overlapping patch embedding [7, 3, 3, 3]
+P the padding of the overlapping patch embedding —_[2, 1, 1, 1]
+Si the stride of the overlapping patch embedding [8, 4, 2, 1]
+Ri the reduction ratio of the SRB [64, 16, 4, 1]
+A; the head number of the MSA [1, 2, 5, 8]
+
+multiscale information. The transformer encoder at stage /
+consists of n; encoder layers, each of which consists of a
+multihead self-attention (MSA) and a feed-forward layer. Self-
+attention is the core mechanism of the transformer, which
+updates the state of each patch by enhancing the global
+information of the features in each layer. Each layer’s MSA is
+derived from a series of Q, K, and V matrix operations. This
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+CHEN et al.: EEE-Net FOR SURFACE DEFECT DETECTION OF GLASS
+
+is demonstrated by the following formula:
+
+Attention(Q, K, V) Softmax( OK" yy (1)
+—_ Vv dhead
+where Q, K, and V denote the query, key, and value, respec-
+tively. (dneaa)!/* is the scaling factor to avoid the variance
+effect of the dot product. In addition, Q, K, and V are obtained
+from a sequence G € R“*°(N = H x W) containing multiple
+vectors through a linear transformation.
+
+The complexity of the calculation process [O(N ?)] will
+affect the high-resolution imaging process. The original MSA
+uses an average pooling layer to reduce the high computa-
+tional cost, which can lead to a lack of detailed information.
+Therefore, inspired by Wang et al. [33], a reduction ratio R is
+used in SRB to address the excessive sequence length problem,
+as shown in Fig. 2. The following formula shows this process:
+
+G= Reshape( on ’) (G) (2)
+
+G = Linear(C - R, C)(G) (3)
+
+where G is the sequence to be reduced, the Reshape(-)
+operation refers to reshaping G into a new sequence of size
+(N/R) x (C- R). Linear (Cin, Cout)(-) refers to a linear layer.
+Cin represents the dimensionality of the input feature and Cou
+represents the dimensionality of the output feature. Therefore,
+we can obtain a new sequence G with (N/R) x C dimensions.
+Then, the computational complexity of MSA is also reduced
+to O((N*/R)).
+
+C. Mix Edge Enhanced Network
+
+Transformer’s global information fusion is essential for
+defect detection tasks, but current research indicates that local
+information modeling is also required for complicated defect
+detection tasks [34]. For defect detection, particularly glass
+defect images with low contrast and ambiguous edges, global
+information can help discover rough edges but lacks local
+information to precisely segment edges. Therefore, we pro-
+posed MEE-Net to enhance the edge features by fusing the
+edge information from multiple MSAs. As shown in Fig. 2,
+this network contains three key modules: En-edge, De-edge,
+and EIF. It is accomplished by utilizing a series of Ng, En-
+edge and Np, De-edge to enhance the local features of each
+layer as {f;'}4_,, where f;) € ROx#/2")*x(W/2"),_ | represents
+the / layer. The process is represented as
+
+P16 — Foe (Abeke (F9)). (4)
+Since the embedded edge feature enhancement module uses
+sequential features as input and output rather than image maps,
+the input features must be redefined as x, ¢ RC*##W/4"),
+They consist of serialized encoding features with positional
+embedding [35].
+
+1) En-Edge: Block As shown in Fig. 3, En-edge seeks to
+confine the model to concentrate on points with significant
+edge variations, as these points contribute more to the final
+segmentation outcome. On this premise, it is proposed that
+
+the self-attention module locate these points by anticipating
+the edge point map. This mapping is used to constrain the
+
+5029013
+
+De-edge Block
+
+enhanced feature
+
+T
+
+‘s)
+
+@) |
+_tinear
+
+MSA
+t
+
+@ clement-wise addition
+
+@element-wise multiplication
+
+En-edge Block
+
+Add & Norm
+Mp
+
+Add & Norm
+
+MSA
+
+Add & Norm
+
+Masked MSA
+
+pre enn n nnn nnn fe = 5 5 5 5 5 = 5 = = = == == ===,
+
+edge embedding
+
+SS SS
+
+Fig. 3. Details of the En-edge block and De-edge block. The input to the
+En-edge is the coarse feature from the encoder, its output is transferred to
+the De-edge, and the enhanced feature is output after combining with the
+edge embedding in the De-edge.
+
+embedding and augmentation of edge features. Each edge
+feature enhancement module contains Ng, cascaded blocks.
+Suppose at the ith block, given an input feature of x'~!, where
+x° < x. The coarse feature information is initially fed into
+the sequence of MSAs and multilayer perception (MLP) to
+collect global information for roughly locating edges. After
+each component is computed, a layer normalization with
+residual short connections is performed to stabilize the training
+
+procedure [25]. This intermediate feature is expressed as
+p' = Fusa(x'') © Fucp(Fusa(x'~')) (5)
+
+where @ represents the element-wise addition and
+Fmsa ( query, key, and value ) represents the MSA operation,
+Fmuip  tepresents the MLP operation, also, the layer
+normalization operation representation is omitted here. Then,
+under the supervision of the preproduced edge point map,
+a linear predictor with leaky rectified linear unit (LeakyReLU)
+activation is employed to categorize each patch to determine
+if it is a point with a significant change in edge pixel value.
+We indicate the predicted point map as Mi in order to gain
+the following enhanced features:
+
+x' = p' @(p' @ M') (6)
+
+where ® is the multiplication by elements. After Ng, blocks
+are stacked on each other, the resulting feature, xen will be
+sent to De-edge for more work.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+5029013
+
+2) De-Edge Block: As shown in Fig. 3, we propose De-edge
+blocks as a means of embedding edge information into a series
+of feature vectors {Ei}, with each embedding including
+high-level edge semantics at a specific scale. This feature
+embedding differs from En-edge in terms of its implementa-
+tion, improving local features and giving an explicit expression
+for eventual cross-scale communication. To accomplish this,
+we consider the edge points as query objects and utilize
+a transformer decoder to obtain the edge embeddings. The
+decoder includes the MLP module, the MSA module, and
+the masked MSA module, followed by a layer normalization
+and the short connection [36]. It refines the input randomly
+initialized vector into an edge embedding with an abundance
+of edge information, courtesy of the global context modeling.
+Then, we transmit the feature and edge embedding to the
+MSA module and the edge point prediction [37] component
+to consider refining features and achieving a precise edge
+embedding.
+
+The De-edge block is repeated Np- times to provide proper
+edge learning. As inputs for the jth block, it accepts the
+feature and the current embedding, and it produces as outputs
+the aggregated feature x%™+/—!, the embedding &/—', and
+the projected point map MNeots, Following the execution of
+Npe blocks, the resultant feature, x%@+ee, is reshaped as
+f' and then delivered to the cross-scale edge aggregation in
+conjunction with the learned edge embedding.
+
+3) EIF Module: Automatic segmentation of glass defects
+is limited by significant intraclass differences and ambiguous
+edges. We address both challenges simultaneously with the
+attention-based EIF.
+
+We visualize the details in Fig. 4 where features ( fiw €
+RCxMiowxWMiow) and edge embedding (oy € R!*°) at low
+scale and high scale (Sigh € ROX Mien Wrien Erion € RX) are
+inputted and the enhanced feature at low scale ( few) is out-
+putted. (Aiow, Wiow) denotes the size larger than (Aish, Whigh)-
+Generally, the edge embedding at a smaller scale emphasizes
+more local features, whereas the edge embedding at a larger
+scale emphasizes the semantics at a higher level. Therefore,
+obtaining complementary edge information can be accom-
+plished by employing the embedding at one size in order to
+attentively refine the features at another scale.
+
+Specifically, &hish is compared to each point in the lower
+feature fiows a distance matrix is then constructed and used to
+transmit the edge information from &pjgn to each point in the
+feature f,\,. The intermediate feature can be computed as
+
+Yiow = flow ® Fiusa (frow> Shigh+ high) (7)
+Vhigh = Srisn ® Fusa (Sita: Flows fiow) (8)
+
+where Fusa represents the multihead attention module utilized
+in (5). The intermediate features are then concatenated after
+the up-sample operation of Sigh , which is sent to a linear pro-
+jection head to lower the dimension of the features and refine
+the fusion. few denotes the resulting feature. In general, we do
+edge enhancement block learn on { fea with the exception
+of the deepest feature |, for which we instead obtain { Py
+fe is set directly to f; throughout the edge enhancement block
+learning process. To forecast the segmentation maps {S}_,
+
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 72, 2023
+
+Stow
+
+2
+Stow
+
+Add & Norm
+
+J
+
+1
+ftow
+
+9\dwesdn
+
+Add & Norm
+
+@ channel-wise addition
+
+Fig. 4. Details of the EIF module. Features fw and edge embedding &oy
+at low scale and high scale Sisigh> high are inputted and the enhanced feature
+at low scale fey is outputted.
+
+using multiscale model learning, each feature is fed into a
+linear classifier head.
+
+4) Edge Point Maps: The edge point maps delineate regions
+representing ambiguous edges through our proposed edge
+point generation method. Because the Sobel operator effec-
+tively processes images with grayscale gradients and noises,
+the edge map is obtained through the Sobel operator. We score
+the deviations to select locations with higher deviations, which
+are more blurry at the edges. In the edge map, a circle of
+radius r (set to 10 by default) is drawn closely along the edge,
+and the proportion of the defect area in this circle is denoted
+by p where we denote the deviation of each circled area by
+|p — 0.5|. Then, circles with larger p than 100 neighboring
+circles are screened by nonmaximum suppression. Finally, the
+filtered position of the circle’s center is mapped into the edge
+point map M, which helps the model focus on the ambiguous
+edge area.
+
+D. Loss Function
+
+To effectively evaluate the model’s performance during
+training, it is necessary to choose the loss function reasonably.
+Since the difference between the defect edge pixel value
+and the background pixel value is minimal in the defect
+segmentation field, the hybrid loss function is used to solve the
+influence of the low visibility of the sample. The hybrid loss
+mainly includes segmentation loss and point mapping loss.
+The segmentation loss Lgeg is used to monitor the predicted
+defect results. The point mapping loss Lp, is used to supervise
+the result of the edge estimation. The specific description is
+as follows:
+
+Lota = Lseg + Leot (9)
+ic
+Lseg = ri DY dpice (S, Si) (10)
+i=1
+1 4
+Leo = —— M;,M 11
+Pot Nas + Nox 2 bee( 1 i) (11)
+
+where @picg and ¢cg are the dice loss function and cross
+entropy function and {Si} {Mi}t_| are the ground-truth
+segmentation and edge point maps preproduced. The detailed
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+CHEN et al.: EEE-Net FOR SURFACE DEFECT DETECTION OF GLASS
+
+—
+$e)
+~~
+
+(b)
+
+Fig. 5. | Comparison of visualization before and after edge enhancement.
+(a) Test image. (b) Ground-truth. (c) Visualization before edge enhancement.
+(d) Visualization after edge enhancement.
+
+—
+(2)
+~~
+
+computation is as follows:
+
+Ppice (S, S) = 1 — 2% [S| * S1/(IS| +151) (12)
+éce(M, M) = —Mlog(M) — (1— M)log(1—M). (13)
+
+Given the initial segmentation label, S € RIXx4xW we per-
+
+form the down-sampling operation multiple times at varying
+rates in order to acquire the collection of ground-truth seg-
+mentation maps for deeply multiscale supervision, {Si}
+where S; € R!*(#/2")x(W/2"") For the point maps, we repeat
+
+the downsampling process until we get {Mi}t_, where M; €
+Rix H/2*1) x (w/a!)
+
+IV. EXPERIMENTS
+A. Datasets
+
+1) Mobile Phone Screen Surface Defect: The dataset [30]
+is made and presented by Open Laboratory on Human—Robot
+Interaction, Peking University. This dataset consists of
+1200 images and contains three types of defects: oil, stain,
+and scratch. The defects are pixel-level labeled by Labelme
+[38]. The images are collected by an industrial camera and
+the resolution is 1920 x 1080.
+
+2) Glass Surface Defect: Our dataset is built on images of
+GSDs obtained from real-life production lines. It is a dataset
+of glass phone screens, where each sample has a resolution of
+5120 x 5210 in size. In our work, 146 original defect images
+are used, and the corresponding pixel-level high-quality defect
+labels are made using the Labelme [38], which can mark the
+images in the form of lines and dots. Specifically, the pixels of
+bubbles, scratches, tin ash, and defect-free regions are marked
+as 1, 2, 3, and 0, respectively.
+
+In order to obtain accurately labeled glass defect images,
+we strictly follow the industry standard process for labeling,
+
+5029013
+
+and optimize the process for the low contrast and blurred edges
+of glass defect images.
+
+1) High-resolution images are obtained using complemen-
+tary metal—oxide—semiconductor (CMOS) cameras with
+backlighting. Each product collects 10-12 images from
+multiple angles and selects the clearest part for inspec-
+tion.
+
+2) Image preprocessing (image preprocessing is only used
+for label display, not for training and testing). Median
+filtering is used to denoise the image and protect the
+sharp edge information of the image. Process the feature
+information of the regions of interest (ROI) area, use the
+Sobel operator to extract the edge of the defect infor-
+mation, and highlight the defect information. Change the
+brightness and sharpness value of the image to make the
+defect display clear.
+
+3) In order to avoid the influence of subjective factors
+on labels, the labels are independently scored by three
+professional quality inspectors and then decided by a
+voting strategy.
+
+The dataset is randomly divided into 80% training set and
+20% test set. All images are empirically resized to (512 x
+512) considering the efficiency, and we do data augmentation
+including vertical flip, horizontal flip, and random scale change
+(limited 0.9-1.1).
+
+B. Implementation Details
+
+Each mini-batch includes eight images and we utilize Adam
+with an initial learning rate of 0.001 to optimize the network.
+The learning rate decreases in half when the loss on the vali-
+dation set has not dropped by 10 epochs. All the experiments
+are conducted on a single NVIDIA TESLA V100S 32G.
+
+The transformer encoder adopts a multilayer pyramid struc-
+ture, and the specific settings of each stage are shown in
+Table I. Normalization is applied using LayerNorm on the
+extractor to ensure feature stability. Each normalization layer
+is equipped with dropout regularization (p = 0.1). The acti-
+vation function used is LeakyReLU with a negative slope
+of 0.01. EIF module uses a four-head MSA mechanism for
+feature extraction, ensures stability through LayerNorm and
+LeakyReLU activation, and does not use dropout. The edge
+point mapping module uses three 2-D convolutional layers
+(3 x 3 kernels, stride 1, padding 1) with batch normalization
+and ReLU activation. Finally, a convolutional layer of size 1 x
+1 is used to efficiently integrate the edge point maps into the
+feature representation. The final linear classification head of
+the model uses MLP operations, utilizing 2-D convolutional
+layers with a kernel size of | x 1 and a stride of 1.
+
+C. Evaluation Metrics
+
+Two evaluation metrics, commonly used in semantic seg-
+mentation are used to evaluate the extraction performance of
+defects: mean intersection over union (mIoU) and accuracy.
+Dice is another representation of the Fl-score in the segmen-
+tation task, which is also calculated by precision and recall as
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 8 ---
+5029013
+
+TABLE II
+ABLATION STUDY ON DIFFERENT CONFIGURATION
+
+Configurations mloU(%) = Accuracy(%)
+PVTv2_FPN (baseline) 71.71 81.96
+PVTv2_MEE-Net 75.16 82.21
+PVTv2+SRB_FPN 79.96 86.39
+PVTv2+SRB_FPN+En-edge 80.33 86.50
+PVTv2+SRB_FPN+En-edge+De-edge 80.48 86.65
+PVTv2+SRB_MEE-Net (EEE-Net) 80.66 87.18
+follows:
+k
+TP
+IoU = 14
+me e412 TP TENG IP a)
+TN + TP
+Accuracy = (15)
+TN + TP + FN + FP
+. 2*TP
+Dice = —H—_ (16)
+2*TP + FN + FP
+a TP
+Precision = ———— (17)
+TP + FP
+Recall TP (18)
+eca = —_
+TP + FN
+
+where k is the number of defect types. In our experiments,
+k is set to 3. TP and TN represent the number of correctly
+classified defect and nondefective pixels, respectively. FP and
+FN represent the number of defects and nondefective pixels
+that are misclassified, respectively.
+
+D. Ablation Study
+
+In this section, we verify the validity of our model using
+SRB, En-edge, De-edge, and EIF, respectively. The proposed
+method is mainly based on the PVTv2_FPN [16] model, which
+is a baseline model, and this series of experiments is based on
+our GSD dataset.
+
+As shown in Table II, experimental results indicate that
+our network EEE-Net compared with baseline, the mloU and
+Accuracy are improved by 8.95% and 5.22%. To demonstrate
+the effectiveness of SRB, the network with SRB added to
+the encoder is compared with the baseline. The quantitative
+evaluation results show that the detection accuracy of the test
+set is improved after introducing SRB. The mlIoU and accu-
+racy of PVTv2_FPN With SRB are improved by 8.25% and
+4.43% than that of with PVTv2_FPN itself, respectively. Also,
+comparing EEE-Net and PVTv2+MEE-Net, it is obtained that
+with the addition of SRB, mloU, and accuracy improves by
+5.5% and 4.97%. The improvement of the model by adding
+SRB indicates that the efficient transformer block added with
+the SRB module is better at capturing the internal correlation
+of data or features than the transformer of the original network,
+so as to achieve higher accuracy. To illustrate the efficacy of
+our MEE-Net module, we sequentially add En-edge, De-edge,
+and Edge-enhanced on PVTv2 with SRB. The quantitative
+evaluation results also show that with the introduction of
+our module for MEE-Net, the detection accuracy improves
+gradually on the testing set. To verify the effectiveness of
+the En-edge block, it is found that the mloU and accuracy
+
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 72, 2023
+
+with the En-edge block are improved by 0.37% and 0.11%
+than that without the En-edge block. In addition, coupled
+with the De-edge gains further improvement on the test set,
+both mloU and accuracy improved by 0.15%. Since the two
+modules En-edge block and De-edge block focus on learning
+the embedding of edge knowledge, which is essential for
+mix edge enhancement, the improvement is limited yet not
+significant. After adding the EIF module to the model (EEE-
+Net), the mloU and accuracy are then improved by 0.18%
+and 0.53%. The full version of EEE-Net shows significant
+and consistent improvements on the test set, validating the
+effectiveness of our attention-based MEE-Net.
+
+We offer a visual comparison of the model’s performance
+before and after edge enhancement in Fig. 5. As illustrated, the
+model before the integration of edge enhancement can predict
+coarse defect regions, but it lacks the precision required to
+identify critical areas. In contrast, our model, incorporating
+edge enhancement, can differentiate distinct feature regions
+even when predicting indistinct edges. This capability signifi-
+cantly contributes to facilitating the intricate segmentation of
+glass defects.
+
+E. Comparative Experiments
+
+Comparative experiments are conducted to further
+validate the efficiency of the proposed scheme. We compare
+our model with eight state-of-the-art defect detection
+models among which five models are based on CNN
+methods including ©LRASPP_MobileNetV3-D8 [39],
+PSPNet_ResNeSt-101-D8 [40], DeepLabV3+_ResNeSt-
+101-D8 [41], KNet+DeepLabV3_ResNeSt-101-D8 [42],
+UperNet_convnext-T [43], and three models are based
+on transformer including PSPNet_Swin-T [34], Twins-
+UPerNet_PCPVT-B [44], and Segmenter_ViT-B_16 [45]. All
+experiments are conducted under the same environment and
+all deep-learning methods are performed on the same training
+set and with the default hyper parameters.
+
+1) Quantitative Evaluation: Among all the models in
+comparison, EEE-Net has satisfactory performance, both
+for our dataset GSD and for the public dataset MSD.
+Tables III and IV show the mlIoU, accuracy, dice, precision,
+recall, and the IoU value for each class of the compari-
+son experiments. Table HI shows the quantitative evaluation
+results obtained by various segmentation networks on the
+GSD dataset. EEE-Net performs better than the state-of-the-
+art model in terms of accuracy, dice, precision, and the overall
+evaluation mloU. Some models only focus on improving
+the global information of the network to improve the recall
+rate. For example, as a result of (1), the Recall rate of
+LRASPP_MobileNetV3-D8 is the highest, but other evalua-
+tion. For the test accuracy of each class, EEE-Net achieves
+the best IoU values in all four classes. Especially, for scratch
+and tin ash with low contrast and ambiguous edges, there is
+a higher IoU value improvement. Compared with the best
+existing segmentation model (8), the IoU value of scratch
+increased by 7.78%, and the tin ash IoU value increased by
+13.94%. These show that our model can effectively extract
+and identify edge detail features. As shown in Table IV,
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 9 ---
+CHEN et al.: EEE-Net FOR SURFACE DEFECT DETECTION OF GLASS 5029013
+
+(a) (b) (c) (d) (e) (f) (9) (h) (i) (j) (k)
+
+Fig. 6. Comparison of results from different methods on GSD dataset. (a) Test image. (b) LRASPP_MobileNetV3-D8. (c) PSPNet_Swin-T. (d) PSP-
+Net_ResNeSt-101-D8. (e) DeepLabV3+ _ResNeSt-101-D8. (f) Segmenter_ViT-B_16. (g) KNet+DeepLabV3_ResNeSt-101-D8. (h) UperNet_convnext-T.
+(i) Twins-UPerNet_PCPVT-B. (j) EEE-Net. (k) Ground-truth.
+
+TABLE III
+QUANTITATIVE EVALUATION METRICS FOR DIFFERENT DEFECT DETECTION METHODS FOR GSD DATASET
+
+mlIoU = Accuracy Dice Precision _ Recall IoU(%) for each class
+Method Backbone (%) (%) (%) (%) (%) —bubble scratch tin ash defect-Tree
+(1) LRASPP MobileNetV3-D8 59.07 73.97 83.59 86.32 91.53 47.54 44.36 46.87 97.50
+(2) PSPNet Swin-T 62.56 67.74 82.09 84.87 79.8 73.28 15.17 63.63 98.14
+(3) PSPNet ResNeSt-101-D8 64.45 75.49 73.45 82.29 71.29 66.31 47.35 46.32 97.83
+(4) DeepLabV3+ ResNeSt-101-D8 64.78 72.52 85.51 87.26 84.06 67.25 48.69 45.18 97.98
+(5) Segmenter ViT-B_16 67.11 74.12 81.23 82.16 80.72 74.19 30.21 65.76 98.29
+(6) KNet+DeepLabV3 = ResNeSt-101-D8 — 68.73 77.34 85.12 87.68 83.03 70.28 50.95 55.49 98.18
+(7) UperNet convnext-T 70.21 79.49 79.62 85.91 75.15 72.85 53.76 56.01 98.23
+(8) Twins-UPerNet PCPVT-B 73.79 81.68 85.51 87.26 84.06 73.84 56.82 65.89 98.59
+(9) MEE-Net convnext-T 73.98 82.55 87.84 88.53 87.42 75.84 53.15 68.34 98.60
+(10) MEE-Net PVTv2+SRB 80.66 87.18 90.89 91.37 90.45 79.14 64.60 79.83 99.07
+TABLE IV
+
+QUANTITATIVE EVALUATION METRICS FOR DIFFERENT DEFECT DETECTION METHODS FOR MSD DATASET
+
+mloU — Accurac Dice Precision Recall IoU(%) for each class
+Method Backbone (%) (%) * (%) (%) (%) oil scratch stain defect-free
+qd) PSPNet Swin-T 47.07 49.94 52.25 60.18 49.94 76.81 5.93 5.85 99.70
+(2) KNet+DeepLabV3 ResNeSt-101-D8 78.27 85.22 86.46 87.88 85.22 93.02 68.01 52.15 99.88
+(3) PSPNet ResNeSt-101-D8 78.37 83.22 94.02 94.53 93.52 94.58 68.15 50.86 99.89
+(4) Segmenter ViT-B_16 80.28 86.08 91.48 91.78 91.19 95.00 54.36 71.99 99.79
+(5) DeepLabV3+ ResNeSt-101-D8 82.92 88.64 86.41 90.23 83.22 94.50 72.83 64.42 99.91
+(6) LRASPP MobileNetV3-D8 84.83 91.84 91.38 91.05 91.84 91.90 75.31 72.21 99.91
+(7) Twins-UPerNet PCPVT-B 85.21 91.19 89.94 91.33 88.64 95.38 76.75 68.77 99.92
+(8) UperNet convnext-T 89.10 93.53 87.87 89.84 86.28 95.09 81.64 79.75 99.93
+(9) MEE-Net convnext-T 90.51 93.53 94.86 96.32 93.53 95.56 83.16 83.38 99.94
+(10) MEE-Net PVTv2+SRB 91.00 94.67 95.11 95.42 94.79 95.57 83.63 84.88 99.93
+on the MSD dataset, our proposed model shows the best 2) Qualitative Evaluation: Figs. 5 and 6 show qualitative
+
+results in terms of mIoU, accuracy, dice, precision, recall, and evaluation results that demonstrate our EEE-Net’s superiority
+the IoU for each class compared to state-of-the-art models. over the state-of-the-art models in terms of subjective defect
+For the identification of each class, similar to the results of integrity and quantitative metrics. The following can be seen.
+the GSD dataset, a larger improvement is achieved in the
+
+identification of defects with low contrast and ambiguous 1) It is challenging to accurately delineate the edges due
+edges like scratches and stains. to the defect of blurred boundaries. As shown in Fig. 6,
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 10 ---
+5029013
+
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 72, 2023
+
+(a) (b) (c) (d)
+
+Fig. 7.
+(d) PSPNet_ResNeSt-101-D8. (e) Segmenter_ViT-B_16. (f) DeepLabV3+_ResNeSt-101-D8. (g) LRASPP_MobileNetV3-D8. (h) Twins-UPerNet_PCPVT-B.
+(i) UperNet_convnext-T, (j) EEE-Net, (k) Ground-truth.
+
+2)
+
+3)
+
+4)
+
+5)
+
+(e)
+
+(i) (j) (k)
+
+Comparison of results from different methods on MSD dataset. (a) Test image. (b) PSPNet_Swin-T. (c) KNet+-DeepLabV3_ResNeSt-101-D8.
+
+EEE-Net can effectively reduce the noise of the defect
+edges and segment the defect edges more finely. In con-
+trast, other segmentation networks find it difficult to
+achieve accurate edge descriptions. The presence of
+significant noise information near defects and the lack
+of smooth edges in other networks is also evident in
+the second and third rows of Fig. 6 and the first row of
+Fig. 7 (orange arrows).
+
+For a defect with a complex shape and a large aspect
+ratio, it is very difficult to accurately describe its shape.
+As shown in the first and fourth rows of Fig. 6, and
+the second row of Fig. 7 (yellow arrows), EEE-Net
+can completely identify scratches, which is very close
+to the real result. The images recognized by other
+models are missing or redundant, forming intermittent
+and incomplete scratches.
+
+Defects sometimes overlap, making detection more diffi-
+cult. As shown in the fourth and fifth rows of Fig. 6 (red
+arrows), EEE-Net can accurately distinguish overlapping
+defects and accurately divide them. In contrast, other
+networks get overwhelmed when overlapping defects
+appear, failing to identify every defect in the region,
+resulting in missed defects not being identified.
+
+For small defects, it is often necessary to describe the
+region of the defect completely. Whether small defects
+can be detected, and the integrity of the detection is very
+challenging. As shown in the fourth row of Fig. 6 and
+the third row of Fig. 7 (blue arrows), EEE-Net can detect
+the area of small defects more accurately and more
+completely than other segmentation networks, which are
+difficult to identify or not completely detected by other
+networks.
+
+Low-contrast images with confusing defects often cause
+the model to fail to correctly distinguish between back-
+ground and defects, leading to the misidentification
+of defects. As shown in Fig. 6, EEE-Net can com-
+pletely and clearly distinguish background and defects,
+intuitively supporting the above quantitative results.
+In contrast, the other methods have, more or less, incom-
+pleteness or false alarm phenomenon in map integrity,
+or both.
+
+TABLE V
+
+THREE METRICS SHOW THE DETECTION EFFICIENCY
+OF DIFFERENT MODELS
+
+Mem Times Params
+Method Backbone (GB) (s) (M)
+
+LRASPP MobileNetV3-D8 — 17.38 0.71 33.28
+PSPNet Swin-T 17.11 0.39 42.96
+PSPNet ResNeSt-101-D8 — 28.87 1.06 71.66
+DeepLabV3+ ResNeSt-101-D8 = 26.74 1.00 66.28
+Segmenter ViT-B_16 18.92 0.66 102.39
+KNet + DeepLabV3 —ResNeSt-101-D8 =. 28.74 0.81 100.31
+UperNet convnext-T 15.96 0.58 60.13
+Twins-UPerNet PCPVT-B 26.28 0.79 73.69
+MEE-Net convnext-T 17.11 0.69 89.53
+MEE-Net PVTv2+SRB 20.24 0.56 81.97
+
+3) Efficiency Detection: Efficiency denotes an important
+evaluation metric of model performance. Table V shows
+the average detection time of our method and the eight
+state-of-the-art methods on the GSD test set. Experimen-
+tal results indicate that EEE-Net has the second highest
+detection efficiency (0.56 s/image) compared to other mod-
+els, which can meet real-time detection on the produc-
+tion line. Although LRASPP_MobileNetV3-D8 achieves the
+lowest Params, EEE-Net computes 26.78% faster than it
+(0.71 s/image). The detection efficiency of our model is faster
+than UperNet_convnext-T, although it has lower memory than
+our model. Specifically, the use of Efficient Transformer Block
+in our network can improve the detection rate with high
+accuracy, especially SRB can greatly improve the speed to
+adapt our model to industrial applications.
+
+Generally, the average detection time for online detection
+of glass defects is less than 2 s for each picture, and the
+size of the smallest defect that can be detected by the sys-
+tem is 0.03 mm [46]. The industry’s most advanced online
+detection system for mobile phone screens integrates deep-
+learning algorithms, distributed processing systems, and other
+technologies. The maximum speed can reach 0.8 s to detect
+a picture, and can detect point defects with a diameter of
+0.05 mm and a width of 0.02 mm linear defects, the system
+needs to accumulate and retain data to analyze various defects.
+The detection speed of our proposed model is 0.56 s per
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 11 ---
+CHEN et al.: EEE-Net FOR SURFACE DEFECT DETECTION OF GLASS
+
+picture, and the detection accuracy is 0.02 mm. The detection
+results are classified at the pixel level, and the position and
+size of the defect can be intuitively obtained from the image,
+which facilitates the continuous improvement of processes and
+procedures in factories. Therefore, our proposed model meets
+the online detection requirements.
+
+F. Discussion
+
+To illustrate the effectiveness of the transformer backbone,
+this article compares the transformer backbone with the CNN
+backbone. The CNN backbone adopts the state-of-the-art CNN
+network, taking the convnext-T backbone as an example, trans-
+former backbone adopts the PVTv2+SRB backbone. Only
+the backbone is changed, and other structures and parameters
+of the model are kept the same. On the GSD dataset, the
+quantitative evaluation results are shown in Table II (9) and
+(10). All evaluation metrics with transformer backbone are
+significantly improved. For different classes of defects, tin
+ash, and scratches with large differences in shape and size,
+the IoU value is improved most significantly. This shows
+that the transformer is conducive to promoting the model to
+learn the global information of defects, thereby improving the
+accuracy of detection results. On the MSD dataset, Table IV
+(9) and (10) yields the same result, except for the Precision
+value and the IoU of defect-free. The precision value is 0.9%
+lower than that in (9), and the IoU value of defect-free is very
+close to that in (9). We believe that the CNN is beneficial
+in the task of learning local information about edge regions
+and can help detect more edge regions. Compared with (9),
+both mloU, Accuracy, dice, and recall in (10) are significantly
+improved, which are 91.00%, 94.67%, 95.11%, and 94.79%,
+respectively.
+
+In the detection of GSDs, there are challenges such as low
+contrast and large intraclass differences. Due to the special
+optical properties of the glass, the color of the defect and
+the background are very similar, so the color cannot be used
+to distinguish the type of defect. Defects of the same class
+come in many shapes and sizes. For example, round tin ash is
+easily misrecognized because of its similar shape to bubbles.
+However, looking at that region widely, the bubble surface is
+smooth and the tin ash surface is rough. Some scratches have
+a large span or a large area of tin ash, occupying the whole
+image. In this case, the global information of the whole defect
+profile can be more accurately identified. In the experiments
+conducted in this study, the transformer backbone demon-
+strated more advantages than the CNN backbone in the task
+of surface defect detection.
+
+G. Failure Sample Analysis
+
+Failure samples of the proposed method are shown in Fig. 8.
+False positives (yellow box) and false negatives (green box)
+indicate wrongly predicted regions, respectively. It can be seen
+that the false positive regions appear near the regions where
+the background texture changes suddenly. This pronounced
+textural transition heightens the intricacy of network learning,
+thereby resulting in the erroneous categorization of defect-free
+backgrounds as defects. Moreover, due to the low contrast
+
+5029013
+
+(a)
+
+Fig. 8. Failed prediction sample. (a) Test image. (b) Ground-truth. (c) Pre-
+dicted mask of EEE-Net.
+
+between the glass background and the defect, there is no
+noticeable change in the pixel gradient between them, coupled
+with the influence of the more distinct textured background,
+leading to the loss of some object predictions.
+
+In this work, the influence of noisy backgrounds on the
+prediction of edge point maps is not taken into account. This
+situation can potentially affect the comprehensive and accurate
+description of the defect area using edge points. False edge
+points can lead to misguided guidance for defect segmentation,
+although favorable guidance in most cases.
+
+In future work, mitigating the impact of noisy backgrounds
+on defect segmentation becomes pivotal. This includes explor-
+ing strategies to model the image background and effectively
+disentangle it from the defect area given the distinct nature of
+edge point prediction compared to defect semantic segmenta-
+tion, the division of edge point prediction into separate model
+branches could potentially enhance the precision of outcomes
+across these distinct branches.
+
+V. CONCLUSION
+
+In this article, we propose EEE-Net to address the unique
+challenges of glass defect detection. The EEE-Net consists
+of an encoder and MEE-Net. The encoder constructs global
+dependencies of defect regions through multiple Efficient
+Transformer Blocks and introduces SRB for efficient infor-
+mation awareness. MEE-Net contains three key modules,
+En-edge block and De-edge block to preserve defect details’
+integrity; EIF to fully use multiscale and multilevel features.
+Qualitative and quantitative experimental evaluation results
+show that EEE-Net outperforms other state-of-the-art methods
+in all evaluation metrics on both GSD and MSD datasets.
+In addition, the computational efficiency of our model can
+meet the requirements of online visual inspection on glass
+production lines.
+
+REFERENCES
+
+[1] E. Westphal and H. Seitz, “A machine learning method for defect detec-
+tion and visualization in selective laser sintering based on convolutional
+neural networks,” Additive Manuf., vol. 41, May 2021, Art. no. 101965.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 12 ---
+5029013
+
+[4
+
+[6
+
+[9
+
+[10
+
+{11
+
+[12
+
+{13
+
+[14
+
+[15
+
+[16
+
+[17
+
+23
+
+Z. Zheng, H. Yang, L. Zhou, B. Yu, and Y. Zhang, “HLU2-Net:
+A residual U-structure embedded U-Net with hybrid loss for tire
+defect inspection,’ JEEE Trans. Instrum. Meas., vol. 70, pp. 1-11,
+2021.
+
+J. Sun, P. Wang, Y.-K. Luo, and W. Li, “Surface defects detection
+based on adaptive multiscale image collection and convolutional neural
+networks,” JEEE Trans. Instrum. Meas., vol. 68, no. 12, pp. 4787-4797,
+Dec. 2019.
+
+C. Li, X. Zhang, Y. Huang, C. Tang, and S. Fatikow, “A novel
+algorithm for defect extraction and classification of mobile phone screen
+based on machine vision,’ Comput. Ind. Eng., vol. 146, Aug. 2020,
+Art. no. 106530.
+
+S. Jain, G. Seth, A. Paruthi, U. Soni, and G. Kumar, “Synthetic
+data augmentation for surface defect detection and classification using
+deep learning,’ J. Intell. Manuf., vol. 33, no. 4, pp. 1007-1020,
+Apr. 2022.
+
+S. Minaee, Y. Boykov, F. Porikli, A. Plaza, N. Kehtarnavaz, and
+D. Terzopoulos, “Image segmentation using deep learning: A survey,”
+IEEE Trans. Pattern Anal. Mach. Intell., vol. 44, no. 7, pp. 3523-3542,
+Jul. 2022.
+
+C. Jian, J. Gao, and Y. Ao, “Automatic surface defect detection for
+mobile phone screen glass based on machine vision,” Appl. Soft Comput.,
+vol. 52, pp. 348-358, Mar. 2017.
+
+Z. Ren, F. Fang, N. Yan, and Y. Wu, “State of the art in defect detection
+based on machine vision,” Int. J. Precis. Eng. Manuf.-Green Technol.,
+vol. 9, no. 2, pp. 661-691, Mar. 2022.
+
+Y. Li and J. Li, “An end-to-end defect detection method for mobile
+phone light guide plate via multitask learning,’ IEEE Trans. Instrum.
+Meas., vol. 70, pp. 1-13, 2021.
+
+Z. Ly, D. Chen, R. Lou, and H. Song, “Industrial security solution for
+virtual reality,’ IEEE Internet Things J., vol. 8, no. 8, pp. 6273-6281,
+Apr. 2021.
+
+A. Choudhary, D. Goyal, and S. S. Letha, “Infrared thermography-
+based fault diagnosis of induction motor bearings using machine
+learning,” JEEE Sensors J., vol. 21, no. 2, pp. 1727-1734,
+Jan. 2021.
+
+Y. LeCun, Y. Bengio, and G. Hinton, “Deep learning,” Nature, vol. 521,
+no. 7553, pp. 436-444, 2015.
+
+G. Li and Y. Yu, “Visual saliency based on multiscale deep features,”
+in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 2015,
+pp. 5455-5463.
+
+J. Pan, D. Zeng, Q. Tan, Z. Wu, and Z. Ren, “EU-Net: A novel
+semantic segmentation architecture for surface defect detection of mobile
+phone screens,’ JET Image Proc., vol. 16, no. 10, pp. 2568-2576,
+Aug. 2022.
+
+A. Dosovitskiy et al., “An image is worth 16x16 words: Transformers
+for image recognition at scale,” in Proc. Int. Conf: Learn. Represent.
+(ICLR), 2021, pp. 1-22.
+
+W. Wang et al., “PVT v2: Improved baselines with pyramid vision
+transformer,’ Comput. Vis. Media, vol. 8, no. 3, pp. 415-424,
+Sep. 2022.
+
+L. Gao, J. Zhang, C. Yang, and Y. Zhou, “Cas-VSwin transformer: A
+variant Swin transformer for surface-defect detection,’ Comput. Ind.,
+vol. 140, Sep. 2022, Art. no. 103689.
+
+X. Xie, Y. Huang, W. Ning, D. Wu, Z. Li, and H. Yang, “RDAD:
+A reconstructive and discriminative anomaly detection model based
+on transformer,” Int. J. Intell. Syst., vol. 37, no. 11, pp. 8928-8946,
+Nov. 2022.
+
+D. Zhu et al., “CREDO: Efficient and privacy-preserving multi-
+level medical pre-diagnosis based on ML-kNN,” Inf. Sci., vol. 514,
+pp. 244-262, Apr. 2020.
+
+G. Ma, L. Yu, H. Yuan, W. Xiao, and Y. He, “A vision-based method
+for lap weld defects monitoring of galvanized steel sheets using con-
+volutional neural network,” J. Manuf: Processes, vol. 64, pp. 130-139,
+Apr. 2021.
+
+J. Luo, Z. Yang, S. Li, and Y. Wu, “FPCB surface defect detection: A
+decoupled two-stage object detection framework,” JEEE Trans. Instrum.
+Meas., vol. 70, pp. 1-11, 2021.
+
+D. Tabernik, S. Sela, J. Skvaré, and D. Skoéaj, “Segmentation-based
+deep-learning approach for surface-defect detection,” J. Intell. Manuf,
+vol. 31, no. 3, pp. 759-776, Mar. 2020.
+
+L. Yang, F. Zhou, and L. Wang, “A scratch detection method based on
+deep learning and image segmentation,’ IEEE Trans. Instrum. Meas.,
+vol. 71, pp. 1-12, 2022.
+
+24]
+
+30]
+
+31]
+
+32]
+
+37]
+
+38]
+
+39]
+
+44]
+
+45]
+
+46]
+
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 72, 2023
+
+X. Zhou, H. Fang, X. Fei, R. Shi, and J. Zhang, “Edge-aware
+multi-level interactive network for salient object detection of strip
+steel surface defects,’ JEEE Access, vol. 9, pp. 149465-149476,
+2021.
+
+A. Vaswani et al., “Attention is all you need,” in Proc. Adv. Neural Inf.
+Process. Syst., vol. 30, 2017, pp. 6000-6010.
+
+W. Wang et al., “CrossFormer: A versatile vision transformer hinging
+on cross-scale attention,” in Proc. Int. Conf. Learn. Represent. (ICLR),
+2022.
+
+H. Touvron, M. Cord, M. Douze, F. Massa, A. Sablayrolles, and
+H. Jégou, “Training data-efficient image transformers & distillation
+through attention,’ in Proc. Int. Conf. Mach. Learn. (ICML), 2021,
+pp. 10347-10357.
+
+J. Bozic, D. Tabernik, and D. Skocaj, “End-to-end training of a two-stage
+neural network for defect detection,” in Proc. 25th Int. Conf. Pattern
+Recognit. (ICPR), Jan. 2021, pp. 5619-5626.
+
+Z. Hou, B. Yu, and D. Tao, “BatchFormer: Learning to explore
+sample relationships for robust representation learning,’ in Proc.
+IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 2022,
+pp. 7246-7256.
+
+J. Zhang, R. Ding, M. Ban, and T. Guo, “FDSNeT: An accu-
+
+rate real-time surface defect segmentation network,” in Proc. IEEE
+Int. Conf: Acoust., Speech Signal Process. (ICASSP), May 2022,
+pp. 3803-3807.
+
+S. Niu, B. Li, X. Wang, S. He, and Y. Peng, “Defect atten-
+
+tion template generation cycleGAN for weakly supervised  sur-
+face defect segmentation,’ Pattern Recognit., vol. 123, Mar. 2022,
+Art. no. 108396.
+
+Q. Zou, Z. Zhang, Q. Li, X. Qi, Q. Wang, and S. Wang, “Deep-
+Crack: Learning hierarchical convolutional features for crack detec-
+tion,’ IEEE Trans. Image Process., vol. 28, no. 3, pp. 1498-1512,
+Mar. 2019.
+
+W. Wang et al., “Pyramid vision transformer: A versatile backbone for
+dense prediction without convolutions,” in Proc. IEEE/CVF Int. Conf.
+Comput. Vis. (ICCV), Oct. 2021, pp. 548-558.
+
+Z. Liu et al., “Swin transformer: Hierarchical vision transformer using
+shifted windows,” in Proc. IEEE/CVF Int. Conf: Comput. Vis. (ICCV),
+Oct. 2021, pp. 9992-10002.
+
+J. Gehring, M. Auli, D. Grangier, D. Yarats, and Y. N. Dauphin,
+“Convolutional sequence to sequence learning,” in Proc. Int. Conf. Mach.
+Learn. (ICML), 2017, pp. 1243-1252.
+
+N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov,
+and S.  Zagoruyko, “End-to-end object detection with
+transformers,” in Proc. Eur. Conf. Comput. Vis. (ECCV), 2020,
+pp. 213-229.
+
+J. Canny, “A computational approach to edge detection,’ JEEE
+Trans. Pattern Anal. Mach. Intell., vol. PAMI-8, no. 6, pp. 679-698,
+Nov. 1986.
+
+B.C. Russell, A. Torralba, K. P. Murphy, and W. T. Freeman, “LabelMe:
+A database and web-based tool for image annotation,” Int. J. Comput.
+Vis., vol. 77, nos. 1-3, pp. 157-173, May 2008.
+
+A. Howard et al., “Searching for MobileNetV3,” in Proc. IEEE/CVF Int.
+Conf. Comput. Vis. (ICCV), Oct. 2019, pp. 1314-1324.
+
+H. Zhao, J. Shi, X. Qi, X. Wang, and J. Jia, “Pyramid scene parsing
+network,” in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR),
+Jul. 2017, pp. 6230-6239.
+
+L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam,
+“Encoder—decoder with atrous separable convolution for semantic image
+segmentation,” in Proc. Eur. Conf: Comput. Vis. (ECCV), Sep. 2018,
+pp. 801-818.
+
+W. Zhang, J. Pang, K. Chen, and C. C. Loy, “K-Net: Towards
+unified image segmentation,’ in Proc. NeurIPS, vol. 34, 2021,
+pp. 10326-10338.
+
+Z. Liu, H. Mao, C.-Y. Wu, C. Feichtenhofer, T. Darrell, and
+S. Xie, “A ConvNet for the 2020s.’ in Proc. IEEE/CVF
+Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 2022,
+
+pp. 11966-11976.
+
+X. Chu et al., “Twins: Revisiting the design of spatial attention in vision
+transformers,” in Proc. Adv. Neural Inf. Process. Syst., vol. 34, 2021,
+pp. 9355-9366.
+
+R. Strudel, R. Garcia, I. Laptev, and C. Schmid, “Segmenter: Trans-
+former for semantic segmentation,’ in Proc. IEEE/CVF Int. Conf:
+Comput. Vis. (ICCV), Oct. 2021, pp. 7242-7252.
+
+H. B. Yao, J. Ping, G. D. Ma, L. W. Li, and J. N. Gu, “The system
+research on automatic defect detection of glasses,” Appl. Mech. Mater.
+vol. 437, pp. 362-365, Oct. 2013.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 13 ---
+CHEN et al.: EEE-Net FOR SURFACE DEFECT DETECTION OF GLASS
+
+ps
+£
+
+Yongqi Chen received the M.Eng. degree in elec-
+tronic information from the Guangdong University
+of Technology, Guangzhou, China, in 2023. She is
+currently pursuing the Ph.D. degree with Shenzhen
+University, Shenzhen, China.
+
+Her research interests include computer vision and
+machine learning.
+
+Jiawei Pan is currently pursuing the Ph.D. degree
+with the Guangdong University of Technology,
+Guangzhou, China.
+
+His current research interests include deep learn-
+ing, computer versions, and defect detection.
+
+Jiayu Lei is currently a Researcher with the Data
+Center of Meizhou People’s Hospital (Meizhou
+Academy of Medical Sciences), Meizhou, China.
+Her current research interests include data analytics,
+data mining, and deep learning.
+
+Deyu Zeng received the Ph.D. degree from the
+Guangdong University of Technology, Guangzhou,
+China, in 2022.
+
+He is currently a Post-Doctoral Researcher with
+the College of Mechatronics and Control Engi-
+neering, Shenzhen University, Shenzhen, China. His
+current research interests include machine learning,
+computer versions, and defect detection.
+
+5029013
+
+Zongze Wu received the B.S. degree in material
+forming and control, the M.S. degree in control
+science and engineering, and the Ph.D. degree in
+pattern reorganization and intelligence systems from
+Xi’an Jiaotong University, Xi’an, China, in 1999,
+2002, and 2005, respectively.
+
+He is currently a Full Professor with the College
+of Mechatronics and Control Engineering, Shenzhen
+University, Shenzhen, China. He has served as the
+Director of the Guangdong Discrete Manufactur-
+ing Knowledge Automation Engineering Technology
+Research Center and the Vice Director of the Guangdong—-HongKong—Macao
+Joint Laboratory for Smart Discrete Manufacturing, Guangzhou, China.
+He has authored or coauthored 70 SCI-indexed papers, which include IEEE
+TRANSACTIONS ON AUTOMATIC CONTROL, Automatica, IEEE TRANSAC-
+TIONS ON CYBERNETICS, IEEE TRANSACTIONS ON SYSTEMS, MAN, AND
+CYBERNETICS: SYSTEMS, IEEE/CAA JOURNAL OF AUTOMATICA SINICA,
+IEEE TRANSACTIONS ON IMAGE PROCESSING, IEEE TRANSACTIONS ON
+CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY, Pattern Recognition,
+and Signal Processing.
+
+Changsheng Chen (Senior Member, IEEE) received
+the B.Eng. degree in software engineering from
+Sun Yat-sen University, Guangzhou, China, in 2008,
+and the Ph.D. degree in electrical and electronic
+engineering from Nanyang Technological University,
+Singapore, in 2013.
+
+From 2013 to 2015, he worked as a Post-Doctoral
+Research Associate with the HKUST Barcode
+Group, Department of Electronic and Computer
+Engineering, The Hong Kong University of Science
+and Technology, Hong Kong. Since 2016, he has
+been with the Guangdong Key Laboratory of Intelligent Information Pro-
+cessing and the Key Laboratory of Media Security, College of Electronics
+and Information Engineering, Shenzhen University, Shenzhen, China, where
+he is currently an Associate Professor. His current research interests include
+multimedia forensics and security, pattern recognition, and machine learning.
+
+Dr. Chen received the First Prize in the World Final of the Inno-China
+Entrepreneurship Competition 2015. He serves as a reviewer for [EEE
+TRANSACTIONS ON INFORMATION FORENSICS AND SECURITY, IEEE
+TRANSACTIONS ON IMAGE PROCESSING, and IEEE TRANSACTIONS ON
+SIGNAL PROCESSING.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:20 UTC from IEEE Xplore. Restrictions apply.

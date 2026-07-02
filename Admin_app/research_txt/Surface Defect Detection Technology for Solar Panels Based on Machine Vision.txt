@@ -1,0 +1,641 @@
+--- Page 1 ---
+2024 IEEE 7th Information Technology, Networking, Electronic and Automation Control Conference (ITNEC) | 979-8-3503-7080-5/24/$31.00 ©2024 IEEE | DOI: 10.1109/ITNEC60942.2024.10733164
+
+IEEE ITNEC (ISSN: 2693-3128)
+
+Surface Defect Detection Technology for Solar Panels
+Based on Machine Vision
+
+Bin Zheng '", Yunjin Yang '
+
+1. School of Intelligent Manufacturing, Panzhihua University, Panzhihua, Sichuan
+
+*Corresponding Author: Zheng Bin
+
+Abstract—This study aims to address the challenges faced
+by traditional spatial defect detection algorithms when
+dealing with solar panels with complex grid line texture
+details. An innovative surface defect detection algorithm
+based on frequency domain filtering is proposed. To
+effectively capture and analyze surface defects of solar
+panels, a high-precision machine vision image acquisition
+system was first designed, which can stably obtain solar
+panel images containing subtle defects. Subsequently,
+median filtering is applied to the collected images to remove
+noise, and the emphasis enhancement technique is applied
+to improve image contrast. The image is then split into
+three color channels, R, G, and B, for optimization
+processing based on specific features. In the core part of the
+algorithm, the preprocessed R channel image is selected as
+the analysis object, and the Fast Fourier Transform (FFT)
+is used to convert it to the frequency domain, forming a
+spectral image. Through a carefully designed frequency
+domain filtering strategy, high-frequency components and
+isolated noise representing grid line texture details in the
+spectrum are effectively filtered out, thereby preserving key
+information related to defects. Subsequently, the processed
+spectral image was transformed back into the spatial
+domain using Inverse Fast Fourier Transform (IFFT),
+resulting in an image with significantly reduced texture
+interference. Finally, the Otsu automatic threshold
+segmentation method was applied to divide the image into
+regions, and combined with morphological processing to
+further refine the segmentation results, achieving accurate
+
+recognition and extraction of surface defects on solar panels.
+
+Experimental verification shows that the algorithm not only
+has excellent robustness and can accurately identify defects
+in complex texture backgrounds, but also exhibits high
+detection speed and accuracy, providing a detection method
+for quality control in the solar panel manufacturing
+industry.
+Keywords—solar
+transform; Otsu
+
+panels; surface defects; Fourier
+
+I. INTRODUCTION
+
+With the rapid development of society, the global
+demand for renewable energy continues to grow. Solar
+energy, as a clean and renewable energy source, plays a
+pivotal role in the process of energy structure
+transformation. As the core component of solar power
+generation systems, the performance and reliability of
+solar panels directly affect the energy efficiency and
+cost-effectiveness of the entire system. Therefore,
+people's requirements for the quality of solar panels are
+increasing, and surface defect detection is an important
+link "!, Solar panels are prone to cracking during
+manufacturing, transportation, and on-site operation, and
+
+979-8-3503-7080-5/24/$31.00 ©2024 IEEE
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:21 UTC from IEEE Xplore. Restrictions apply.
+
+1831
+
+Email: 22198334@qq.com
+
+micro-cracks reduce the mechanical strength of the chips.
+It is easy to generate bubbles, cracks in the back panel
+polymer, or surface contamination, which not only affects
+the aesthetics of solar panels but also reduces their service
+life and increases maintenance costs.
+
+It is crucial to timely detect and repair surface defects
+to ensure the effective operation and stability of solar
+panels. Yang proposed a solar panel fault diagnosis
+system based on image preprocessing, which introduces a
+convolutional block attention module to improve the
+accuracy "!, Francisco applied infrared thermal imaging
+technology to segment and detect solar panel images on a
+flat camera, using temperature differences to determine
+damaged areas “!, Liu used histogram peak distribution
+and fractional calculus for image preprocessing and
+proposed the Moving Least Squares Regression algorithm
+for determining the location of defects in solar panels).
+Moath installed thermal cameras and CCDs on unmanned
+aerial vehicles, and the collected video data was
+transmitted back to the ground for defect area
+segmentation by using the edge detection algorithm "*,
+
+Traditionally, surface defect detection of solar panels
+has focused on spatial domain processing, but this paper
+introduces frequency domain processing methods for
+their unique grid textures. Firstly, the original image is
+preprocessed and enhanced, then converted to the
+frequency domain and analyzed, effectively utilizing
+Gaussian filtering technology to eliminate complex grid
+texture interference. This step aims to highlight potential
+defect features. Subsequently, the image is transformed
+back into the spatial domain for direct observation and
+manipulation. Ultimately, the segmentation and
+recognition of defect areas were achieved, and the
+accuracy and efficiency of segmentation were
+scientifically evaluated by constructing a _ binary
+confusion matrix, providing a more accurate and efficient
+solution for quality monitoring of solar panels.
+
+Il. TESTING EQUIPMENT AND PROCESS DESIGN
+
+To achieve fast and high-quality acquisition of surface
+images of solar panels and support subsequent precise
+defect detection and analysis, the paper provides a
+detailed introduction to a solar panel surface defect
+detection device. The device integrates advanced image
+acquisition technology to improve detection efficiency
+and accuracy, ensuring the quality control level of the
+solar panel production line. The core of the device lies in
+its high-pixel CCD industrial area array camera, which is
+known for its excellent imaging capabilities. It can
+
+--- Page 2 ---
+capture subtle texture changes and potential defects on the
+surface of solar panels, providing a detailed data
+foundation for subsequent image processing and analysis.
+Combined with a high brightness and high uniformity
+LED light source system, the device ensures clear and
+shadow-free images even in complex lighting
+environments, effectively avoiding the interference of
+reflections on detection results.
+
+As an important component of the device, the light
+source adjustment device allows operators to flexibly
+adjust the brightness and illumination angle of the light
+source according to actual needs, to meet the detection
+requirements of different solar panel surfaces. This
+flexibility improves detection accuracy and enhances the
+universality and adaptability of the device. Table 1
+provides a detailed list of the main technical parameters
+of the camera, including pixel resolution, frame rate,
+power range of the light source, and adjustment accuracy.
+These parameters reflect the outstanding performance of
+the camera in image acquisition.
+
+TABLE I. CAMERA MAIN TECHNICAL PARAMETERS
+
+Parameter name Parameter value
+
+Camera model MER-500-14GC
+
+Data interface GivE Vision
+Resolution / (pixel pixel) 2592x1944
+Frame rate /fps 14
+
+Pixel size / (umm) 2.2x2.2
+Sensor 1/2.5” COMS
+Black and White / Color Color
+
+A/D 12bit
+
+Optical Interface C
+
+The processing flow is crucial in dealing with surface
+
+defects on solar panels. This process aims to extract
+useful information from the original image through a
+series of steps, and ultimately achieve accurate
+identification and localization of defects. The entire
+processing flow can be summarized as the following key
+stages. Firstly, image preprocessing is the foundation of
+the entire processing flow. The main purpose of this stage
+is to remove noise interference from the image, such as
+dust particles, sensor noise, etc., while correcting the
+geometric distortion and color deviation of the image,
+providing clean and accurate image data for subsequent
+processing.
+
+Subsequently, it enters the image enhancement stage.
+At this stage, advanced image processing techniques such
+as histogram equalization and sharpening filtering are
+utilized to further process the preprocessed image,
+enhancing useful information such as edges and textures
+while suppressing useless information such as
+background noise, making defect features more
+prominent, and facilitating subsequent detection. Next,
+frequency domain Gaussian filtering is used for
+processing. By converting the image to the frequency
+domain and using the Gaussian filtering function to filter
+the spectral image, high-frequency components
+
+1832
+
+representing complex textures and isolated noise are
+effectively removed, while low-frequency information
+related to defects is retained. This step is the core of the
+processing flow, which significantly reduces the
+interference of the texture background and improves the
+accuracy of defect detection. Finally, the image is
+segmented and subjected to morphological processing. By
+using Otsu and other automatic threshold segmentation
+methods, the processed image is segmented into defect
+areas and non-defect areas. By performing morphological
+operations such as erosion, dilation, opening, closing, etc.,
+the segmentation results are further refined, noise points
+are removed, holes are filled, and the defect contours are
+made clearer and more accurate.
+
+Il. IMAGE PREPROCESSING AND CHANNEL
+
+SPLITTING
+
+A. Image Preprocessing
+
+The original images collected by the solar panel
+surface defect detection device constructed are shown in
+Fig.1. The images collected by the system contain noise,
+which can interfere with post-processing. To improve
+image quality and enhance defect extraction accuracy,
+the image is filtered and de-noised. The dust and white
+spots on the solar panel resemble salt and pepper noise.
+To avoid misjudgment in post-processing, median
+filtering is used to remove them. The principle of median
+filtering is shown in equation (1).
+
+(1)
+
+m-1|
+Here, f(x, y) is the initial image data. g(x, y) represents
+the data of the image after being sorted in descending
+order. m is the dimension size of the filtering kernel
+applied in the image processing process, used for feature
+extraction or smoothing of local regions. The image
+obtained after median filtering is shown in Fig.2.
+
+Fig.1. Original Image. Fig.2. Median filtering.
+
+~1,0,1,---
+
+Bb
+
+The image after noise reduction processing has
+blurred edge details due to smoothing, which is not
+conducive to feature filtering in the later stage. Therefore,
+the image is enhanced by the emphasize operation. The
+principle of the emphasize operation is to first apply mean
+filtering to the gray-scale image, multiply the result by
+subtracting the original gray-scale from the mean filtered
+gray-scale by the influence factor, and finally add the
+original gray-scale value. This operation can make it
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:21 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+clearer. The mathematical principle of the emphasize
+operation is shown in equation (2) and equation (3).
+
+g(x) =< fey)
+
+(x,y)EeG
+
+(2)
+
+res = [S(x, y)-2(x, y)] * Factor+ f(x,y) (3)
+
+Here, f(x, y) represents the original gray-scale values
+of each point on the image and is a direct reflection of the
+brightness information of the image. G defines a local
+area covered by a filtering kernel for analyzing the
+correlation between adjacent pixels in an image. M and N
+respectively define the size of the filtering kernel, which
+affects the neighborhood range considered during the
+processing. g(x, y) is the new gray-scale value calculated
+through a mean filtering operation, aimed at smoothing
+the image. Factor, as an influencing factor, can adjust the
+filtering strength. res represents the enhanced result of the
+image after a series of processing. The image obtained
+after image enhancement is shown in Fig.3.
+
+B. Channel Splitting
+
+The collected image is an RGB image, which contains
+rich information. To improve image quality and
+processing speed, and avoid system errors, the collected
+image is divided into three color channels. They are R, G,
+and B, as shown in Fig.4, Fig.5, and Fig.6 respectively. In
+image processing, after splitting the R, G, B color
+channels, individual adjustments and edits can be made to
+each color channel of the image, to more finely control
+the color of the image, such as enhancing the saturation of
+specific colors or adjusting the brightness of a certain
+channel. Segmenting the image reveals the most
+prominent surface defect areas in the R channel, which
+becomes the core basis for subsequent analysis. Based on
+this, all subsequent operations will be closely centered on
+the R channel to ensure accurate identification and
+processing of defect areas.
+
+Fig.3. Emphasize enhancement. Fig.4. R channel.
+
+Fig.5. G channel.
+
+Fig.6. B channel
+
+1833
+
+IV. FREQUENCY DOMAIN GAUSSIAN FILTERING
+
+BASED ON FOURIER TRANSFORM
+
+The grid lines on the surface of solar panels are
+typical regular texture features that can interfere with
+subsequent segmentation and reduce accuracy. The image
+processing methods in the spatial domain have a poor
+effect on texture removal, so the paper introduces a
+frequency domain filtering method based on the Fourier
+transform. Fourier transform is the transformation of a
+function between the spatial and frequency domains,
+commonly used in signal processing. In the frequency
+domain, different features of an image, such as edges,
+textures, etc., will be manifested at different frequencies.
+The image is composed of independent pixels, and the
+two-dimensional discrete Fourier transform method has a
+slow operation speed, so the fast Fourier transform
+algorithm is used for processing. The processing flow of
+the two-dimensional discrete Fourier transform is as
+follows. Firstly, the fast Fourier transform algorithm is
+performed frequency domain transformation, which
+would significantly reduce computational complexity and
+enables efficient execution of the originally complex
+transformation process. Subsequently, a Gaussian
+filtering function is constructed based on the processing
+requirements, which appears as a smooth low-pass filter
+in the frequency domain and can effectively suppress
+high-frequency noise. Next, the frequency domain image
+is convolved with the constructed Gaussian filtering. This
+operation enhances the low-frequency information of the
+image, such as the overall structure and main features, by
+filtering out high-frequency components, while
+weakening details and noise. Finally, by using the inverse
+fast Fourier transform technique, the frequency domain
+processed image is transformed back into the spatial
+domain, achieving image smoothing, enhancing feature
+representation, and simplifying the subsequent analysis
+and recognition process. Taking an image f(x, vy) with M x
+N pixels as an example, FFT processing is first performed
+on it to obtain a spectral image F (u, v).
+
+There is no one-to-one correspondence between the
+points on the spectral image and the original image, and
+the points with different brightness represent the strength
+of the difference between the gray-scale values and the
+domain on the original image. Low-frequency
+components tend to gather in the center of the spectrum
+and gradually disperse towards the edges as the frequency
+increases, which can easily result in isolated noise points
+appearing in the edge regions. When optimizing the
+spectrum view, attention should be paid to the abnormal
+bright spots in the high-frequency region, which are often
+a visual manifestation of noise. Through technical means,
+they can be effectively filtered out or weakened to
+improve the accuracy of signal analysis. The texture
+details have a significant gray-scale difference from the
+surrounding area, which is reflected as high-frequency
+components in the spectral image, namely the parts far
+from the center of the spectrum and sporadic noise. The
+mathematical formula for frequency domain filtering of
+Fourier transform is shown in equation (4).
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:21 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+M-1N-1
+Fur)= >> fonve
+u=0 v=0
+Here, F' (u, v) is the image that describes the spatial
+domain information of the image. Its size is defined by
+two dimensions, M and N, corresponding to the number
+of horizontal and vertical pixels, respectively. F (u, v) is
+the spectral image obtained by a fast Fourier transform,
+which reflects the characteristics of the image. It is the
+important means of image analysis, processing, and
+enhancement. To decrease the influence of texture details
+on subsequent processing work, a Gaussian function is
+constructed as the transfer function G (wu, v), which is
+convolved with the spectral image to attenuate
+high-frequency components and obtain the filtered
+spectral image H (u, v), as shown in equation (5) and
+equation (6), respectively.
+
+4, UX vy
+22(—+—
+J 7] w?
+
+(4)
+
+G(u,v) = 5 eo (5)
+210
+HA (u,v) = Gu, v) Fu, v) (6)
+
+As a key parameter of the Gaussian function, o
+characterizes the standard deviation of Gaussian
+distribution and affects the smoothness of filtering. G (u,
+v) is the spectral image processed by Gaussian filtering,
+which aims to reduce the interference of high-frequency
+noise while preserving important features of the image. H
+(u, v) usually represents a convolution operation used to
+achieve filtering effects in the frequency domain. The
+smoothed frequency domain image is subjected to IFFT
+processing. After Gaussian filtering, the high-frequency
+components are reduced and the texture details are
+eliminated, as shown in equation (7).
+
+M-=1N-1 jon (ey
+fev Y= > VH(wvye “MN (7)
+u=0 v=0
+
+Snew (x, ¥) is a spatial image processed by inverse fast
+Fourier transform. The parameter o is used to control the
+degree of dispersion of the weight distribution and
+directly determines the final smoothness of the spectral
+image. If the o value is too small, the texture details of the
+grid lines cannot be completely removed. If the o value is
+too large, the spatial image after IFFT conversion will be
+blurred and cannot be further segmented '!, Through
+multiple experiments, it has been found that when the
+value of o is two, the processing effect is optimal, as it
+can remove high-frequency texture details while
+preserving the structure of defect areas. Fig.7 shows the
+image of the solar panel after frequency domain filtering.
+
+Fig.7. Image of solar panel after frequency domain filtering.
+
+V. IMAGE SEGMENTATION AND MORPHOLOGICAL
+PROCESSING
+
+A. Image Segmentation
+
+In image frequency domain analysis and difference
+enhancement techniques, the significant frequency
+domain differences between normal and defect areas
+provide a powerful basis for accurate identification in
+surface detection of solar panels. Introducing the
+maximum inter-class variance method, a classic adaptive
+threshold segmentation algorithm that automatically
+divides images into foreground and _ background
+categories based on the clustering characteristics of
+gray-scale histograms. The maximum inter class variance
+method optimizes the inter-class variance to maximize the
+contrast of gray-scale values between two classes while
+minimizing the dispersion of gray-scale values within
+each class, thus achieving clear and _ efficient
+segmentation of image content. This method not only
+enhances the intelligence level of image analysis, but also
+significantly improves the accuracy of subsequent defect
+detection, classification, and evaluation processing steps.
+
+Extract the gray-scale values of N pixels within the
+region of interest (ROI) and construct an array G = (g),
+22;---» Zn) covering L gray-scale levels. For each gray-scale
+value g (0<g<ZL), count its occurrence frequency as n (g),
+and then calculate the proportion of this gray-scale value
+in the region of interest, p (g)=n (g)/N. Set a threshold ¢ (0
+<t<L-1) to divide the gray-scale values into two groups,
+G, and G», which contain N,(f) and N,(t) pixels
+respectively, as shown in equation (8) and equation (9),
+thus achieving gray-scale division.
+
+N= ¥in(g) (8
+
+G
+N,(t)= >) n(g) (9)
+G=t+l
+The proportion of pixels in G; and G» to the total
+pixels within the ROI is P; (f) and P, (4), respectively, as
+shown in equation (10) and equation (11).
+
+R= (10)
+pj= 2 (11)
+
+In the equation, the sum of pixel gray-scale values in
+G, and G; is S; (f) and S) (A), respectively, as shown in
+equation (12) and equation (13).
+
+5) => gn(g) (12)
+
+S,)= >) gn(g) (13)
+
+G=t+1
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:21 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+Therefore, the average gray-scale values in G, and G;
+are M, (t) and M, (A, respectively, as shown in equation
+(14) and equation (15). The average gray-scale value of
+the image is M, as shown in equation (16).
+
+_ S(t)
+M((t)= No) (14)
+_ S(t)
+M,(t)= NO o) (15)
+_ S,(t)
+M =S,(t)+ NO + N,(t) (16)
+
+When the threshold is ¢, the inter-class variance of G;
+and Gis shown in equation (17).
+
+o =P()[M,(O)-M] +PR0[M,0-M] 7)
+
+When ¢t © (0, L-1) is traversed and the inter-class
+variance reaches its maximum value, the final
+segmentation threshold is obtained.
+
+B. Morphological Processing
+
+Morphological processing is a commonly used
+technique in black-and-white binary image processing,
+which can effectively enhance region boundaries, and
+remove burrs and noise. Considering that the segmented
+area has covered the defect area, but there are holes in the
+area, it is decided to perform a closing operation on it to
+fill the holes in the area, and smooth the boundary
+without increasing the area. The closed operation can be
+seen as first expanding the image and then corroding it, as
+shown in equation (18).
+
+AeS =(A®S)OS (18)
+
+Here, A represents the data file of a binary image, and
+its internal features are analyzed in detail through the
+guidance of structural element. S represents the structural
+elements of morphological operations, which interact
+with A to promote the recognition and extraction of
+specific morphological structures in the image. By
+performing mathematical morphological operations on
+the solar panel images, defect extraction images were
+obtained, as shown in Fig.8.
+
+Fig.8. Defect extraction image of solar panels.
+
+VI.
+
+This research proposes an efficient solar panels
+surface detection algorithm analogy framework based on
+frequency domain filtering to address the limitations
+encountered by traditional spatial processing algorithms
+in processing surface texture features of solar panels.
+
+CONCLUSION
+
+1835
+
+Through finely designed preprocessing steps, including
+image de-noising and emphasis enhancement techniques,
+the image quality has been effectively improved, laying a
+solid foundation for subsequent processing. The core lies
+in using FFT to convert the image to the frequency
+domain, and then constructing and applying Gaussian
+filtering functions to filter out texture details and scattered
+noise far from the center of the spectrum. This strategy
+significantly reduces the interference of background
+texture on defect detection. After inverse IFFT
+transformation, the image presents a clearer and purer
+form with reduced texture details, creating favorable
+conditions for subsequent Otsu automatic threshold
+segmentation and morphological processing. The
+experimental results show that the algorithm not only
+significantly improves the speed of surface defect
+detection of solar panels, but also significantly improves
+the accuracy of detection, demonstrating strong
+robustness and practicality. In summary, the detection
+algorithm based on frequency domain filtering proposed
+provides a solution for defect detection of solar panels
+and other materials with complex textured surfaces.
+
+ACKNOWLEDGMENT
+
+This work was supported by Key Laboratory Project
+of Solar Energy Technology Integration and Application
+Promotion in Sichuan Province — Universities
+(TYNSYS-2023-C-10) and Panzhihua University 2024
+College Students' Innovation and Entrepreneurship
+Training Program (2024cxcy248).
+
+REFERENCES
+
+Z. Liu, S. Wieghold, L.T. Meyer, et al, “Design of a
+submillimeter crack-detection tool for Si photovoltaic wafers
+using vicinal illumination and dark-field scattering,’ IEEE
+Jouranl of Photovoltaics, vol.8, issue 6, pp. 1449-1456, 2018.
+
+A. Dolara, G.C. Lazaroiu, S. Leva, et al, “Snail trails and cell
+microcrack impact on PV module maximum power and energy
+production,” IEEE Journal of Photovoltaics, vol.6, issue 5, pp.
+1269-1277, 2016.
+
+X.Y. Yang, Q. Zhang, S.Y. Wang, et al, “Detection of solar
+panel defects based on separable convolution and convolutional
+block attention module,” Energy Sources, Part A: Recovery,
+Utilization, and Environmental Effects, vol.45, issue 3, pp.
+7136-7149, 2023.
+
+J.S.D. Francisco, B.P.G. Maria, M.R. Angel, et al, “IR
+thermography applies to the detection of solar panel,” Revista de
+la construccion , vol.14, issue 3, pp. 9-14, 2015.
+
+[1]
+
+[2]
+
+[3]
+
+H. Liu, C.H. Zhang and D.D. Huang, “Extreme learning machine
+and moving least square regression based solar panel vision
+inspection,” Journal of Electrical and Computer Engineering, vol.
+2017, issue 2017, pp. 1-10, 2017.
+
+A. Moath, A.Q. Ikhlas, B. Bradley, et al, “Unsupervised fault
+detection and analysis for large photovoltaic systems using
+drones and machine vision,” Energies, vol.11, issue 9, pp. 1-18,
+2018.
+
+C.C Liu, L.Q. Liu, X.H. Jiao, et al, “Surface defect detection of
+solar cells based on improved Canny operator,” Journal of
+
+Taiyuan University of Science and Technology, vol. 42, issue 4,
+pp. 255-260, 2021.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:21 UTC from IEEE Xplore. Restrictions apply.

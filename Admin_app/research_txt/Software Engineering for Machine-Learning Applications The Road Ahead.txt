@@ -1,0 +1,468 @@
+--- Page 1 ---
+Editor: Giuliano Antoniol
+Polytechnique Montréal
+antoniol@ieee.org
+
+INVITED CONTENT
+
+Editor: Phillip Laplante
+Pennsylvania State University
+palll@psu.edu
+
+Editor: Steve Counsell
+Brunel University
+
+steve.counsell@brunel.ac.uk
+
+Software Engineering
+for Machine-Learning
+Applications
+
+The Road Ahead
+
+Foutse Khomh, Bram Adams, Jinghui Cheng, Marios Fokaefs, and Giuliano Antoniol
+
+THE NEED AND desire for more auto-
+mation and intelligence have led to
+breakthroughs in machine learning
+(ML) and artificial intelligence (AI),
+yet we still experience failures and
+shortcomings in the resulting soft-
+ware systems. The main reason is the
+shift in the development paradigm in-
+duced by ML and AI. Traditionally,
+software systems are constructed
+deductively, by writing down the
+rules that govern the system behav-
+iors as program code. However,
+with ML techniques, these rules are
+inferred from training data (from
+which the requirements are gener-
+ated inductively). This paradigm
+shift makes reasoning about the be-
+havior of software systems with ML
+components difficult, resulting in
+software systems that are intrinsi-
+cally challenging to test and verify.
+Given the critical and increasing
+role of ML- and AlI-based systems
+in our society, it’s imperative for
+both the software engineering (SE)
+and ML communities to research
+and develop innovative approaches
+
+to address these challenges. In fact,
+the learned behavior of an ML-based
+system might be incorrect, even if
+the learning algorithm is imple-
+mented correctly, a situation in
+which traditional testing techniques
+are ineffective. A critical problem is
+how to effectively develop, test, and
+evolve such systems, given that they
+don’t have (complete) specifications
+or even source code corresponding
+to some of their critical behaviors.
+Motivated by these challenges, we
+organized the First Symposium on
+Software Engineering for Machine
+Learning Applications (GSEMLA) at
+Polytechnique Montréal on 12 and
+13 June 2018, with the kind support
+of Polytechnique Montréal’s Depart-
+ment of Computer Engineering and
+Software Engineering, the Institute
+for Data Valorization (IVADO), SAP,
+and Red Hat. The event attracted
+around 160 participants from all over
+the world, including students, aca-
+demics, and industrial practitioners.
+SEMLA’s main objective was to
+create a space in which SE and ML
+
+experts could come together to dis-
+cuss challenges, new insights, and
+practical ideas regarding the engi-
+neering of ML- and AlI-based sys-
+tems. The program included talks
+and panels presented by renowned
+academic researchers and _ indus-
+trial practitioners, including keynote
+speakers David Parnas, Lionel Briand,
+and Yoshua Bengio. The full pro-
+gram is at http://semla.polymtl.ca.
+Here, we summarize some key chal-
+lenges these experts identified.
+
+System Accuracy
+
+The first topic concerned the accu-
+racy of systems built using ML and
+AI models, and the responsibilities of
+engineers building them. For exam-
+ple, one keynote speaker mentioned
+three categories of AI research:
+
+e building programs that imitate
+human behavior to better under-
+stand human thinking (used in
+psychology research),
+
+e building programs that play games
+well (challenging and fun), and
+
+Authorized licensed 4ise’limitedto? University of Central Oklahoma Chambers Library. Downleadled 6rVApAIA 6(2026@B08702.271 8 T\CHEGHE! EES XPlOré RikestrictiGts apply.
+
+--- Page 2 ---
+INVITED CONTENT
+
+¢ demonstrating that practical
+computerized products can use
+the same methods that humans
+use (risky and often naive).
+
+He stressed that researchers should
+be very concerned about AI systems
+in the third category because they
+can’t guarantee 100 percent accu-
+racy or correct answers in all cases.
+He also raised concerns that people
+are using the Turing test to falsely
+claim intelligence in systems. He
+commented, “Turing did not claim
+that his test was a test for artificial
+intelligence!”
+
+In response, a leading AI expert
+stated that Al’s goal is not to achieve
+100 percent accuracy because
+
+¢ humans are also far from 100
+percent accuracy in their daily
+tasks, and
+
+e AI technology’s strength comes
+from the ability to abstract up
+from different factors of varia-
+tion between environments, to
+obtain models that can general-
+ize and transfer to situations that
+weren’t encountered before.
+
+He further explained that AI tech-
+nologies’ main challenge is the curse
+of dimensionality—that is, the need
+for sufficient, labeled data to cover
+all important factors (features) of
+a given problem. AI, in fact, needs
+more training data than humans do!
+
+Whereas the key properties of
+techniques such as deep learning
+(for example, compositionality, en-
+coding into a simpler domain, and
+conditional computation) aim to re-
+duce dimensionality’s impact, appli-
+cations of AI still risk being limited
+to domains in which labeled data
+is cheap. Although labeled data is
+somehow abundant in some SE do-
+mains (such as defect prediction),
+
+other domains (such as requirement
+elicitation) are more challenging.
+Overall, AlI’s full impact on SE is
+still unclear.
+
+Because of AI and ML systems’
+intrinsic imperfection, one panelist
+argued, only harmless AI technology
+or applications should be released to
+the public, since the responsibility of
+every engineer is to protect the pub-
+lic. He also mentioned that the pub-
+lic should be informed accurately of
+the AI technology it’s being exposed
+to. For example, instead of touting a
+“100 percent self-driving car,” auto-
+motive companies should advertise
+their products as “Al-assisted cars,”
+with a clear list of the ways in which
+Al is assisting.
+
+Another panelist emphasized that
+AI isn’t a panacea. He illustrated
+how simple techniques could give
+the illusion of AI, or how the blind
+application of AI wouldn’t improve
+the workflow of workers. For ex-
+ample, in principle, an intelligent
+robot could easily replace a human
+worker to hand another worker the
+right tool for a given job, but not if
+the worker afterward throws the
+tool back on a pile. (The robot will
+have a hard time retrieving the right
+tool from an unordered pile.) How-
+ever, using an intelligent robot to
+return tools in an ordered fashion
+(which is a different problem) could
+allow other robots later on to be de-
+ployed to hand over tools to work-
+ers. If a traditional computer science
+algorithm can solve a problem, we
+should just use that.
+
+System Testing
+
+The second hot topic our experts dis-
+cussed was the difficulty of testing
+ML and AI systems. Our panelists
+debated whether we should tackle
+the testing of those systems the same
+way we do the testing of traditional
+
+systems, since an AI system’s behay-
+ior might be incorrect even if the
+learning algorithms are implemented
+correctly. One keynote speaker
+explained how in complex cyber-
+physical systems (CPSs), when no
+clear specifications of the intended
+systems exist (that is, humans have a
+lot of knowledge but can’t formalize
+it), only AI can approximate the sys-
+tem’s intended behavior by learning
+models from the available data.
+
+This is a clear improvement over
+the manual design of models and
+controllers. However, it pushes most
+of the risk toward the trained models’
+quality. So, how can we perform
+adequate quality assurance (QA) of
+AI models, given that the number
+of environments in which the mod-
+els will be deployed is unlimited and
+that the human operator will re-
+quire a detailed explanation of any
+failures?
+
+Fortunately, we can use AI tech-
+nology to reduce the search space of
+the environments to be tested, nudg-
+ing QA techniques to those environ-
+ments most likely to have failures or
+violate important safety constraints.
+Such an approach could even work
+in the system-of-systems context of
+CPSs, where each sensor and actua-
+tor must be validated not only in iso-
+lation but also in close integration
+with each other.
+
+However, this QA doesn’t guard
+against hardware failure. So, hard-
+ware systems should incorporate
+fault-tolerance mechanisms to cope
+with such failures. One audience par-
+ticipant also observed that hardware
+could incorporate fault-tolerance
+mechanisms to mitigate the effect of
+AI model errors, improving AI sys-
+tems’ robustness.
+
+Another major challenge is that
+humans, once they’ve started trust-
+ing AI in their daily tasks, could
+
+Authoriz@@licensba EiSe SHitET tO: AURizerbitWonNOenttad OkrahorAaRORanb ers brary ADown|oauédzon April 1 6\2026=at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+ABOUT THE AUTHORS
+
+begin adapting their behavior to the
+AI assistance. For example, a study
+in Munich showed how assisted
+braking initially reduced the number
+of accidents, until drivers relied too
+much on the assisted braking and
+drove more aggressively. So, when
+is an Al-enabled product ready for
+release to the public? Although four
+million miles of test drives can’t pre-
+vent a serious accident in the next
+mile, how much information in the
+test drives can be used to debug and
+fix the corresponding fault?
+
+An additional important ques-
+tion discussed at SEMLA is humans’
+role in an Al-driven world. Are hu-
+mans obsolete once AI technologies
+become mainstream? The panelists
+
+FOUTSE KHOMH is an associate professor
+
+at Polytechnique Montréal, where he leads the
+SWAT (Software Analytics and Technology) Lab.
+Contact him at foutse.khomh@polymtl.ca.
+
+BRAM ADAMS is an associate professor at
+Polytechnique Montréal, where he leads the
+MCIS (Maintenance, Construction and Intel-
+ligence of Software) Lab. Contact him at
+bram.adams@polymil.ca.
+
+INVITED CONTENT
+
+JINGHUI CHENG is an assistant professor in
+Polytechnique Montréal’s Department of Com-
+puter Engineering and Software Engineering.
+Contact him at jinghui.cheng@polymtl.ca.
+
+unanimously disagreed because hu-
+mans are essential for putting the
+decisions of AI into context. Al-
+though the outcome (and potential
+failures) of the AI impacts the hu-
+mans’ recommendations, those rec-
+ommendations are also a human
+filter for AI failures. Further socio-
+logical research is necessary to study
+how AI technology affects human
+behavior.
+
+Industrial Applications
+
+SEMLA’s second day was devoted to
+industrial applications of AI. These
+industrial speakers discussed the
+current state of AI in industry and
+the challenges they face when apply-
+ing AI models. They also discussed
+
+MARIOS FOKAEFS is an assistant profes-
+sor in Polytechnique Montréal’s Department of
+Computer Engineering and Software Engineer-
+ing. Contact him at marios.fokaefs@polymtl.ca.
+
+GIULIANO ANTONIOL is a professor of soft-
+ware engineering in Polytechnique Montréal’s
+Department of Computer Engineering and
+Software Engineering. Contact him at giuliano
+.antoniol@polymtl.ca.
+
+some open problems and what they
+consider to be their biggest needs
+and top priorities.
+
+For example, a presenter from
+Google Brain pinpointed several
+programming-language issues in-
+volved in ML libraries, models, and
+frameworks. Different approaches
+in the current libraries have differ-
+ent advantages and disadvantages.
+Creating an efficient syntax for
+automatic differentiation that can
+deliver ease of implementation, per-
+formance, usability, and flexibility is
+important but difficult. Testing and
+debugging these implementations
+are also salient challenges. Industrial
+practitioners further mentioned that
+collaboration among experts from
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. DowmiéadacEdni Aprik 16,2020 atiNB:0527aU TO Rent IEREPlOré Rikestrict®Hes apply.
+
+--- Page 4 ---
+INVITED CONTENT
+
+different fields is important for de-
+veloping ML applications.
+
+From these two days of intensive dis-
+cussions, two key questions emerged:
+
+¢ How should software develop-
+ment teams integrate the AI
+model lifecycle (training, testing,
+deploying, evolving, and so on)
+into their software process?
+
+e¢ What new roles, artifacts, and
+activities come into play, and
+how do they tie into existing
+agile or DevOps processes?
+
+Answering these questions requires
+combined knowledge in SE and ML.
+
+Unfortunately, a rift exists between
+these two communities, which we
+tried to understand through SEMLA.
+One reason for this rift is that stake-
+holders in the AI community focus
+on algorithms and their performance
+characteristics, whereas stakehold-
+ers in the SE community focus on
+implementing and deploying those
+algorithms.
+
+So far, no real venue has inte-
+grated both fields, yet intersections
+exist between them, one of which
+is testing. The notion of coming up
+with ways to break a system is in-
+tegral to ML, and the scale of test
+sets (thousands to millions of in-
+stances) is huge compared to the
+number of test cases in software
+
+Take the
+
+systems. On the other hand, miss-
+ing test cases or test cases that are
+known to fail (but are rare) are a
+larger issue for ML than for regular
+software systems.
+
+e believe that the SE
+
+and ML communities
+
+should work together
+to solve the critical challenges of as-
+suring the quality of AI and software
+systems in general. We have a lot to
+benefit from each other! @
+
+Read your subscriptions
+through the myCS
+publications portal at
+
+http://mycs.computer.org
+
+muyuCs
+
+CS Library
+
+wherever
+
+you go!
+
+Just download the articles from the IEEE Computer Society Digital
+Library, and you can read them on any device that supports ePub.
+For more information, including a list of compatible devices, visit
+
+IEEE Computer Society magazines and Transactions are now
+available to subscribers in the portable ePub format.
+
+www.computer.org/epub
+
+IEEE
+
+IEEE@)computer society
+
+Authoriz@dlicensba EiSe SHitET 1: AURizerbitWoNOenttad OkRaHorAaRORaMbérsO brary ADown|oauédzon April 1 6y2026=at 08:05:27 UTC from IEEE Xplore. Restrictions apply.

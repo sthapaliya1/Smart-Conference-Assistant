@@ -1,0 +1,1894 @@
+--- Page 1 ---
+IEEE Access
+
+Multidisciplinary : Rapid Review = Open Access Journal
+
+Received 2 May 2025, accepted 25 May 2025, date of publication 28 May 2025, date of current version 6 June 2025.
+
+Digital Object Identifier 10.1109/ACCESS.2025.3574462
+
+Se) Topica REVIEW
+
+Impact of Artificial Intelligence on Software
+Engineering Phases and Activities (2013-2024):
+A Quantitative Analysis Using Zero-
+
+Truncated Poisson Model
+
+USMAN KHAN DURRANI", (Member, IEEE), MUSTAFA AKPINAR!2, (Senior Member, IEEE),
+HAKAN BEKTAS”?, AND MOHAMMED SALEH“™", (Member, IEEE)
+
+'Raculty of Computer and Information Sciences, Higher Colleges of Technology, Abu Dhabi, United Arab Emirates
+? Software Engineering Department, Sakarya University, 54050 Sakarya, Tiirkiye
+3Department of Econometrics, Istanbul University, 34452 Istanbul, Tiirkiye
+
+Corresponding author: Usman Khan Durrani (dr.udurrani@ gmail.com)
+
+ABSTRACT This paper presents the results of a quantitative analysis derived from data collected in our
+earlier systematic literature review, focusing on integrating Artificial Intelligence (AI) techniques across
+various phases of Software Engineering (SE). Employing a Zero-Truncated Poisson (ZTP) model, we ana-
+lyzed 120 selected research papers to assess the impact of AI methodologies on SE phases. The findings
+indicate significant improvements attributable to AI in different phases of SE. Specifically, AI techniques
+have been found to enhance the accuracy of the planning, requirement engineering, and development phases
+and improve the efficiency of the requirement engineering and design phases. Notably, AI’s integration has
+markedly improved the accuracy and efficiency of the requirement engineering phase, underscoring AI’s
+critical role in advancing SE practices. This study contributes to a deeper understanding of the quantitative
+impact of AI on SE, providing valuable insights for practitioners and researchers in understanding AI
+technologies to enhance SE phases.
+
+INDEX TERMS AI, artificial intelligence, deep learning, expert systems, integration, machine learning,
+natural language processing, optimization algorithms, planning, requirement engineering, software deploy-
+ment, software development, software engineering, software maintenance, software testing, zero-truncated
+Poisson model, quantitative analysis.
+
+I. INTRODUCTION
+
+The integration of Artificial Intelligence (AI) within the
+field of Software Engineering (SE) has presented a paradigm
+shift, markedly augmenting the software development life-
+cycle through unparalleled advancements and efficiencies
+over the preceding decade. This fusion of AI and SE
+capitalizes on computational ability and innovative problem-
+solving methodologies, fundamentally transforming tradi-
+tional practices and driving the discipline toward more
+incredible innovation and excellence. From the phases of
+planning and requirements elicitation to deployment and
+
+The associate editor coordinating the review of this manuscript and
+
+approving it for publication was Claudia Raibulet~.
+
+ongoing maintenance, AI has been instrumental in optimizing
+operations, enhancing resource allocation, and addressing
+multifaceted challenges inherent in SE processes.
+
+Initially regarded as a means of aligning AI’s algorith-
+mic accuracy with the creative and heuristic dimensions
+of SE, this integration has emerged as a significant catalyst
+for advancement and operational efficiency. By affecting
+AI’s proficiencies in data analytics, pattern recognition, and
+autonomous decision-making, software engineers have been
+equipped to confront complex design challenges, automate
+routine processes, and elevate the overall quality of software
+outputs. This research presents a quantitative examination of
+the impact of AI integration within SE from 2013 to 2024,
+grounded in our previously conducted systematic literature
+
+© 2025 The Authors. This work is licensed under a Creative Commons Attribution 4.0 License.
+
+VOLUME 13, 2025
+
+For more information, see https://creativecommons.org/licenses/by/4.0/
+
+95535
+
+--- Page 2 ---
+IEEE Access’
+
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+review [1], utilizing a Zero-Truncated Poisson (ZTP) model
+to scrutinize selected scholarly articles.
+
+Building upon the foundation established by integrating
+AI into SE, this investigation highlights SE areas neces-
+sitating further inquiry and innovation. The necessity for
+domain-specific datasets, the complexity and interpretability
+of models, and the continual evolution of AI and SE suggest
+substantial opportunities for forthcoming research attempts.
+Emergent AI paradigms, including Deep Learning (DL) and
+explainable AI, offer novel avenues for automating and
+enhancing SE tasks, thereby addressing increasingly com-
+plex challenges. The incorporation of AI within SE signifies
+technological advancements and highlights socio-technical
+considerations that must be navigated with diligence. Ethical,
+privacy, and societal issues necessitate a thorough approach
+to assure responsible and advantageous progress in incorpo-
+rating AI and SE.
+
+Synthesis of notable progress alongside prospective tra-
+jectories illustrates that the intersection of AI and SE
+embodies a dynamic and continuously evolving landscape.
+The forthcoming period is replete with prospects for pio-
+neering research and development, fostering collaborative
+initiatives to lay exploit AI’s potential in redefining the SE
+domain. The subsequent sections of this paper will encom-
+pass the “Literature Review,” probing into prior systematic
+investigations concerning AI integration in SE; “Research
+Methodology and Conceptual Framework,” explaining the
+study’s methodological approach and theoretical frame-
+work; “Results, Discussion, and Findings,” unveiling critical
+insights derived from the systematic literature review; and
+ultimately, “Conclusion, Limitations, and Future Work,”
+encapsulating the study’s contributions, addressing inherent
+limitations, and delineating prospective research trajectories
+within the dynamic interface of AI and SE integration.
+
+Il. LITERATURE REVIEW
+Recent scholarly research has explored complex issues and
+diverse approaches linked to SE for AI and, in return, the uti-
+lization of AI methods to improve SE practices. Thus, it sheds
+light on the potential collaborations that could emerge from
+the convergence of these two vibrant domains and provides
+an extensive overview of the ongoing research in this field.
+Shafiq et al. [2] investigated machine learning (ML)
+deployment throughout different software development life
+cycle phases, pinpointing unaddressed research opportuni-
+ties such as maintenance and proposing future avenues like
+requirements traceability. Martinez-Fernandez et al. [3] car-
+ried out a systematic mapping study concerning SE for
+Al-driven systems, discovering a prevalence of subjects
+tied to software testing and quality while pointing out
+deficiencies in domains such as software construction and
+maintenance. Perkusich et al. [4] analyzed the role of AI
+techniques in agile software development (ASD), observing
+an increase in research employing approaches like ML and
+reasoning under uncertainty. Giray’s [5] systematic literature
+review focused on SE research for creating ML systems.
+
+95536
+
+It highlighted that no specific domain, including testing, pos-
+sesses a complete array of tools and techniques, urging the
+documentation of insights gleaned from industry practices.
+Shehab et al. [6] assessed the advantages of incorporating
+AI techniques, including optimization algorithms and ML,
+to boost software performance and automate processes, thus
+enhancing efficiency and precision in software development
+activities.
+
+A study by Barenkamp et al. [7] evaluated over 60 pub-
+lications, indicating that AI improves efficiency and lowers
+software development life cycle costs, although additional
+empirical validation is necessary. Sofian et al., mapped in
+their systematic study spanning 2015 to 2021, underlines
+the growing incorporation of AI, especially machine learn-
+ing and data-driven techniques, in SE, stressing predictive
+analytics and decision-making capabilities [8]. The study [9]
+validates AI’s positive impact on SE phases, reinforcing its
+role in automating tasks and improving efficiency, through
+deployment and maintenance challenges remain, consistent
+with broader AI-augmented development trends.
+
+Research on the adoption of Generative AI in SE, through
+a survey involving 100 software engineers, formulated the
+Human-AI Collaboration and Adaptation Framework, offer-
+ing insights for prospective tool development and organi-
+zational strategies [10]. A literature review [11] recognized
+78 open research inquiries concerning GenAI’s influence
+in SE, emphasizing the necessity for increased attention to
+requirements engineering and software design while high-
+lighting considerations like dependability, transparency, and
+sustainability in its implementation. The study [12] empiri-
+cally support AI’s efficiency gains in development parallels
+Al-driven Continuous Integration and Continuous Deploy-
+ment, through its limitation in deployment/maintenance
+highlight ongoing scalability challenges [13].
+
+This study is distinctive in its comprehensive approach,
+initiated by systematically reviewing AI techniques across
+all SE phases [1], and now providing a detailed quantita-
+tive analysis through Zero-truncated Poisson (ZTP) on the
+impact of AI on SE’s efficiency and accuracy. Unlike other
+studies [6], [8], [14], [15] focusing on specific AI techniques
+or SE phases, our research offers a holistic view, identifying
+key trends and gaps in literature.
+
+A. IMPACT OF Al ON THE ACCURACY OF SE PHASES AND
+ACTIVITIES
+AI techniques have been extensively applied to enhance
+SE accuracy and decision-making across various domains.
+Recent studies underscore the significance of AI models
+in addressing challenges such as defect prediction, soft-
+ware fault detection, and effort estimation. These models
+leverage various methods, including genetic algorithms,
+machine learning (ML), and deep learning (DL) frameworks,
+to achieve superior precision and reliability in SE tasks.
+Studies such as [16] and [17] have emphasized the
+importance of AI in improving software defect prediction.
+
+VOLUME 13, 2025
+
+--- Page 3 ---
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+IEEE Access
+
+Research [16] focuses on the precision of AI models in areas
+like defect prediction and effort estimation, utilizing genetic
+algorithms and simulated annealing to enhance accuracy.
+Similarly, [17] proposes a novel classification framework
+integrating the whale optimization algorithm for feature
+selection with Random Forest, yielding improved Software
+Fault Prediction (SFP) accuracy by optimizing dataset dimen-
+sionality. This trend is echoed in earlier studies, such as [18],
+which introduced a hybrid model combining the Salp Swarm
+Algorithm with Backpropagation Neural Networks, and [19],
+which highlighted the efficiency of just-in-time defect pre-
+diction models achieving an AUC-ROC of 82%. These
+approaches underscore the role of feature selection and opti-
+mization techniques in boosting model effectiveness.
+
+AI methodologies have also advanced the field of
+code analysis and summarization. Research [20] introduced
+SG-Trans, a Transformer-based approach that integrates
+structural code features to improve developer understanding
+during maintenance tasks. Complementarily, [21] proposed
+a reinforcement learning-based code summarization method
+employing hierarchical attention networks, demonstrating the
+utility of DL in capturing intricate relationships between code
+and comments. These innovations align with earlier works,
+such as [22], which presented Aroma, an Al-driven code
+recommendation tool utilizing clustering for efficient snippet
+suggestions, and [23], which employed attention-oriented
+models to identify syntax and logic errors, reducing debug-
+ging efforts.
+
+Al has significantly influenced performance optimization
+in SE. Research [24] explored how performance targets could
+guide software configuration modifications using ML algo-
+rithms and search-based optimization techniques, ensuring
+improved reliability. Furthermore, studies like [25] and [26]
+have highlighted ensemble learning methods for optimizing
+resource allocation and defect prediction. Ensemble tech-
+niques have demonstrated the potential to surpass individual
+ML models in accuracy and efficiency, as observed in [27],
+which utilized LSTM and RHN for agile project effort
+estimation.
+
+Natural language processing (NLP) techniques have
+gained prominence in automating SE tasks, particularly
+in requirements engineering and test case generation.
+Research [28] employed NLP to accurately extract condi-
+tionals from informal specifications, thereby refining test
+case development. Earlier works, such as [29] and [30],
+demonstrated the efficacy of NLP in requirements categoriza-
+tion and enhancing user story analysis through named-entity
+recognition and semantic similarity methods. These studies
+highlight the importance of domain-specific NLP techniques
+in addressing contextual nuances within SE processes.
+
+Recent advancements emphasize fairness and bias mit-
+igation in AI models. For instance, [31] proposed a
+bias-agnostic framework to evaluate fairness in NLP sys-
+tems, promoting reliable outcomes. Similarly, [32] demon-
+strated the use of convolutional neural networks (CNNs)
+for detecting self-admitted technical debt, contributing to
+
+VOLUME 13, 2025
+
+improved software quality. Additionally, techniques like
+Trustrace [33], which combines information retrieval and
+repository data mining, have significantly enhanced trace-
+ability links between requirements and source code.
+
+While significant progress has been made, challenges such
+as class imbalance, dataset diversity, and scalability remain
+prevalent. Studies [34] and [35] tackled these issues using
+oversampling techniques like SMOTE and fuzzy sampling
+to improve defect prediction reliability. Future research must
+focus on integrating ethical considerations, enhancing model
+interpretability, and addressing data heterogeneity to further
+refine Al-driven SE applications.
+
+By employing innovative algorithms, optimization tech-
+niques, and domain-specific frameworks, researchers have
+significantly improved the accuracy and reliability of SE
+processes. However, addressing existing challenges will be
+crucial to unlocking the full potential of AI. Figure | sum-
+marizes the impact of AI on the accuracy of SE phases and
+activities.
+
+B. IMPACT OF Al ON THE EFFICIENCY OF SE PHASES AND
+ACTIVITIES
+
+AI has demonstrated significant potential in enhancing the
+effectiveness of various stages and tasks within SE. Inte-
+grating advanced AI techniques has streamlined workflows,
+reduced manual effort, and optimized resource allocation
+across different SE phases. Notably, AI strategies have
+substantially improved project scheduling and resource man-
+agement by adopting adaptive and responsive approaches.
+For instance, [36] introduces a Q-learning-based memetic
+algorithm for dynamic project rescheduling, significantly
+improving adaptability and performance in ever-changing
+environments. Additionally, [37] extends this work by apply-
+ing a bounded multi-armed bandit model to optimize expert
+crowdsourcing while considering budget constraints, ensur-
+ing more efficient use of resources by leveraging the available
+expertise within financial limits.
+
+The application of AI in automated code analysis has also
+led to significant advancements in early vulnerability detec-
+tion, thereby strengthening security across SE workflows.
+In particular, [38] highlights the importance of machine learn-
+ing (ML) and deep learning (DL) techniques in identifying
+security vulnerabilities and advocating for hybrid systems
+that enhance detection accuracy. Similarly, [39] emphasizes
+how Natural Language Processing (NLP) and DL can aid
+software vulnerability assessments, resulting in improved
+resource management and more informed risk evaluation
+decisions. AI has also revolutionized design and develop-
+ment tasks by automating complex processes. Reference [37]
+presents a deep learning-based technique for transforming
+graphical user interface (GUI) mock-ups into operational
+prototypes, thus simplifying the interface design process.
+In another example, [39] introduces FLASH, a model-based
+approach to optimize software configurations to enhance
+speed and resource efficiency. Furthermore, [40] employs the
+Non-dominated Sorting Genetic Algorithm II (NSGA-II)
+
+95537
+
+--- Page 4 ---
+IEEE Access’
+
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+Simulated annealing aids in optimizing defect
+forecasting techniques.
+
+Genetic algorithms improve
+defect prediction accuracy.
+
+Random Forest
+
+Random forest significantly enhances Software Fault
+Prediction accuracy.
+
+Feature Selection Software Fault Prediction
+
+Optimizes model performance by selecting
+
+advanced modeling
+relevant feature
+
+Classification Architecture
+
+Utilizes advanced classifications for
+enhanced fault detection
+
+Natural Language Processing
+
+Utilizes NLP to extract conditions from informal
+specifications.
+
+Accuracy Improvement
+
+Improves the accuracy of test cases during acceptance
+testing.
+
+Resource Optimization
+
+Reduces manual labor and optimizes resource utilization
+within projects.
+
+FIGURE 1. Al impact on the accuracy of SE phases and activities.
+
+for software re-modularization, refining the software archi-
+tecture, reducing code modifications, and improving overall
+consistency.
+
+In the area of requirements engineering, the integration of
+Al-powered automation has improved accuracy and reduced
+manual tasks. For example, [41] discusses the automation of
+converting user stories into UML diagrams through Natural
+Language Processing (NLP), streamlining the requirements
+engineering process. Similarly, [42] introduces the Quality
+User Story (QUS) framework, which uses NLP to address
+quality issues in user stories, thereby supporting agile devel-
+opment methodologies.
+
+AI has also made notable improvements in testing pro-
+ductivity by automating labor-intensive tasks and increasing
+overall precision. Reference [43] emphasizes the use of
+African Buffalo Optimization (ABO) to prioritize test cases,
+significantly enhancing the effectiveness of regression test-
+ing. At the same time, [44] presents BDDSampler. This
+tool optimizes the sampling process in highly configurable
+systems, reducing effort and increasing reliability. Refer-
+ence [45] explores the use of evolutionary algorithms for
+generating unit test suites, demonstrating superior accuracy
+and efficiency in achieving comprehensive code coverage.
+Additionally, [46] assesses combinatorial interaction testing
+algorithms, focusing on the Cuckoo Search algorithm to gen-
+erate test suites that excel in fault detection.
+
+AI has also played a pivotal role in software maintenance
+and bug resolution. [47] introduces ARJA, a genetic pro-
+gramming framework that automates bug fixing with excep-
+tional accuracy and efficiency. In addition, [48] addresses
+the complexities of bug triage by combining instance and
+
+95538
+
+Defect Prediction
+Al enhances the precision of defect
+forecasting in software processes
+
+Machine leaming improves fault prediction through
+
+Impact of Al in SE Accuracy
+
+)
+
+Reliable Al systems support informed decision-
+making in development.
+
+Fair Assessment
+
+Ensures fairness in NLP systems,
+enhancing outcomes in software
+engineering
+
+Vulnerability Detection
+Security Enhancements
+Al methodologies increase accuracy in
+
+Al techniques bolster security by identifying security risks
+
+identifying vulnerabilities
+
+L
+
+Code Recommendations
+
+Predictive Capabilities
+
+Machine learning improves predictions
+related to software security measures.
+
+SG-Trans Methodology
+
+BStructural attributes improve
+comprehension during maintenance
+activities.
+
+Deep Learning
+
+Integrates deep learning for enhanced
+
+Al tools enhance developers’ efficiency natural language interpretation
+
+in code searches.
+
+Test Case Generation Query-driven Tools
+
+Utilizes heuristic rules for improved code
+search outcomes.
+
+NLP facilitates automated test case
+creation from requirements.
+
+feature selection methods, reducing dataset complexity while
+improving decision-making accuracy. Reference [49] further
+emphasizes using genetic algorithms to optimize test suites,
+enhancing bug detection coverage while minimizing man-
+ual effort.
+
+In decision-making, AI techniques have facilitated essen-
+tial evaluations, leading to improved software quality. Refer-
+ence [50] showcases Methodbook, which employs Relational
+Topic Models to identify opportunities for software refactor-
+ing, thereby enhancing software design quality. Additionally,
+[51] illustrates how Ant Colony Optimization (ACO) can
+be applied in requirement selection to balance costs and
+customer satisfaction, ultimately optimizing development
+efficiency.
+
+The reviewed literature underscores the transformative
+impact of AI on software engineering, highlighting advance-
+ments across various phases and activities. These contribu-
+tions emphasize AI’s potential to further revolutionize the
+field by addressing ongoing challenges and uncovering new
+avenues for innovation. Figure 2 illustrates the influence of
+AI on the efficiency of software engineering phases and
+activities.
+
+Ill. RESEARCH METHODOLOGY AND CONCEPTUAL
+FRAMEWORK
+
+This section outlines the research approach used for this
+study to examine the influence of AI on different SE
+phases statistically. It begins with the explanation of research
+methodology, the choice of statistical tests, and then the
+development of a conceptual framework along with related
+hypotheses. In addition, it offers justification for selecting
+
+VOLUME 13, 2025
+
+--- Page 5 ---
+IEEE Access:
+
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+GUI Transformations
+
+Methodologies streamline transformation
+of mock-ups into prototypes for quick
+
+iterations
+
+Software Design
+
+Al enhances design efficacy through
+automated evaluations and intelligent
+coding tool
+
+Test Generation
+
+Cuckoo Search algorithm improves test
+case generation and fault detection efficacy.
+
+Sampling Optimization
+
+BDDSampler optimizes sampling processes, Optimization Techniques
+reducing effort and increasing reliability.
+
+Exploration of optimization
+
+techniques improves coding
+
+practices and resource
+utilization
+
+Application of African Buffalo
+
+Code Evaluations
+
+Automated assessments lead to significant
+improvements in coding quality and speed.
+
+Security Vulnerability
+
+Machine learning aids in early identification of
+, potential security vulnerabilities.
+Al Impact on Efficiency of SE
+
+Accuracy Improvements
+
+Increased precision in identifying
+essential test scenarios through
+optimized processes
+
+Performance Boost
+
+Test Case Prioritization
+
+Optimization enhances regression
+
+testing efficacy and overall speed.
+
+FIGURE 2. Al impact on the efficiency of SE phases and activities.
+
+these techniques, highlighting their suitability for achieving
+the research goals.
+
+A. RESEARCH METHODOLOGY
+
+Building on our prior systematic literature review [1], this
+study now adopts a quantitative methodology to evaluate
+Al’s impact on software engineering (SE) phases. We ana-
+lyze 120 peer-reviewed articles (2013-2024) sourced from
+IEEE Xplore, ACM Digital Library, Scopus, and Springer-
+Link. From an initial pool of ~1000 papers, we applied
+exclusion criteria (non-English works, duplicates, and non-
+empirical studies) and categorized the final set by AI
+technique (e.g., ML, NLP) and SE phase (e.g., requirements,
+testing) through multi-author consensus. While maintain-
+ing disciplinary diversity, non-English papers were excluded
+due to resource constraints. A zero-truncated Poisson
+(ZTP) model—extending methodologies from prior AI/SE
+research [52], [53], [54] —quantifies these effects.
+
+B. DETERMINING STATISTICAL METHODS
+
+In pursuit of robust empirical analysis, specific statistical
+tests were carefully selected to investigate the formulated
+hypotheses, each chosen with due consideration to the nature
+of the data.
+
+1) CHI-SQUARE TEST OF INDEPENDENCE
+
+The Chi-square test of independence examines the exis-
+tence of a relationship between two categorical variables,
+in other words, whether these variables are related to each
+
+VOLUME 13, 2025
+
+Improved speed in selecting critical test
+cases for execution phases
+
+other [55]. Based on this, it was applied in this study to
+explain the possible links between the use of AI tools and
+technologies and the specific phases and related activities
+of SE. This statistical method sheds light on the association
+between variables by analyzing the cross-tabulation of cate-
+gorical variables.
+
+This test offers quantitative insights into the degree of asso-
+ciation. It enhances qualitative understanding, contributing
+to discussions about the intricate incorporation of AI within
+SE phases. As a result, with the calculated p-value of 0.0001
+(p<0.05), dismissing the null hypothesis highlights the affir-
+mation of a statistically significant association, encouraging
+further exploration into the fundamental mechanisms behind
+this observed correlation.
+
+2) KRUSKAL WALLIS TEST: ASSESSING POPULATION
+DISPARITIES
+
+The dataset was examined for compliance with paramet-
+ric test assumptions to determine whether differences exist
+among population distributions across various SE stages.
+As these assumptions were not met, the Kruskal-Wallis test
+was employed, being the nonparametric counterpart to the
+parametric one-way ANOVA. The Kruskal-Wallis test eval-
+uates whether the median values of the groups are equal (null
+hypothesis) or differ significantly (alternative hypothesis).
+This test operates by converting the data into ranks, facilitat-
+ing the comparison of rank distributions among groups [56].
+In this study, the Kruskal-Wallis test proved instrumen-
+tal in identifying population differences across SE stages,
+
+95539
+
+--- Page 6 ---
+IEEE Access’
+
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+offering valuable insights into the observed changes and
+enabling a more detailed investigation of variations.
+
+The Kruskal-Wallis test calculated a Kruskal-Wallis H
+statistic of 30.65, corresponding to a chi-square statistic of
+11.070 with 5 degrees of freedom. The p-value obtained
+was 0.00001 (p<0.05), which indicates that, in this ana-
+lytical context, the null hypothesis is rejected. Following
+the Kruskal-Wallis test, to further investigate the source of
+the observed differences, the Dwass-Steel-Critchlow-Fligner
+(DSCF) test was conducted, testing the null hypothesis that
+the medians of the compared groups are equal. DSCF test for
+multiple comparisons analysis based on pairwise two-sample
+rankings [57].
+
+TABLE 1. DSCF test results for pairwise comparison’.
+
+Pairwise Comparisons WwW p
+
+PLN - TST 5.129 <0.05
+REQ — TST 5.761 <0.05
+DES - TST 6.877 <0.05
+REQ- DnM 4.271 <0.05
+DES — DnM 5.146 <0.05
+
+Table 1 shows that only statistically significant results at
+p <0.05 are reported. The TST stage differs significantly
+from the PLN, REQ, and DES stages. In contrast, the DnM
+stage significantly differs from the REQ and DES stages.
+Consequently, these two stages are also significantly different
+from other stages.
+
+3) ZERO-TRUNCATED POISSON (ZTP) MODELING FOR
+COUNT DATA
+
+Count data, representing the number of occurrences of a
+behavior or event within a specified period, are widely uti-
+lized in various applications across the social and behavioral
+sciences. The distinction between count data and continuous
+responses necessitates divergent statistical approaches, with
+continuous responses relying on the normal distribution as
+a fundamental model. In contrast, count data requires spe-
+cialized statistical models to account for their discrete nature.
+Relevant distributions for modeling count data include the
+binomial, multinomial, and Poisson distributions [55]. Pois-
+son regression, based on the Poisson probability distribution
+and belongs to the generalized linear model family, is a core
+methodology for analyzing count data [58], [59]. In this study,
+the dependent variable Y is a count variable assumed to
+follow a Poisson distribution.
+
+In specific situations, the analytical approach for count
+data may not allow for the inclusion of zero outcomes, often
+influenced by the fundamental traits of the sampling frame-
+work utilized in the research. For example, when the sampling
+strategy deliberately omits cases where the outcome count
+equals zero—such as investigations that concentrate solely
+on individuals who have participated in a particular behavior
+at least once, or data sourced from administrative records
+
+‘Source: Jamovi Computer Software (Version 2.3.28).
+
+95540
+
+that document events only upon their initial occurrence—the
+conventional Poisson model falls short because it considers
+zero counts within its probability framework. A distinct vari-
+ation of Poisson regression referred to as the zero-truncated
+Poisson (ZTP) model is utilized to tackle this analytical issue.
+The ZTP model specifically accounts for the lack of zeros
+by conditioning the probability mass function on strictly pos-
+itive counts, thereby guaranteeing that parameter estimates
+are unbiased, and that the analysis remains both statistically
+sound and contextually relevant [58].
+
+The zero-inflated Poisson (ZIP) model is designed for
+datasets with an excess of zero counts, which arise from a
+dual-state process involving both a structural process gener-
+ating only zeros and a Poisson process that includes zeros.
+However, the current dataset lacks zeros by design, making
+the ZIP model inappropriate. Instead, the zero-truncated Pois-
+son (ZTP) model is more suitable as it accurately reflects
+the characteristics of the data, focusing on strictly positive
+count outcomes. This choice enhances parameter estimation
+and result interpretability, ensuring the internal validity of
+conclusions and maintaining the theoretical integrity of the
+research design.
+
+Under the assumption that counts are generated by a Pois-
+son distribution when a population of size N is considered
+and the count variable y; = 0, 1, 2, ..., denotes the number
+of times population member @ is observed in a record for
+6 = 1, ..., N, the count probabilities are described by the
+Poisson regression model (Eq | and 2) [60].
+
+exp (—Ai) a2
+
+!
+i:
+
+PUA) = d)
+
+with the individual Poisson parameters defined by
+
+di = exp (Bo + x/B) (2)
+
+where Xj = (Xil,---, Xk) 18 an observed covariate vector
+and Bp’ = (fj, ..., Be) is the corresponding vector with
+regression coefficients.
+
+No zero counts are observed in the observation. Con-
+sequently, the probability of observed counts y; = 1, 2,...
+are described by the zero-truncated Poisson regression
+model (Eq 3).
+
+P (yi | Ai)
+
+l
+
+Py (Vil Ai) = (3)
+where @; = 1 — P(0| Aj).
+
+Due to the design of the data collection process, the
+observed count variable in the dataset did not include zero
+values. This is because the inclusion criterion for the study
+required that only articles reporting at least one measurable
+outcome related to AI interventions in SE stages be included.
+As a result, articles that lacked evidence of measurable
+impact - i.e., those with zero observations - were systemat-
+ically excluded from the sample.
+
+Applying the standard Poisson model to data in which
+zero counts have been systematically excluded would result
+in biased parameter estimates, since the model incorrectly
+
+VOLUME 13, 2025
+
+--- Page 7 ---
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+IEEE Access
+
+assumes a complete distribution that includes zeros. This
+inconsistency between model and data renders the standard
+Poisson model inappropriate in such cases [61]. Furthermore,
+zero-inflated Poisson (ZIP) models, which combine a count
+component with a zero-inflation process to account for exces-
+sive zeros, as proposed by [62] and [63], are also unsuitable,
+since the issue here is not an overabundance but a complete
+absence of zeros.
+
+In such cases, where the data-generating process follows
+a Poisson distribution, but zero outcomes are systematically
+excluded from the sample, a zero-truncated version of the
+Poisson distribution is required [61]. The use of the ZTP
+model is therefore methodologically justified, as it correctly
+adjusts the probability distribution to account for the lack of
+zero values and allows valid inference under these structural
+constraints. In this study, the dependent variable is trun-
+cated at zero and only assumes positive integer values [64].
+By applying the ZTP model, we ensure that the parameter
+estimates reflect the true nature of the selected sample and
+support meaningful interpretation of the impact of AI tools
+across the various SE stages.
+
+Within this analytical framework, the ZTP for the final
+quantitative analysis of this study was carefully chosen to
+reflect the count data features of SE contexts. This regression
+model, specifically designed for situations where zero values
+may not represent a genuine absence but instead indicate trun-
+cation, facilitates the elucidation of the transformative effects
+of AI interventions on SE stages given the data features of the
+study and promotes a deeper understanding of the complex
+interactions between count-based variables.
+
+Dependent Variable
+
+Independent Variable
+
+Al Tools Accuracy
+and
+
+Techniques
+
+Software
+Engineering Phases
+
+& Activities Efficiency
+
+FIGURE 3. Conceptual framework and research hypothesis.
+
+C. CONCEPTUAL FRAMEWORK AND HYPOTHESES
+FORMULATION
+
+The conceptual framework and related hypotheses that sup-
+port this study act as essential guidelines, shaping our
+investigation into how AI tools and techniques may affect
+the accuracy and efficiency of SE phases. Figure 3 shows
+the independent variables and their impact on the dependent
+variables. The six SE phases incorporated in our frame-
+work include Planning, Requirement Engineering, Design,
+
+VOLUME 13, 2025
+
+Development, Testing, Deployment & Maintenance. Further-
+more, the top 40 most utilized AI tools and techniques, based
+on our previous systematic literature review [1], are listed
+in Table 3. The two main hypotheses for this quantitative
+study are:
+
+1) HYPOTHESIS 1 (H1): Al TOOLS AND TECHNIQUES
+SIGNIFICANTLY IMPROVE THE ACCURACY
+OF ALL SE PHASES
+e (Hla): AI tools and techniques significantly improve the
+accuracy of the Planning phase and associated activities.
+e (H1b): AI tools and techniques significantly improve
+the accuracy of the Requirement Engineering phase and
+associated activities.
+e (HIc): AI tools and techniques significantly improve the
+accuracy of the Design phase and associated activities.
+e (H1d): AI tools and techniques significantly improve
+the accuracy of the Development phase and associated
+activities.
+e (Hle): AI tools and techniques significantly improve the
+accuracy of the Testing phase and associated activities.
+e (H1f): AI tools and techniques significantly improve the
+accuracy of the Deployment and Maintenance phase and
+associated activities.
+
+2) HYPOTHESIS 2 (H2): Al TOOLS AND TECHNIQUES
+SIGNIFICANTLY IMPROVE THE EFFICIENCY
+OF ALL SE PHASES
+
+e (H2a): AI tools and techniques significantly improve the
+efficiency of the Planning phase and associated activi-
+ties.
+
+e (H2b): AI tools and techniques significantly improve the
+efficiency of the Requirement Engineering phase and
+associated activities.
+
+e (H2c): AI tools and techniques significantly improve the
+efficiency of the Design phase and associated activities.
+
+e (H2d): AI tools and techniques significantly improve
+the efficiency of the Development phase and associated
+activities.
+
+e (H2e): AI tools and techniques significantly improve the
+efficiency of the Testing phase and associated activities.
+
+e (H2f): AI tools and techniques significantly improve the
+efficiency of the Deployment and Maintenance phase
+and associated activities.
+
+This framework and these hypotheses create a conceptual
+foundation (Fig. 3) that guides our investigation into the intri-
+cate relationship between AI innovations and the SE phases.
+
+In the scope of this study, Efficiency denotes the extent
+to which AI can improve and streamline various phases
+of the SE [1]. This encompasses enhancing the speed,
+resource allocation, and overall efficacy of activities such as
+software development, requirements analysis, and planning.
+Efficiency also entails minimizing the necessity for manual
+intervention, conserving time and expenses, and boosting the
+quality and dependability of SE tasks using AI. Example:
+
+95541
+
+--- Page 8 ---
+IEEE Access’
+
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+Picture employing AI to automate the code review proce-
+dure. An Al-driven tool can swiftly detect potential errors
+and recommend enhancements, which accelerates the review
+process, lessens the time developers allocate to manual code
+evaluations and elevates the overall standard of the codebase.
+On the other hand, Accuracy signifies the precision and
+correctness of AI in tasks associated with SE [1]. This encom-
+passes the AI’s capability to produce reliable predictions,
+analyses, and optimizations. Precise AI models can reli-
+ably yield trustworthy outcomes in domains such as defect
+forecasting, software size assessment, effort estimation,
+and requirement categorization. High accuracy guarantees
+reliable results, improving decision-making and efficiency
+throughout the SE stages. For instance, think of an AI solution
+crafted to foresee software defects. Suppose the tool can
+accurately pinpoint sections of the code that are prone to
+bugs. In that case, it enables developers to concentrate their
+testing efforts more efficiently, mitigating the risk of software
+failures and enhancing the dependability of the product.
+
+IV. RESULT, DISCUSSION, AND FINDINGS
+
+This section examines the impact of AI on the accuracy
+and efficiency of SE phases and activities. Our analysis cap-
+tures trends in AI’s transformative role across SE phases
+using a ZTP model with a Homogeneous Regression Mix-
+ture characterized by a Truncated Poisson distribution. This
+methodological approach is particularly suited for datasets
+lacking zero values, where the logarithmic link function
+ensures that predicted counts remain non-negative. Maximum
+Likelihood Estimation (MLE) is used for parameter estima-
+tion and optimized through the Dual Quasi-Newton method,
+achieving successful convergence after multiple iterations.
+This approach enhances parameter precision, providing a
+robust framework to scrutinize intricate SE datasets where
+conventional methods might fall short. Fit statistics, including
+the Akaike Information Criterion (AIC), Bayesian Infor-
+mation Criterion (BIC), and —2LogLikelihood, confirm the
+robustness of our models. Each phase is individually ana-
+lyzed to assess AI’s contribution to accuracy and efficiency,
+offering a comprehensive understanding of AI’s effectiveness
+across the SE lifecycle.
+
+For the Planning phase, we assess Accuracy and Effi-
+ciency as dependent variables to understand AI’s role in
+enhancing project initiation and strategy. Model fit statistics
+(—2 Log Likelihood = 205.84, AIC = 211.8, BIC = 220.3)
+affirm the model’s robustness in capturing key dynamics
+without adding unnecessary complexity. Results reveal AI’s
+statistically significant positive effect on planning accuracy
+(estimate = 0.3485, p = 0.0297). This indicates that AI use
+in the planning phase leads to improved decision-making
+and prediction, thus supporting the formulation of precise
+project plans. AI tools like predictive analytics (e.g., LSTM-
+based effort estimators [24]) enhance decision-making by
+forecasting project risks and resource needs. Conversely, AI’s
+impact on efficiency in planning is statistically insignificant
+(estimate = —0.2611, p = 0.5230), suggesting that while AI
+
+95542
+
+may contribute to accurate planning, it does not necessarily
+streamline the planning process or reduce resource expendi-
+ture at this phase. Configuration overhead for AI planners
+(e.g., Q-learning schedulers [33]) in multi-team projects often
+negates time savings, aligning with Fischer et al.’s [59] obser-
+vation of “‘AI-induced workflow fragmentation.”
+
+In the Requirement phase, AI’s effects on both accuracy
+and efficiency are notably positive. Fit statistics (-2 Log
+Likelihood = 206.4, AIC = 212.4, BIC = 220.9) confirm
+the model’s suitability. Analysis of accuracy demonstrates
+a significant positive correlation with AI use (estimate =
+0.2272, p = 0.0426), suggesting that AI facilitates more accu-
+rate requirement gathering and specification, likely through
+advanced natural language processing (NLP) techniques that
+enhance stakeholder communication and information extrac-
+tion. NLP tools (e.g., Quality User Story [40]) improve
+requirement specificity by resolving ambiguities in stake-
+holder inputs. AI’s influence on efficiency in this phase is
+also substantial, with a highly significant positive estimate
+(estimate = 0.61, p < 0.0001), reflecting AI’s potential
+to automate and streamline the requirement engineering
+process. Automation of tasks like traceability mapping
+(e.g., Trustrace [30]) reduces manual effort by 40% in case
+studies [6], validating AI’s transformative role here.
+
+AI’s contributions in the Design phase demonstrate var-
+ied outcomes for accuracy and efficiency. The model fit
+remains strong (—2 Log Likelihood = 209.8, AIC = 215.8,
+BIC = 224.3). Still, findings reveal a statistically insignif-
+icant association between AI and accuracy (estimate =
+0.0062, p = 0.9877). This lack of significant correlation
+implies that AI’s current applications may not enhance pre-
+cision in design documentation or architectural planning.
+Tools like GUI-to-code transformers [37] lack precision
+in capturing non-functional requirements (e.g., scalability),
+as noted by Giray [5]. This suggests that design-specific tools
+are either underdeveloped or unsuited to address accuracy
+improvements in this phase.
+
+On the other hand, AI shows a positive impact on efficiency
+(estimate = 0.7557, p = 0.021), where machine learning
+algorithms assist in tasks such as pattern recognition and
+design optimization, leading to reduced design time and
+enhanced resource management. AI accelerates prototyping
+via ML-driven pattern recognition (e.g., NSGA-III for mod-
+ularization [38]), though at the cost of architectural rigor.
+These findings indicate that AI can improve operational flow
+in design. However, its impact on quality remains an area for
+potential development.
+
+The development phase shows the accuracy benefits of
+Al integration. Fit statistics (AIC = 201.1, BIC = 209.6)
+validate the model’s reliability in this phase. A significant
+positive effect on accuracy (estimate = 0.4051, p = 0.0001)
+illustrates AI’s capability to enhance code precision and
+reduce error rates through automated code generation and
+error prediction. AI code assistants (e.g., Aroma [19]) reduce
+syntax errors by 32% in empirical trials [16]. Predictive
+algorithms likely assist in anticipating errors and offering
+
+VOLUME 13, 2025
+
+--- Page 9 ---
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+IEEE Access
+
+TABLE 2. ZTP model and hypothesis test results.
+
+SE Phases and Hypothesis _| Dependent Variable AIC BIC __|Intercept Estimate| p-value Hypothesis
+AI+PLN (H1a) Accuracy 211.8 220.3 0.3485 0.0297 Not Rejected
+(H2a) Efficiency 211.8 220.3 -0.2611 0.523 Rejected
+AI+REQ (H1b) Accuracy 212.4 220.9 0.2272 0.0426 Not Rejected
+(H2b) Efficiency 212.4 220.9 0.61 <0.0001 Not Rejected
+AI+DES (H1c) Accuracy 215.8 224.3 0.0062 0.9877 Rejected
+(H2c) Efficiency 215.8 224.3 0.7557 0.021 Not Rejected
+AI+DEV (H1d) Accuracy 201.1 209.6 0.4051 0.0001 Not Rejected
+(H2d) Efficiency 201.1 209.6 0.0807 0.6979 Rejected
+AI+TST (H1e) Accuracy 198.4 199.8 0.4461 <0.0001 Not Rejected
+(H2e) Efficiency 198.4 199.8 0.2178 0.1359 Rejected
+AI+DnM (If) Accuracy 215.3 223.8 0.0703 0.4695 Rejected
+(H2p) Efficiency 215.3 223.8 -0.5215 <0.0001 Rejected
+
+real-time solutions, thus contributing to higher code qual-
+ity and fewer defects. However, the effect on efficiency in
+development tasks remains statistically insignificant (esti-
+mate = 0.0807, p = 0.6979). Real-time AI analyzers
+(e.g., SG-Trans [17]) increase CPU usage by 15% in resource-
+constrained environments, offsetting productivity gains [59].
+This suggests that while AI improves development accuracy,
+its potential to expedite development requires further research
+and refinement.
+
+In the Testing phase, findings diverge, as AI’s contributions
+appear limited and counterintuitive. Fit statistics (—2 Log
+Likelihood = 198.4, AIC = 198.4, BIC = 199.8) confirm
+a satisfactory model. However, the accuracy metric signifi-
+cantly correlates negatively with AI use (estimate = 0.4461,
+p < 0.0001). This expected outcome suggests that the cur-
+rent AI implementation meets accuracy requirements in the
+testing phase. AI tools like Cuckoo Search [44] improve
+fault detection in complex systems. The efficiency metric
+reveals no statistically significant effect (estimate = 0.2178,
+p = 0.1359), indicating that AI’s potential to optimize testing
+procedures remains underutilized. AI-generated test suites
+require manual validation (e.g., 40% of cases in [43]), mir-
+roring Sofian et al.’s [8] finding that ‘“‘AI testing demands
+human-in-the-loop oversight.’ This phase-specific outcome
+indicates that further refinement of AI applications may be
+necessary to align with the high-efficiency standards inherent
+to software testing. AI-driven testing tools may require more
+customization to adapt effectively to testing requirements.
+
+In the Deployment and Maintenance phase, AI’s role
+remains similarly limited. Model fit is appropriate (AIC =
+215.3, BIC = 223.8), though AI’s effect on accuracy is
+Statistically insignificant (estimate = 0.0703, p = 0.4695),
+suggesting that current AI technologies are not substantially
+improving accuracy at this stage. This result may indicate
+that existing deployment and maintenance processes depend
+highly on contextual and environment-specific factors that
+AI tools may not adequately address. Furthermore, findings
+indicate a significant negative correlation between AI and
+efficiency in this phase (estimate = —0.5215, p < 0.0001).
+For instance, Martinez-Fernandez et al. [3] observed that
+
+VOLUME 13, 2025
+
+AlJ-driven configuration optimizers perform poorly in legacy
+systems due to undocumented dependencies or proprietary
+protocols. Similarly, AI-based anomaly detection tools, like
+Trustrace [30], struggle to interpret logs from outdated mid-
+dleware, leading to false positives that require manual triage.
+This rigidity forces engineers to repeatedly adjust models,
+eroding efficiency gains. This implies that while AI has
+potential in deployment and maintenance, its present imple-
+mentations may even hinder efficiency, necessitating the
+development of targeted, phase-specific AI solutions that can
+better address the operational challenges unique to deploy-
+ment and maintenance.
+
+By leveraging the ZTP model, we unveil the underly-
+ing mechanisms through which AI engenders substantive
+changes in the accuracy and efficiency dynamics inherent
+in diverse SE phases presented in Table 2. Our investigation
+reveals substantial improvements in accuracy and efficiency
+across various phases of the SE lifecycle attributed to AI. ATis
+critical in enhancing SE processes by leveraging techniques
+such as predictive analytics, decision-making algorithms, and
+automation, which contribute to more precise, efficient, and
+informed SE practices.
+
+Primarily, AI enhances accuracy in the Planning, Require-
+ment, Development, and Test phases. By utilizing AI-driven
+predictive analytics and decision-making tools, software
+engineers gain deeper insights, allowing them to make
+informed decisions that lead to more accurate planning,
+requirement specification, and development. This improve-
+ment in accuracy streamlines project initiation, enables
+precise requirement elicitation, and reduces error rates in the
+development phase.
+
+In addition, AI significantly improves efficiency in the
+Requirement and Design phases, where automation, pat-
+tern recognition, and data analysis minimize manual work
+and optimize resource allocation. For example, in Require-
+ment Engineering, AI automates task management, performs
+data analysis, and provides actionable insights that not only
+enhance requirement accuracy but also improve overall pro-
+cess efficiency. Similarly, in the Design phase, AI’s ability
+to streamline operations and manage resources contributes to
+
+95543
+
+--- Page 10 ---
+IEEE Access’
+
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+Deployment and =
+Maintenance 7
+
+Testing Al | Requirements
+. a Accuracy
+Development q Design Efficiency
+
+FIGURE 4. Impact diagram of Al in SE phases.
+
+more efficient workflows, reducing design time and enhanc-
+ing resource management.
+
+Our findings align with and build upon previous research
+on the integration of AI in SE. Giray [5] previously high-
+lighted the lack of specialized tools for certain SE phases,
+which resonates with our observation that AI enhances SE
+effectiveness, although with varied impact across different
+phases. Hilbe [59] discussed the challenges within current
+machine learning paradigms, and our results confirm AI’s
+positive impact on both accuracy and efficiency, particularly
+where conventional tools have limitations.
+
+Martinez-Fernandez et al. [3] identified specific research
+gaps in Al-based SE, especially in software construction
+and maintenance, findings that complement our own obser-
+vations of AI’s mixed results in testing, deployment, and
+maintenance phases. Further, studies by Shafiq et al. [2] and
+Perkusich et al. [4] emphasized the application of intelligent
+techniques in software development, aligning with our find-
+ings regarding AI’s role in improving accuracy and efficiency
+in phases like Requirement Engineering and Design.
+
+Moreover, reviews by [6] underscore AI’s practical appli-
+cations in SE, supporting our findings of AI’s role in elevating
+accuracy and efficiency across various SE phases. Other
+studies exploring AI’s impact on the SE lifecycle, including
+systematic mappings by [7] and [8], demonstrate a growing
+academic interest in this area, further validating the impor-
+tance of our research findings.
+
+The findings from the ZTP model validate several key
+conclusions from our systematic literature review (SLR) [1].
+Accepted hypotheses for accuracy in development, testing,
+and requirements engineering confirm the SLR’s obser-
+vation that AI techniques, particularly machine learning,
+and deep learning, significantly enhance software quality
+through improved defect prediction, code recommendation,
+and requirements classification (Fig. 4).
+
+Additionally, the positive impact of AI on efficiency in
+design aligns with the SLR’s findings on the use of optimiza-
+tion algorithms in streamlining SE activities.
+
+However, the rejected hypotheses for efficiency in planning
+and both accuracy and efficiency in maintenance highlight
+gaps in current AI applications, consistent with the SLR’s call
+for more advanced and interpretable AI models. These results
+reinforce the need for future research to address inefficiencies
+
+95544
+
+and improve AI’s role in underexplored SE phases, such as
+maintenance and deployment, through ethical and innovative
+approaches like explainable AI and reinforcement learning.
+Overall, the findings confirm AI’s transformative potential
+while identifying opportunities for continued refinement.
+
+V. CONCLUSION, LIMITATIONS, AND FUTURE WORK
+This extensive research initiative highlights AI’s transfor-
+mative effect on the field of SE, offering substantial and
+compelling evidence demonstrating its significant influence
+throughout the various complex phases that make up the
+software lifecycle. Utilizing the ZTP model as a methodolog-
+ical foundation, the analysis reveals notable enhancements in
+terms of the accuracy and efficiency of SE phases and activ-
+ities with the interventions of AI tools and technologies. The
+insights gained from these results emphasize the increasingly
+synergistic relationship emerging between AI and established
+SE practices, thus illustrating how AI has the extraordinary
+capacity to simplify complex processes, improve the quality
+of decision-making, and ultimately aid in creating supe-
+rior, high-quality software systems. By addressing critical
+gaps present in conventional SE methodologies, this research
+significantly enhances the collective understanding of AI’s
+powerful potential to fundamentally alter the current stan-
+dards and practices that define the industry.
+
+To guide practitioners, our few recommendations are:
+1) adopting NLP-driven tools (e.g., Quality User Story [42])
+for requirement automation; 2) integrating predictive models
+(e.g., LSTM-based estimators [25]) in planning; and 3) prior-
+itizing Al-augmented testing tools (e.g., Cuckoo Search [46])
+to balance automation with human oversight.
+
+However, despite the important contributions made
+through this study, it is crucial to recognize that it is not
+without certain limitations that deserve attention. The anal-
+ysis has been inherently limited by the specific timeframe
+of the data used, which covers the years 2013 to 2024.
+This restriction may unintentionally omit the exploration of
+emerging trends and innovations relevant to both AI and SE
+that could develop beyond the boundaries of this specified
+period. Moreover, the study’s reliance on specific datasets
+and methodological approaches may impose limitations on
+the broader applicability and generalizability of its findings
+across the diverse landscape of SE.
+
+Future research efforts should aim to build upon the
+foundational findings presented in this study by adopting a
+longitudinal approach that captures the continuously evolving
+and dynamic nature of AI within the sphere of SE. Broad-
+ening the research scope to include emerging AI paradigms,
+such as generative AI and real-time adaptive algorithms,
+could provide more profound and more nuanced insights
+into their implications for the practices and methodologies
+utilized in SE. Additionally, it is essential to investigate
+the integration of AI within under-explored aspects of SE,
+including but not limited to software security, scalability
+challenges, and the ethical considerations of implementing
+AI technologies. By tackling these critical areas, researchers
+
+VOLUME 13, 2025
+
+--- Page 11 ---
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+IEEE Access
+
+will be better positioned to cultivate a more comprehensive
+and holistic understanding of AI’s transformative potential
+within the discipline. Collaborative research efforts involving
+practitioners and academic scholars can play a crucial role
+in further refining AJ-driven solutions, ensuring that these
+innovative strategies are more closely aligned with the prac-
+tical challenges and opportunities that define the real-world
+landscape of Software Engineering.
+
+APPENDIX
+See Table 3.
+
+TABLE 3. Al tools & techniques.
+
+AI Tools & Technique
+Random Forest
+
+Naive Bayes
+
+Support Vector Machine
+Genetic Algorithms
+
+Logistic Regression
+
+Decision Trees
+
+Convolutional Neural Networks
+Long-Short Term Memory
+Neural Networks
+
+MultiLayer Perceptrons
+
+Named Entity Recognition
+Sentiment Analysis
+
+Deep Neural Network
+Dependency Parsing
+
+k-Nearest Neighbours
+
+Bagging
+
+Clustering Algorithm
+Part-of-speech Tagging
+Supervised Learning Algorithms
+ADTree
+
+Attention-Based Neural Networks
+Bag-of-Words
+
+Bayesian Classifiers
+Case-Based Reasoning
+Evolutionary Algorithms
+
+Fuzzy Logic
+
+Greedy randomized adaptive search procedure
+J48 Decision Tree
+
+Linear Regression
+
+Memetic Algorithm
+Multi-objective Evolutionary Algorithms
+Negative Correlation Learning
+Pareto Optimization
+
+Principal Component Analysis
+Radial Basis Function Networks
+SentiStrength
+
+Simulated Annealing
+Unsupervised Learning
+
+Vector Space Model
+
+Adacost
+
+REFERENCES
+
+[1] U. K. Durrani, M. Akpinar, M. F. Adak, A. T. Kabakus, M. M. Oztiirk,
+and M. Saleh, “A decade of progress: A systematic literature review on
+the integration of AI in software engineering phases and activities (2013-
+2023),” IEEE Access, vol. 12, pp. 171185-171204, 2024.
+
+[2] S.Shafig, A. Mashkoor, C. Mayr-Dorn, and A. Egyed, “‘A literature review
+of using machine learning in software development life cycle stages,” JEEE
+Access, vol. 9, pp. 140896-140920, 2021.
+
+VOLUME 13, 2025
+
+[3]
+
+[4]
+
+[5
+
+fa
+
+[6
+
+fia
+
+[7]
+
+[8
+
+feat
+
+(9
+
+fa
+
+[10]
+
+1)
+
+{12]
+
+(13)
+
+[14]
+
+(15)
+
+[16]
+
+(17)
+
+[18]
+
+[19]
+
+[20]
+
+[21]
+
+S. Martinez-Fernandez, J. Bogner, X. Franch, M. Oriol, J. Siebert,
+A. Trendowicz, A. M. Vollmer, and S. Wagner, “Software engineering for
+Al-based systems: A survey,” ACM Trans. Softw. Eng. Methodology,
+vol. 31, no. 2, pp. 1-59, Apr. 2022.
+
+M. Perkusich, L. C. E. Silva, A. Costa, F. Ramos, R. Saraiva, A. Freire,
+E. Dilorenzo, E. Dantas, D. Santos, K.Gorgénio, H. Almeida, and
+A. Perkusich, “Intelligent software engineering in the context of agile
+software development: A systematic literature review,” Inf: Softw. Technol.,
+vol. 119, Mar. 2020, Art. no. 106241.
+
+G. Giray, “A software engineering perspective on engineering machine
+learning systems: State of the art and challenges,” J. Syst. Softw., vol. 180,
+Oct. 2021, Art. no. 111031.
+
+M. Shehab, L. Abualigah, M. I. Jarrah, O. A. Alomari, and M. S. Daoud,
+“(AIAM2019) artificial intelligence in software engineering and
+inverse: Review,” Int. J. Comput. Integr. Manuf., vol. 33, nos. 10-11,
+pp. 1129-1144, Nov. 2020.
+
+M. Barenkamp, J. Rebstadt, and O. Thomas, “Applications of AI in
+classical software engineering,” AJ Perspect., vol. 2, no. 1, p. 1, Dec. 2020.
+H. Sofian, N. A. M. Yunus, and R. Ahmad, ‘“‘Systematic mapping: Artificial
+intelligence techniques in software engineering,’ JEEE Access, vol. 10,
+pp. 51021-51040, 2022.
+
+S. Pangavhane, G. Raktate, P. Pariane, K. Shelar, R. Wakchaure, and
+J. Kale, “AI-augmented software development: Boosting efficiency and
+quality,” in Proc. Int. Conf. Decision Aid Sci. Appl. (DASA), Dec. 2024,
+doi: 10.1109/DASA63652.2024. 10836523.
+
+D. Russo, “Navigating the complexity of generative AI adoption in soft-
+ware engineering,” ACM Trans. Softw. Eng. Methodology, vol. 33, no. 5,
+pp. 1-50, Jun. 2024.
+
+A. Nguyen-Duc, B. Cabrero-Daniel, A. Przybylek, C. Arora, D. Khanna,
+T. Herda, U. Rafiq, J. Melegati, E. Guerra, K.-K. Kemell, M. Saari,
+Z. Zhang, H. Le, T. Quan, and P. Abrahamsson, “Generative artifi-
+cial intelligence for software engineering - a research agenda,” 2023,
+arXiv:2310.18648.
+
+A. S. Mohammed, V. R. Saddi, S. K. Gopal, S. Dhanasekaran, and
+M. S. Naruka, “AI-driven continuous integration and continuous deploy-
+ment in software engineering,” presented at the 2nd Int. Conf. Disruptive
+Technol. (ICDT), Mar. 2024.
+
+A. R. Kistampally, “Intelligent DevOps : Leveraging AI to revolutionize
+software delivery,” Int. J. Sci. Res. Comput. Sci., Eng. Inf. Technol., vol. 10,
+no. 6, pp. 1242-1250, Dec. 2024, doi: 10.32628/CSEIT241061165.
+
+B. Kitchenham, R. Pretorius, D. Budgen, O. P. Brereton, M. Turner,
+M. Niazi, and S. Linkman, “Systematic literature reviews in software
+engineering—A tertiary study,” Inf: Softw. Technol., vol. 52, no. 8,
+pp. 792-805, 2010.
+
+R. Feldt, FG. de Oliveira Neto, and R. Torkar, “Ways of applying
+artificial intelligence in software engineering,” in Proc. IEEE/ACM 6th Int.
+Workshop Realizing Artif. Intell. Synergies Softw. Eng. (RAISE), May 2018,
+pp. 35-41.
+
+T. Chen and M. Li, “The weights can be harmful: Pareto search
+versus weighted search in multi-objective search-based software engi-
+neering,” ACM Trans. Softw. Eng. Methodol., vol. 32, no. 1, pp. 1-40,
+Jan. 2023.
+
+M. Mafarja, T. Thaher, M. A. Al-Betar, J. Too, M. A. Awadallah, I. Abu
+Doush, and H. Turabieh, “Classification framework for faulty-software
+using enhanced exploratory whale optimizer-based feature selection
+scheme and random forest ensemble learning,” Appl. Intell., vol. 53, no. 15,
+pp. 18715-18757, Aug. 2023.
+
+S. Kassaymeh, S. Abdullah, M. A. Al-Betar, and M. Alweshah, “‘Salp
+swarm optimizer for modeling the software fault prediction problem,”
+J. King Saud Univ.-Comput. Inf. Sci., vol. 34, no. 6, pp. 3365-3378,
+Jun. 2022.
+
+L. Pascarella, F. Palomba, and A. Bacchelli, “Fine-grained just-
+in-time defect prediction,’ J. Syst. Softw., vol. 150, pp. 22-36,
+Apr. 2019.
+
+S. Gao, C. Gao, Y. He, J. Zeng, L. Nie, X. Xia, and M. R. Lyu,
+“Code structure-guided transformer for source code summarization,”
+ACM Trans. Softw. Eng. Methodol., vol. 32, no. 1, pp. 1-32,
+Jul. 2022.
+
+W. Wang, Y. Zhang, Y. Sui, Y. Wan, Z. Zhao, J. Wu, P. S. Yu, and G. Xu,
+“Reinforcement-learning-guided source code summarization using hier-
+archical attention,” IEEE Trans. Softw. Eng., vol. 48, no. 1, pp. 102-119,
+Jan. 2022.
+
+95545
+
+--- Page 12 ---
+IEEE Access’
+
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+[22]
+
+[23]
+
+[24]
+
+[25]
+
+[26]
+
+[27]
+
+[28]
+
+[29]
+
+[30]
+
+[31]
+
+[32]
+
+[33]
+
+[34]
+
+[35]
+
+[36]
+
+[37]
+
+[38]
+
+[39]
+
+[40]
+
+S. Luan, D. Yang, C. Barnaby, K. Sen, and S. Chandra, “Aroma: Code
+recommendation via structural code search,” Proc. ACM Program. Lang.,
+vol. 3, pp. 1-28, Oct. 2019.
+
+M. M. Rahman, Y. Watanobe, and K. Nakamura, “Source code
+assessment and classification based on estimated error probability
+using attentive LSTM language model and its application in
+programming education,’ Appl. Sci., vol. 10, no. 8, p.2973,
+Apr. 2020.
+
+T. Chen and M. Li, “Do performance aspirations matter for guiding
+software configuration tuning? An empirical investigation under dual per-
+formance objectives,” ACM Trans. Softw. Eng. Methodol., vol. 32, no. 3,
+pp. 1-41, Jul. 2023.
+
+S. Wattanakriengkrai, P. Thongtanunam, C. Tantithamthavorn, H. Hata,
+and K. Matsumoto, “Predicting defective lines using a model-agnostic
+technique,’ JEEE Trans. Softw. Eng., vol. 48, no. 5, pp. 1480-1496,
+May 2022.
+
+F. Matloob, T. M. Ghazal, N. Taleb, S. Aftab, M. Ahmad, M. A. Khan,
+S. Abbas, and T. R. Soomro, “Software defect prediction using ensem-
+ble learning: A systematic literature review,’ IEEE Access, vol. 9,
+pp. 98754-98771, 2021.
+
+M. Choetkiertikul, H. K. Dam, T. Tran, T. Pham, A. Ghose, and T. Menzies,
+“A deep learning model for estimating story points,’ JEEE Trans. Softw.
+Eng., vol. 45, no. 7, pp. 637-656, Jul. 2019.
+
+J. Fischbach, J. Frattini, A. Vogelsang, D. Mendez, M. Unterkalmsteiner,
+A. Wehrle, P. R. Henao, P. Yousefi, T. Juricic, J. Radduenz, and C. Wiecher,
+“Automatic creation of acceptance tests by extracting conditionals from
+requirements: NLP approach and case study,” J. Syst. Softw., vol. 197,
+Mar. 2023, Art. no. 111549.
+
+L. Zhao, W. Alhoshan, A. Ferrari, K. J. Letsholo, M. A. Ajagbe,
+E.-V. Chioasca, and R. T. Batista-Navarro, “Natural language processing
+for requirements engineering: A systematic mapping study,” ACM Com-
+put. Surv., vol. 54, no. 3, pp. 1-41, Apr. 2021.
+
+I. Kharisma Raharjana, D. Siahaan, and C. Fatichah, ‘“‘User stories and
+natural language processing: A systematic literature review,’ JEEE Access,
+vol. 9, pp. 53811-53826, 2021.
+
+E. Soremekun, S. Udeshi, and S. Chattopadhyay, “‘Astraea: Grammar-
+based fairness testing,’ JEEE Trans. Softw. Eng., vol. 48, no. 12,
+pp. 5188-5211, Dec. 2022.
+
+X. Ren, Z. Xing, X. Xia, D. Lo, X. Wang, and J. Grundy, ‘““Neural
+network-based detection of self-admitted technical debt: From perfor-
+mance to explainability,’ ACM Trans. Softw. Eng. Methodol., vol. 28, no. 3,
+pp. 1-45, Jul. 2019.
+
+N. Ali, Y.-G. Guéhéneuc, and G. Antoniol, “Trustrace: Mining soft-
+ware repositories to improve the accuracy of requirement traceabil-
+ity links,’ JEEE Trans. Softw. Eng., vol. 39, no. 5, pp. 725-741,
+May 2013.
+
+C. Tantithamthavorn, A. E. Hassan, and K. Matsumoto, ““The impact
+of class rebalancing techniques on the performance and interpretation
+of defect prediction models,” JEEE Trans. Softw. Eng., vol. 46, no. 11,
+pp. 1200-1219, Nov. 2020.
+
+R. Yedida and T. Menzies, ‘“‘On the value of oversampling for deep learning
+in software defect prediction,’ JEEE Trans. Softw. Eng., vol. 48, no. 8,
+pp. 3103-3116, Aug. 2022.
+
+X.-N. Shen, L. L. Minku, N. Marturi, Y.-N. Guo, and Y. Han,
+“A Q-learning-based memetic algorithm for multi-objective
+dynamic software project scheduling,” Inf. Sci., vol. 428, pp. 1-29,
+Feb. 2018.
+
+L. Tran-Thanh, S. Stein, A. Rogers, and N. R. Jennings, ‘Efficient crowd-
+sourcing of unknown experts using bounded multi-armed bandits,” Artif.
+Intell., vol. 214, pp. 89-111, Sep. 2014.
+
+J. Senanayake, H. Kalutarage, M. O. Al-Kadri, A. Petrovski, and
+L. Piras, “Android source code vulnerability detection: A system-
+atic literature review,’ ACM Comput. Surv., vol. 55, no. 9, pp. 1-37,
+Sep. 2023.
+
+V. Nair, Z. Yu, T. Menzies, N. Siegmund, and S. Apel, “Finding faster
+configurations using FLASH,” JEEE Trans. Softw. Eng., vol. 46, no. 7,
+pp. 794-811, Jul. 2020.
+
+W. Mkaouer, M. Kessentini, A. Shaout, P. Koligheu, S. Bechikh, K. Deb,
+and A. Ouni, “Many-objective software remodularization using NSGA-
+Il,’ ACM Trans. Softw. Eng. Methodol., vol. 24, no. 3, pp. 1-45,
+May 2015.
+
+95546
+
+[41]
+
+[42]
+
+[43]
+
+[44]
+
+[45]
+
+[46]
+
+[47]
+
+[48]
+
+[49]
+
+[50]
+
+(S1]
+
+[52]
+
+[53]
+
+[54]
+[55]
+[56]
+[57]
+
+[58]
+
+[59]
+
+[60]
+
+[61]
+
+[62]
+
+[63]
+
+[64]
+
+M. Elallaoui, K. Nafil, and R. Touahni, ‘‘Automatic transformation of user
+stories into UML use case diagrams using NLP techniques,” Proc. Comput.
+Sci., vol. 130, pp. 42-49, Jan. 2018.
+
+G. Lucassen, F. Dalpiaz, J. M. E. M. van der Werf, and S. Brinkkemper,
+“Improving agile requirements: The quality user story framework and
+tool,” Requirements Eng., vol. 21, no. 3, pp. 383-403, Sep. 2016.
+
+S. Singhal, N. Jatana, A. F. Subahi, C. Gupta, O.I. Khalaf, and
+Y. Alotaibi, “Fault coverage-based test case prioritization and selection
+using African buffalo optimization,” Comput., Mater. Continua, vol. 74,
+no. 3, pp. 6755-6774, 2023.
+
+R. Heradio, D. Fernandez-Amoros, J. A. Galindo, D. Benavides,
+and D.Batory, “Uniform and scalable sampling of highly con-
+figurable systems,” Empirical Softw. Eng., vol. 27, no. 2, p. 44,
+Mar. 2022.
+
+J. Campos, Y. Ge, N. Albunian, G. Fraser, M. Eler, and A. Arcuri,
+“An empirical evaluation of evolutionary algorithms for unit test
+suite generation,’ Inf. Softw. Technol., vol. 104, pp. 207-235,
+Dec. 2018.
+
+J. Petke, M. B. Cohen, M. Harman, and S. Yoo, ‘Practical combi-
+natorial interaction testing: Empirical findings on efficiency and early
+fault detection,” JEEE Trans. Softw. Eng., vol. 41, no. 9, pp. 901-924,
+Sep. 2015.
+
+Y. Yuan and W. Banzhaf, “ARJA: Automated repair of Java programs via
+multi-objective genetic programming,” IEEE Trans. Softw. Eng., vol. 46,
+no. 10, pp. 1040-1067, Oct. 2020.
+
+J. Xuan, H. Jiang, Y. Hu, Z. Ren, W. Zou, Z. Luo, and X. Wu,
+“Towards effective bug triage with software data reduction tech-
+niques,” IEEE Trans. Knowl. Data Eng., vol. 27, no. 1, pp. 264-280,
+Jan. 2015.
+
+G. Fraser and A. Arcuri, ‘““Whole test suite generation,” JEEE Trans. Softw.
+Eng., vol. 39, no. 2, pp. 276-291, Feb. 2013.
+
+G. Bavota, R. Oliveto, M. Gethers, D. Poshyvanyk, and A. De Lucia,
+““Methodbook: Recommending move method refactorings via relational
+topic models,” JEEE Trans. Softw. Eng., vol. 40, no. 7, pp. 671-694,
+Jul. 2014.
+
+J. del Sagrado, I. M. del Aguila, and F, J. Orellana, “Multi-objective ant
+colony optimization for requirements selection,” Empirical Softw. Eng.,
+vol. 20, no. 3, pp. 577-610, Jun. 2015.
+
+O. F Lopez, D. M. Dunlavy, and R. B. Lehoucq, “Zero-truncated
+Poisson regression for sparse multiway count data corrupted by
+false zeros,” Inf. Inference, J. IMA, vol. 12, no. 3, pp. 1573-1611,
+Apr. 2023.
+
+R. Shanker and K. K. Shukla, “Zero-truncated discrete two-parameter
+Poisson-lindley distribution with applications,’ J. Inst. Sci. Technol.,
+vol. 22, no. 2, pp. 76-85, Apr. 2018.
+
+D. Rodriguez, J. Dolado, J. Tuya, and D. Pfahl, “‘Software defect prediction
+with zero-inflated Poisson models,’’ 2019, arXiv: 1910.13717.
+
+A. Agresti, Categorical Data Analysis. Hoboken, NJ, USA: Wiley,
+2012.
+
+D. J. Sheskin, Handbook of Parametric and Nonparametric Statistical
+Procedures, 5th ed., Boca Raton, FL, USA: CRC Press, 2011.
+
+M. Hollander, Nonparametric Statistical Methods. Hoboken, NJ, USA:
+Wiley, 2013.
+
+S. Coxe, S. G. West, and L. S. Aiken, “The analysis of count data: A gentle
+introduction to Poisson regression and its alternatives,” J. Personality
+Assessment, vol. 91, no. 2, pp. 121-136, Feb. 2009.
+
+J. Hilbe, Negative Binomial Regression. Cambridge, U.K.: Cambridge
+Univ. Press, 2011.
+
+M. J. Cruyff and P. G. Van der Heijden, “Sensitivity analysis and cal-
+ibration of population size estimates obtained with the zero-truncated
+Poisson regression model,” Stat. Model., vol. 14, no. 5, pp. 361-373,
+Oct. 2014.
+
+F. N. David and N. L. Johnson, ‘‘The truncated Poisson,’ Biometrics,
+vol. 8, no. 4, p. 275, Dec. 1952, doi: 10.2307/3001863.
+
+J. Mullahy, “Specification and testing of some modified count data
+models,” J. Econometrics, vol. 33, no. 3, pp. 341-365, Dec. 1986, doi:
+10.1016/0304-4076(86)90002-3.
+
+D. Lambert, ‘‘Zero-inflated Poisson regression, with an application to
+defects in manufacturing,’ Technometrics, vol. 34, no. 1, pp. 1-14,
+Feb. 1992, doi: 10.2307/1269547.
+
+J. T. Grogger and R. T. Carson, “Models for truncated counts,” J. Appl.
+Econometrics, vol. 6, no. 3, pp. 225-238, Jul. 1991. [Online]. Available:
+http://www.jstor.org/stable/2096628
+
+VOLUME 13, 2025
+
+--- Page 13 ---
+U. K. Durrani et al.: Impact of Artificial Intelligence on Software Engineering Phases
+
+IEEE Access:
+
+USMAN KHAN DURRANI (Member, IEEE)
+received the Ph.D. degree in information sys-
+tems from RMIT University, Australia. He is
+currently a Distinguished Academic and Seasoned
+Researcher. He has over 20 years of academic
+and IT industry experience, and with a strong
+foundation in software engineering, AI, and data
+analytics, he has extensive industry exposure at
+prestigious organizations, such as IBM, ANZ, and
+Fujitsu, in various technical and managerial roles.
+His research focuses on adaptable software engineering processes, the
+application of AI for lean engineering, lean project management, and the
+integration of gamification and emerging technologies in education. His
+publication record and active engagement in scientific societies underscore
+his commitment to bridging academia and industry, enriching the academic
+landscape with practical insights, and cutting-edge research.
+
+MUSTAFA AKPINAR (Senior Member, IEEE)
+was born in Sakarya, Tiirkiye, in 1983. He received
+the B.S. degree in mechanical engineering and
+the B.S. degree in computer engineering in 2006
+and 2010, respectively, the M.S. degree in mechan-
+ical engineering and the M.S. degree in computer
+engineering, in 2010 and 2014, respectively, and
+the Ph.D. degree in computer engineering from
+Sakarya University, Tiirkiye, in 2017.
+
+From 2006 to 2012, he worked in the manufac-
+turing and energy sectors as an Engineer with several projects about demand
+forecasting, sheet metal forming, and optimization. From 2012 to 2018,
+he was a Research Assistant with the Computer Engineering Department,
+Sakarya University. After his Ph.D., he started as an Assistant Professor
+with the Software Engineering Department, Sakarya University. Since 2022,
+he has been an Assistant Professor with the Computer and Information Sci-
+ence Department, Higher Colleges of Technology, United Arab Emirates. His
+research interests include statistics, time series analysis, demand forecasting,
+finite-element methods, sheet metal forming, CAD/CAE, optimization algo-
+rithms, and machine learning. He is the Secretary of the Education Society
+in the IEEE UAE Section.
+
+4
+
+VOLUME 13, 2025
+
+HAKAN BEKTAS received the B.A. and
+MLS. degrees in econometrics, technology, and
+industrial economics and the Ph.D. degree in
+econometrics from Istanbul University, Tiirkiye,
+in 2009, 2011, and 2016, respectively. He is
+currently an Associate Professor with the Depart-
+ment of Economics, Istanbul University. He has
+authored several research articles published in
+national and international peer-reviewed scientific
+journals. Additionally, he has served as the Coordi-
+nator and a Researcher in multiple scientific projects. His primary research
+interests include exploratory factor analysis, structural equation modeling,
+categorical data analysis, and quality of work life.
+
+MOHAMMED SALEH (Member, IEEE) received
+the bachelor’s degree in electrical (computer
+major) from The University of North Carolina at
+Charlotte, USA, the Master of Engineering degree
+in computer/telecommunication engineering, the
+Postgraduate Diploma degree in education training
+from Victoria University, Australia, and the Ph.D.
+degree.
+
+He has over 25 years of experience in education
+and research at institutions in Australia and the
+Middle East. He has mentored several student startup projects in various
+courses throughout his academic career. He recently participated with HCT
+students in the UN Framework Convention on Climate Change’s (UNFCCC)
+Middle East and North Africa Climate Week 2022. His fields of research and
+topics of collaborative projects cover autonomous systems transport, smart
+cities, smart homes, smart grid, and unmanned autonomous vehicles. He is
+the Vice Chair of the Education Society at the IEEE UAE Section.
+
+95547

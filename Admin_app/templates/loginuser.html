@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loginadmin.css') }}?v=2">
+</head>
+<body>
+
+    <header class="top-banner">
+        <h1>User Log-in</h1>
+    </header>
+
+    <main class="login-page">
+        <section class="login-left">
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              {% for message in messages %}
+                <div class="auth-alert">Authentication attempt failed.</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+          
+
+            <h2>Enter your UCO username<br>and password</h2>
+
+            <form class="login-form" action="#" method="post">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+                <button type="submit">Login</button>
+            </form>
+        </section>
+
+        <section class="login-right">
+            <h2>Central log-in for Users</h2>
+            <p>
+                This is University of Central Oklahoma's log-in section for the user. This is where user has to login to access the smart conference assistant app.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <article class="copyright-tag">
+            <p>&copy; 2026 University of Central Oklahoma</p>
+        </article>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

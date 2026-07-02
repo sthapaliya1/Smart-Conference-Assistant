@@ -1,0 +1,634 @@
+--- Page 1 ---
+2022 International Conference for Advancement in Technology (ICONAT) | 978-1-6654-2577-3/22/$31.00 ©2022 IEEE | DOI: 10.1109/ICONAT53423.2022.9726123
+
+2022 International Conference for Advancement in Technology (ICONAT)
+Goa, India. Jan 21-22, 2022
+
+Stratification of Breast Cancer in it’s Preliminary
+Stages
+
+V.A.S Kiranmayee’, Srishti Ranjan” , Shreyansh J. V.° , Shylesh Suresh’ and Ranjini K°
+Department of Computer Science & Engineering, School of Engineering,
+Dayananda Sagar University,
+Bengaluru, India,
+'kiranmayee2720@gmail.com , ’srishtiranjan2910@gmail.com , *shreyujina@gmail.com , “shylesh.suresh@gmail.com ,
+*ranjini-cse@dsu.edu.in
+
+Abstract—Classifying breast cancer in its preliminary
+stages is done with the help of machine learning and the
+concept of Transfer Learning Algorithm. Here, the
+classification is done by labeling the tumor as benign or
+malignant. The machine learning algorithms are implemented
+by using the scikit library in which transfer learning is also
+available. The algorithm completely depends upon the dataset
+that’s run through it and the accuracy of the same. To get the
+best result, the usage of a pre-trained model approach will
+bolster the rate of accuracy. Once the algorithm is run, the
+desired result would be the algorithm predicting if the tumor is
+benign or malignant so the patient can get the most optimal
+care.
+
+Keywords—Transfer Learning Model, Labels, dataset, scikit,
+pre-trained model, malignant, benign
+
+I. INTRODUCTION
+
+Machine Learning techniques have many applications in
+real life. One such application is that it is used for the
+classification of benign and malignant tumours. Early
+detection of Breast Cancer can enhance the prediction and
+survival rate of cancer patients. Patients can avoid
+unnecessary treatments for benign tumours. Data mining
+techniques are applied in the medical field and they can help
+in the prediction of various outcomes, minimization of cost,
+and upgrade the healthcare value to rescue the lives of
+people. Deep learning techniques can be used to classify
+tumours. These techniques can give better accuracy when
+data is complex and large compared to machine learning
+algorithms.
+
+The primary challenge in the cancer prognosis is the
+classification of tumours based on their severity. There are
+two types namely, malignant and benign.
+
+The aim of this Paper is to utilize concepts like CNN
+(Convolutional neural network) and Transfer Learning
+Algorithm to differentiate between the two types. Being
+inspired by the flow of [5], this paper takes a slightly
+different approach for the classification of breast cancer
+cells. Stratifying them into these subdued categories using
+machine-learning techniques can significantly enhance the
+precision of diagnosis. The environment made use of in this
+project is the Jupyter Notebook which provides a user-
+friendly, interactive environment. Many modules such as
+Keras, Scikit-image, Scikit-learn for prediction and
+Matplotlib for visualization of the testing and training data
+are also used.
+
+978-1-6654-2577-3/22/$31.00 ©2022 IEEE
+
+Il. LITERATURE SURVEY
+
+In [1], they have evaluated and compared the
+performance of the model against multiple existing
+frameworks, it was specified that the experimented dataset
+was taken from various sources and consisted of 277,524
+images in the RGB format. It was well known to have
+imbalance classes and a number of IDC classes. The major
+objective of [1] is to classify IDC v non-IDC images by
+considering the imbalanced classes.
+
+[2] gives a comparison between the performance of four
+classifiers: SVM, NB, C4.5 and k-NN which come under one
+of the many influential data mining algorithms. The aim of
+this paper is to evaluate efficiency and effectiveness of those
+algorithms in terms of accuracy, sensitivity, specificity and
+precision.
+
+In [3] the dataset has been obtained from the UCI
+machine learning repository which is a public database
+donated for free. After the acquisition, the dataset was
+imported into Weka software via appropriate import tools.
+The classification has been done via an open-source software
+called Weka.
+
+In [4], the study is inspired by data science life cycle
+methodology to do analysis on a set of data of patients
+having breast. This study presented an analysis of prognostic
+factors of breast cancer survival using machine learning
+techniques. The usage of forest algorithms displayed slightly
+better accuracy when compared to other algorithms.
+
+In [5], the article proposes a deep learning framework
+with the intention of classifying of breast cancer using the
+concept of transfer learning. Here, features are extracted
+from breast cytology images using three different CNN
+architectures (GoogLeNet, VGGNet, and ResNet) which are
+incorporated using the concept of transfer learning for the
+sake of improving the accuracy of classification.
+
+The paper [6] Applies multiple transfer learning-based
+approaches to the Breast Histology dataset so there is an
+improvement in the classification of breast cancer histology
+images. In [7], a deep CNN model is used to classify breast
+cancer histopathological images to malignant and benign
+class. Here the transfer learning algorithm was made use of.
+
+Ill. PROPOSED WORK
+
+The primary challenge in the cancer prognosis is the
+classification of tumours based on their stringency. Which
+would place them in either of the two categories, malignant
+or benign. Stratifying them into these subdued categories
+
+1
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+using machine-learning techniques can allegedly enhance the
+precision of diagnosis. Various surveys also infer that even
+the most sophisticated physicians can foretell the presence of
+cancer with just 79% preciseness.
+
+Building onto what was implied earlier, the first stage of
+this procedure illustrates the conception of the classification
+types. Any process which is solely extracting the cells out of
+the tumour is categorized as ‘benign’ or ‘malignant’ which in
+contrast retain the opposite meanings. A benign tumour is
+not considered as malignant tumour (which is a much more
+serious case of a tumour), which is cancer. It does not concur
+and invade the nearby tissues and organs or dissipate to the
+other parts of the body the way cancer can. In most cases, the
+viewpoint with benign tumours is proved to be appropriate.
+In contrast, a malignant tumour is cancerous. Malignant cells
+can invade and demolish nearby tissue and dissipate to the
+other parts of the body. However, Transfer Learning and
+Deep learning techniques can provide this with generous
+precision even when data is compound and substantial when
+distinguished from the machine learning algorithms.
+
+This paper, strives to parametrize our classification
+techniques to attain high accuracy. To get lucid results, this
+paper is going to make use of numerous datasets which will
+facilitate one to make use of the Transfer Learning
+algorithms which will serve this project in depicting Breast
+Cancer. Our primary goal is to establish a prognosis that will
+curtail the error proportions and equip one with absolute
+precision.
+
+A. Proposed Setup
+
+There are certain preprocessing of the data set that needs
+to be done, before it is usable. The Fig. 1 illustrated below
+exemplifies the preliminary phase of the process. In this
+phase, four distinct labels are used, namely benign_train,
+malign train, benign test, and malign test. These labels are
+further concatenated with data. These labels are merged with
+the data thereby facilitating them to be shuffled, which helps
+finish the pre-processing phase. The definitive data is then
+transformed to its categorical values. These labels are further
+concatenated with data as follows:
+
+Malignant
+
+100 150 200
+
+Fig. 1: pre-processing of data
+
+The Fig. 2 represents the accuracy curve drawn between
+the training and testing data. This graph is obtained after
+precise evaluation of the data. In this phase, feeding of the
+training data and training labels to (X train) takes place.
+Keras allow the model to be trained for 20 epochs in this
+process. The accuracy of the testing data and training data
+are examined through the usage of the history data-frame
+and recorded in a graph. The graph lucidly represents no
+improvement in the accuracy.
+
+Accuracy
+100
+
+095 4
+0.90 7
+0.85 7
+0.80 7
+0.754
+
+0.70 4 — tain
+—— test
+
+T T T T
+
+T T T T
+0.0 25 5.0 75 00 25 160 175
+
+Fig. 2: accuracy curve
+
+The Fig. 3 depicts the loss function, which is used to
+determine the performance of the model. The curve is drawn
+to correlate between the training and testing data. The history
+data-frame enables the comparison of the trained data with
+the tested data.
+
+We plot a graph for two sets of data i.e., val_loss vs loss
+and val_acc vs accuracy.
+
+— tain
+06 —— test
+
+054
+o4
+03
+02
+
+01
+
+r r r T r r T
+0.0 25 5.0 75 0 WS 1.0 175
+
+Fig. 3: loss function
+
+B. Methodology
+
+The content of the paper is primarily divided into four
+modules which provide pellucid information on what takes
+place in each section of the implementation process.
+
+1) Module 1
+In this module let’s begin with loading all the libraries
+and dependencies and declare and assign labels. The images
+and labels are merged to make one complete dataset for the
+project (to be an input) which will allow this project to
+generate the data.
+
+2) Module 2
+
+This particular module enables one to define the
+callbacks before training the model, because they play an
+essential role in achieving a good result. This primarily
+primarily use the | ModelCheckpoint and __ the
+ReduceLROnPlateau.
+
+3) Module 3
+A data generator is modelled to get the data from our
+source into keras in a fully automatic way. Keras is used
+because it provides extremely convenient python generator
+functions for this purpose. The following description
+showcases the steps to build the model:
+
+a) It uses the DenseNet201 as the pre-trained weights and a
+model called ResNet 50.
+
+b) Global average pooling layer is being used with a 50%
+drop-out rate to reduce overfitting.
+
+c) Softmax as the activation function for 2 output classes 1.e.,
+benign and malignant.
+
+2
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+4) Module 4
+This module will constitute the final checks and would be
+to print the accuracy of the model and summarize the
+findings. It makes use of the performance Metrics, which is
+the most common metric for evaluating model performance
+is accuracy. This paper also deal with the following in this
+module:
+
+a) Precision, Recall and F1-Score
+b) Confusion Matrix
+c) ROC Curves
+
+C. Implementation
+
+This project strives to distinguish between the cancerous
+and non-cancerous cells that overtime appear in the breasts.
+Concepts like CNN (Convolutional neural network) and
+Transfer Learning Algorithm are used to differentiate
+between the two types i.e., Benign and Malignant. The
+environment made use of in this project was Jupyter
+Notebook which provides a_ user-friendly, interactive
+environment that doesn't only work as an _ integrated
+development environment (IDE), but also as a presentation
+tool. Many modules like Keras, Scikit-image, Scikit-learn for
+prediction and Matplotlib for visualization of the testing and
+training data. The misclassification of the model is also taken
+into consideration, and hence many theories and concepts
+have been made use of to visualize and find the degree of
+accuracy. For a better look at misclassification, plenty of
+metrics are available which anyone can avail themselves to
+get a better sense of variables like true positives, false
+negatives, false positive and true negative. Some of the
+metrics that this project has utilized is Confusion matrix and
+ROC curve. Here in the model, the “Input” is a training
+dataset that consists of certain amount of histogram images,
+where each of the image is labelled with one of 2 different
+types of classes. Then, the resultant training set is utilized to
+train a classifier to gain an understanding of what each one of
+the classes looks like. In the end, fidelity and accuracy is
+evaluated by demanding the classifier to predict labels for a
+set of images that is never seen by the model before. The true
+and labels of these images are compared to the ones
+predicted by the classifier.
+
+The basic flow of the program that a user runs is depicted
+in the use case diagram in Fig. 4 and the flow chart in Fig. 6.
+The understanding of the purpose of different chunks and
+sets of code which have their own contribution to the final
+output. The basic steps of the algorithm are followed to make
+a data set with labels and images, Training the Model,
+Evaluating the performance of the built model and finally
+predicting the function. The final success is determined by
+the accuracy of the model.
+
+Activity diagram in Fig. 5 is a significant behavioral
+diagram in UML to describe dynamic aspects of the system.
+The fundamental flow of the program that the user runs is
+illustrated in this Activity diagram. The initial step of the
+algorithm from where the flow begins points to the first
+activity where a dataset is created by assigning labels to the
+data and connecting them to their images, followed by
+further training of the model and assessing its performance
+using an examining tool called the ‘Performance metrics’
+and eventually foreseeing the function. The ultimate
+attainment is deduced by the preciseness of the model.
+
+The flow of Running the Program
+
+Initialization of Libraries
+and Dependancies
+
+User
+
+Creating a better Data Set,
+
+Define CallBacks
+
+Create data Generators
+
+Train Model
+
+Evaluate Model performance
+
+Visualization
+Confusion Matrix
+
+Prediction
+Check Accuracy
+
+ROC Curve
+
+Fig. 4: use-case diagram of the Implementation
+
+Figure 6 shows the flowchart of the proposed system.
+The flowchart can be broken down into following steps:
+
+e Step 1: The initial step is to load all the necessary
+libraries and packages that will be required for the
+final prediction and the visualization of the
+competence of the model.
+
+e Step 2: The next step is to create a data set, as that’s
+done, the next step would be extracting the images
+from the data set and merging it with the labels
+provided. The aforementioned labels are:
+
+i. Zero for benign tumour
+ii. One for malignant tumour
+
+e Step 3: Before training the model, it is beneficial to
+define a couple of call-backs to make the process of
+training the ideal model easier. Some of the practical
+and serviceable ones are ModelCheckpoint and
+ReduceLROnPlateau.
+
+e Step 4: The next step is to create an ideal model for
+the final classification. This is to be done with
+different Batches and different values of epoch to
+ensure the model is not overfitted.
+
+e Step 5: There can be many cases of misclassification
+which would be crucial to the outcome. To evaluate
+the accuracy and precision of the model this paper
+utilizes Metrics such as Precision, Recall and F1-
+Score to check true positives, true negatives, false
+positives and false negatives of the model. The
+visualization of the data as Confusion Matrix and
+ROC Curve can help get a better look at the
+circumstances of the model.
+
+e Step 6: The final step would be to print the accuracy
+of the model and summarize the findings.
+
+3
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+Load the Libraries & Dependancies
+Declare Lables
+
+(a Images and labels to create a complete Danse)
+
+Define callbacks
+
+Feed the dataset as an input
+
+create data generator to get data from folders to Keras
+Train Models
+
+Evaluate Model Performance
+
+Display Confusion Matrix and the ROC curve
+Display the accuracy
+
+Fig 5: Activity diagram of the Implementation
+
+Load Libraries &
+
+Dependancies
+
+y
+
+Declare Lables
+
+y
+
+Merge Images and Lables to make
+complete data set
+
+y
+
+Define Callbacks
+
+Y
+
+Feed the data set as an
+input
+y
+Create data Generator to get
+data from folders to Keras
+y
+
+Train Model
+
+Evaluate Model performance
+
+y
+Display Confusion Matrix
+& ROC Curve
+
+y
+Display the
+Accuracy
+
+Stop
+
+G
+
+Fig. 6: Flowchart of proposed system.
+
+IV. RESULT ANALYSIS
+
+In this paper, it has been demonstrated how to classify
+two types of breast cancer namely benign and malignant
+from a group of microscopic images (provided in the dataset)
+using convolutional neural networks (CNN) and _ transfer
+learning. Although there are many algorithms and Artificial
+Learning Methods available with better prediction and more
+efficient learning techniques, Transfer Learning was chosen
+because it offers a better starting point and can perform some
+level of tasks without even training. Transfer learning offers
+a higher learning rate during training. Following this, the
+model was trained and used for the final testing phase, where
+the accuracy of the model was displayed. The Visualization
+of the data using Confusion Matrix and ROC Curve provides
+a better understanding of the efficiency of the model and
+helps to make better sense of the data that is poured out of
+the model to make an informed decision.
+
+ROC curve
+
+— AUC = 0.857
+
+Tue positive rate
+
+0.0 02 04 06 08 10
+False positive rate
+
+The AUC is = @.8571428571428572
+
+Fig. 7: ROC Curve of the Model
+
+The ROC curve in Fig. 7 plays an important role in the
+visualization of the efficiency and reliability of the model.
+The area under the blue curve is the ROC Value of the used
+model which is 0.8571. It is said that the greater the area, the
+more useful the tests are.
+
+Confusion matrix, without normalization
+
+[[41 9]
+[ 5 16]]
+Confusion Metrix for Breast Cancer
+40
+35
+benign os 30
+7] 3
+2
+2
+Fr 20
+~ 15
+malignant 10
+5
+i)
+
+s
+
+Predicted label
+Fig. 8: Confusion Matrix
+
+The Confusion matrix in Fig. 8 provides a good summary
+about the prediction of the model and its dependability. The
+number of times the images were predicted right and number
+of times it was predicted wrong. 42 times a benign tumour
+
+4
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+micro image was predicted right and 5 times it was predicted
+wrong (Result was Malignant). Whereas a malignant micro
+image was predicted right and 0 times was predicted wrong.
+
+Predicted result: Benign
+Actual result Benagn
+
+Predicted result Benign Predicted result Benign Predicted resutt Malignant
+Actus er ignant
+
+Actual result: Benign ‘Actual result: Malig
+
+Predicted result: Benign
+Actual result: Benign
+
+Predicted result Malignant
+‘Actual result: Malignant
+
+Predicted result Malignant Predicted result Benugn
+Actual result: Malignant
+
+2 we (50 . 3 m8 10080208 5 2 wo se 20
+
+Fig. 9: Final Prediction of the Histopathological Images
+
+The Fig. 9 is the image of the final prediction made by
+the model. As it is visible, most of the Predicted and True
+Results match which all in all gives a very good accuracy.
+The final accuracy of the model was shown to be 91.94%.
+
+V. CONCLUSION AND FUTURE WORK
+
+The objective of the paper is to provide an alternative
+software for the Breast Cancer Cells classification into
+Malignant and Benign. The objective of the paper is to
+provide an easy way of classifying breast cancer cells into
+Malignant and Benign. This paper has illustrated how to
+classify breast cancer types benign and malignant from the
+dataset of histopathological images using convolutional
+neural networks and transfer learning. By the usage of pre-
+trained model called “ResNet 50” and pre-trained weights
+called ‘DenseNet201’ and save the variable weights after
+training the model with 20 epochs. Finally, the accuracy of
+the prediction was found to be 91.94%.
+
+In the future, one can improve this technology further by
+using it for further classification of cancer cells like invasive
+or non-invasive tumors in early stages which can potentially
+be life-threatening. More different types of algorithms can be
+used which would give more precise and accurate results.
+One way of doing this can be by using more precise datasets
+and analyzing the RNA and genes. However, ML models are
+still in the testing as well as the experimentation phase for
+cancer prognosis. With improved datasets of higher quality
+one can build more accurate models.
+
+REFERENCES
+
+[1] Singh, R., Ahmed, T., Kumar, A., Singh, A.K., Pandey, A.K. and
+Singh, S.K., 2020. Imbalanced breast cancer classification using
+transfer learning. IEEE/ACM transactions on computational biology
+and bioinformatics, 18(1), pp.83-93.
+
+[2] Asri, H., Mousannif, H., Al Moatassime, H. and Noel, T., 2016.
+Using machine learning algorithms for breast cancer risk prediction
+and diagnosis. Procedia Computer Science, 83, pp.1064-1069.
+
+[3] Akbugday, B., 2019, October. Classification of breast cancer data
+using machine learning algorithms. In 2019 Medical technologies
+congress (TIPTEKNO) (pp. 1-4). IEEE.
+
+[4] Ganggayah, M.D., Taib, N.A., Har, Y.C., Lio, P. and Dhillon, S.K.,
+2019. Predicting factors for survival of breast cancer patients using
+machine learning techniques. BMC medical informatics and decision
+making, 19(1), pp.1-17.
+
+[5] Khan, S., Islam, N., Jan, Z., Din, I.U. and Rodrigues, J.J.C., 2019. A
+novel deep learning based framework for the detection and
+classification of breast cancer using transfer learning. Pattern
+Recognition Letters, 125, pp.1-6
+
+[6] Ahmad, H.M., Ghuffar, S. and Khurshid, K., 2019, January.
+Classification of breast cancer histology images using transfer
+learning. In 20/9 16th International Bhurban Conference on Applied
+Sciences and Technology (IBCAST) (pp. 328-332). IEEE.
+
+[7] Chang, J., Yu, J., Han, T., Chang, H.J. and Park, E., 2017, October. A
+method for classifying medical images using transfer learning: A pilot
+study on histopathology of breast cancer. In 20/7 IEEE 19th
+International Conference on e-Health Networking, Applications and
+Services (Healthcom) (pp. 1-4). IEEE.
+
+5
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.

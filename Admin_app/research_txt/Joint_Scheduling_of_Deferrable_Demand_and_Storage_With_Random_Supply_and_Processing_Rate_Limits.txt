@@ -1,0 +1,1257 @@
+--- Page 1 ---
+5506
+
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+©
+
+G
+
+2 CSS
+
+Joint Scheduling of Deferrable Demand and Storage With Random
+Supply and Processing Rate Limits
+
+Jiangliang Jin®, Liangliang Hao®, Yunjian Xu ®, Junjie Wu, and Qing-Shan Jia
+
+Abstract—We study the joint scheduling of deferrable demands
+(e.g., the charging of electric vehicles) and storage systems in the
+presence of random supply, demand arrivals, processing costs,
+and subject to processing rate limit constraint. We formulate the
+scheduling problem as a dynamic program so as to minimize the
+expected total cost, the sum of processing costs, and the non-
+completion penalty (incurred when a task is not fully processed
+by its deadline). Under mild assumptions, we characterize an op-
+timal index-based priority rule: Tasks with less laxity should be
+processed first, and for two tasks with the same laxity, the task
+with a later deadline has the priority. Based on the established
+optimal control policy characterizations (on resource allocation
+among multitasks and storage operation), we propose to apply
+data-driven reinforcement learning (RL) methods to make energy
+procurement decisions. Numerical results show that the proposed
+approach significantly outperforms existing RL methods combined
+with the earliest deadline first priority rule (by reducing 26%—-32%
+of system cost).
+
+Index Terms—Dynamic programming, electric vehicle, rein-
+forcement learning, renewable generation, stochastic deadline
+scheduling.
+
+|. INTRODUCTION
+
+We study the scheduling of multiple tasks with different demands
+and deadlines, subject to state-dependent time-varying constraints on
+the total processing rate (in each period) as well as stochasticity
+in task arrivals and processing cost. The scheduling objective is to
+minimize the expected system cost, including the processing costs
+(e.g., the energy/labor costs associated with task processing) and the
+noncompletion penalties (incurred when a task is not fully processed
+before its deadline). We consider the stochastic deadline scheduling
+problem with storage systems of energy or labor resources that can be
+deployed for task processing when needed.
+
+Manuscript received May 12, 2019; revised May 13, 2020 and July
+17, 2020; accepted December 13, 2020. Date of publication Decem-
+ber 22, 2020; date of current version November 4, 2021. This work
+was supported by project 4720249 of the Shun Hing Institute of Ad-
+vanced Engineering, the Chinese University of Hong Kong and NSFC
+62073182. A preliminary version of this work was presented at the IEEE
+PES ISGT Asia 2019 [1]. Recommended by Associate Editor R. Jain.
+(Corresponding author: Yunjian Xu.)
+
+Jiangliang Jin is with the Department of Mechanical and Automation
+Engineering, and the Shun Hing Institute of Advanced Engineering,
+Chinese University of Hong Kong, Hong Kong (e-mail: jiangliangjin@
+cuhk.edu.hk).
+
+Liangliang Hao and Yunjian Xu are with the Department of Mechan-
+ical, and Automation Engineering, Chinese University of Hong Kong,
+Hong Kong (e-mail: IIhao@mae.cuhk.edu.hk; xuyunjian@gmail.com).
+
+Junjie Wu and Qing-Shan Jia are with the Center for Intelligent
+and Networked Systems (CFINS), Department of Automation, Bei-
+jing National Research Center for Information Science and Tech-
+nology (BNRist), Tsinghua University, Beijing 100084, China (e-mail:
+wujj16@mails.tsinghua.edu.cn; jiaqs@tsinghua.edu.cn).
+
+Color versions of one or more figures in this article are available at
+https://doi.org/10.1109/TAC.2020.3046555.
+
+Digital Object Identifier 10.1109/TAC.2020.3046555
+
+One prototype application is the scheduling of (deferrable) electric
+vehicle (EV) charging load. We note that there is great potential to
+utilize used EV batteries as energy storage to improve the operation
+efficiency of EV charging stations, e.g., through better integration of the
+random renewable energy supply [2]. Similar applications include the
+scheduling of packet transmission in real-time wireless networks [3],
+jobs at cloud services platforms [4], and demands at customer service
+centers [5].
+
+This article is related to three streams of literature on the deadline
+scheduling of multitask processing, storage operation, and reinforce-
+ment learning. The deadline scheduling of multiple deferrable tasks,
+such as the charging of a large number of EVs, has received a lot of
+recent attention [6]-[9]. A few recent papers conduct game theoretic
+analysis to explore efficient operation policies to minimize the process-
+ing cost [10], [11].
+
+The operation of storage systems in the presence of random supply
+(e.g., renewable generation) has been extensively studied. The authors
+of [12] and [13] explore storage operation policies to minimize the
+mismatch between renewable generation and system load. The storage
+operation is explored to maximize the joint profit of wind farms and
+energy storage systems [14]-[16]. The sequential decision making on
+the operation of energy storage with random energy prices and/or
+demand has been studied through stochastic programming [14], model
+predictive control (MPC) [15], [16], Lyapunov optimization [17], [18],
+dynamic programming [19], [20] and approximate dynamic program-
+ming (ADP) [21], [22] based approaches.
+
+The third stream of related literature is on reinforcement learning
+(RL), an effective approximate dynamic programming approach to deal
+with the curse of dimensionality [23].
+
+Some RL methods are value-based, such as Q-learning [24] and
+Sarsa [25] which explore the approximations of value functions, and
+others are policy-based, such as the policy gradient method [26] which
+directly approximates the policy with a parameterized function. The
+actor-critic methods (originally proposed in [27] and [28] and re-
+cently advanced in [29] and [30]) combine the advantages of policy
+gradient methods and value function approximation [28], through
+learning and approximating both the scheduling policy and the value
+functions.
+
+MDP (Markov decision process) formulations have been adopted
+to explore EV charging scheduling and energy storage operation. The
+authors of [31] establish a (partial) optimal policy characterization that
+priority should be given to EVs with Less Laxity and Longer remaining
+Processing time (which is referred to as the LLLP principle). The
+authors of [32] propose an optimal real-time energy procurement and
+distribution policy for a given set of rate-constrained energy services
+(RCES). Energy storage operation is not considered in [31] and [32].
+For energy storage operation at consumer locations, the authors of [33]
+establish the optimality of a two-threshold policy. Closely related to
+the present article, the authors of [34] construct a dynamic model
+to explore the joint scheduling of EV charging and energy storage.
+
+0018-9286 © 2020 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+Different from [34], this work incorporates state-dependent processing
+rate limits.
+
+In this article, we construct a dynamic programming framework to
+study the coordinated scheduling of multiple deferrable tasks and a
+storage system in the presence of random task arrivals, processing
+costs, and (renewable) supply. The considered stochastic deadline
+scheduling problem requires three-stage decision making: resource
+allocation among multiple (deferrable) tasks, storage operation, and the
+procurement of resources to meet the demand. The main contributions
+of this article are three-fold.
+
+First, we establish a complete (index-based) priority rule on the
+optimal allocation of resources among multiple tasks under mild as-
+sumptions. According to the established Less Laxity First with Later
+Deadline (LLF-LD) principle (for the case with linear noncompletion
+penalty), we first process tasks with less laxity; if two tasks have the
+same laxity, then the task with a Jater (instead of earlier) deadline
+should have the priority, except a corner case where a task with positive
+laxity has less laxity, less remaining processing time, and strictly
+less remaining demand than another task. The LLF-LD priority rule
+holds for general deadline scheduling problems without requiring any
+knowledge on future system dynamics (e.g., task arrivals and processing
+costs). We further show that there does not exist an optimal complete
+priority order for the particular corner case. To our knowledge, this
+article is the first that establishes a complete characterization on the
+priority among multiple deferrable tasks under (arbitrarily) random task
+arrivals and processing costs.
+
+We establish characterizations on the optimal storage operation
+through exploring the properties of cost-to-go functions. In partic-
+ular, we develop a new construction approach to prove that under
+any procurement policy, the cost-to-go function is convex-extensible.!
+in the storage operation action. This property enables us to use the
+binary search algorithm (instead of the commonly adopted linear search
+algorithms) to compute the optimal storage operation in logarithmic
+time.
+
+Finally, we propose a new approach that combines the advantages
+of RL methods and the established optimal control policy character-
+izations: the established characterizations on resource allocation and
+storage operation policies sharply reduce the dimensionality of RL
+outputs from N + 1 (with N being the number of servers) to 1, and
+the (data-driven) RL methods enable the simulation of the dynamics
+of high-dimensional system states in practical applications. Numerical
+results (on the scheduling of 400 EV charging facilities) show that the
+proposed approach significantly outperforms existing RL methods (that
+do not take the advantage of optimal control policy characterizations).
+
+Il. SYSTEM MODEL AND PROBLEM FORMULATION
+A. System Model
+
+We study the joint scheduling of N servers and a finite-capacity
+storage system which serves the (randomly arriving) deferrable tasks
+with (free but intermittent) renewable supply and a firm supply (at ran-
+dom costs). This sequential decision-making problem has the following
+elements.
+
+1) The operation horizon is T S {0,...,2-— 1}.
+
+2) Stochasticity: For each stage t € T, let s, € S denote the global
+state. We assume that the set S is finite. The (possibly multi-
+dimensional) global state s, contains all the currently available
+information about the exogenous factors that have impacts on
+future processing costs, renewable supply, and task arrivals, such
+
+'A function f : Z —> R.U ov is convex-extensible if and only if f(a — 1) +
+f(@ +1) = 2f(x) [35]
+
+5507
+
+as the current time, the price trajectory, and weather conditions.
+The global state, s;, evolves as an exogenous time-homogeneous
+Markov chain, and its state transition is assumed to be unknown
+and independent of the operator’s action.
+
+3) Prices: For t € T, let p:(sz) € [0, 0) denote the per-unit pro-
+cessing cost (e.g., energy price) determined by the global state s,.
+
+4) Renewable generation: At stage t € 7, the renewable generation
+output is denoted by g:(s;) € IN.
+
+5) Maximum processing rate: For each t € 7, the amount of energy
+that can be procured from the grid is bounded by the available
+power capacity in the power distribution system M/;(s,) € N,
+exceeding which may lead to overloading of transformers and
+feeders [36]. At stage t, the maximum processing rate (to process
+tasks and charge the storage) is therefore M;(s:) + gt(sz).
+
+6) Demand and Deadline: For a new task arrived to server 7 at stage
+t, we let r;,4 € IN denote its demand. The task with deadline tle
+{t+1,...,7} can be processed during periods {t,...,¢¢ — 1}
+and leaves the server at the beginning of period ¢¢. We refer the
+task served by server 2 as task 2.
+
+71) Task processing rates: Task 7 can be processed by one server at a
+
+maximum rate of C; € IN1, 1.e., in period t, the demand can be
+processed by an integer rate a; , € {0,...,C;}.
+Since task 7 with the maximum processing rate C’; can be viewed
+as C’'; equivalent demands (processed by C;; servers) with deadline
+t? and the maximum processing rate 1, in the remaining of the
+article, we assume C; = 1 for all i without loss of generality.” At
+stage t, let Z, denote the set of occupied servers.
+
+8) The storage system: Let R°,R? € IN, denote the maximum
+charging and discharging rates of the storage (within one stage),
+respectively. Let B € IN, denote the capacity of the storage
+system.
+
+We assume that the storage system has full charging efficiency.*
+i.e.,
+
+y=n=l ()
+
+where + and 77 are the charging and discharging efficiency of the
+storage, respectively.
+
+9) Storage operation: At stage t, let xo, € {0,..., B} denote the
+storage level and ao; denote the change in the storage level, i.e.,
+
+teT. (2)
+
+Lot+1 = Lot + A, t;
+
+The storage level at the initial stage, x99, is assumed to be
+exogenous and independent of the operator’s decision. The storage
+operation ao,¢ is subject to the storage capacity constraint
+
+Xo,t + ao, € {0,...,B}, te T (3)
+and the maximum charging/discharging rate constraint
+ao,e € {-R”,...,R°}, tT. (4)
+
+10) Server state: For the task processed by server 7 € Z;, let 7,4 =
+t¢ — t denote the (nonnegative) number of remaining serving peri-
+ods (before its deadline). As shown in Fig. 1, the two dimensional
+vector 24,4 = (rit, Ti,t) tepresents the state of task i at stage t
+(with r; , denoting its remaining energy demand at stage t).
+
+?For task i with remaining demand r3,¢ With maximum processing rate Cj and
+deadline t?, letr;¢ = dC; +r, whered € INy andr € {0,...,C; — 1}. Task
+zis equivalent to C, tasks with a maximum processing rate of 1 and deadline
+td, r of which have a demand of d + 1 and C;; — r of which have a demand of
+d (cf. Lemma 2 and Fig. 2).
+
+3The charging efficiency of Lithium-ion battery is reported to be as high as
+99% [37]
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+5508
+4 Tit \ 0 '
+Server i Cake it”
+a Tit yt ~=—s time
+ee eS
+d
+t Cj
+Fig. 1. _ Illustration for the state of server 2 with the maximum process-
+
+ing rate C; = 1. At stage t, r;,, denotes its remaining energy demand,
+td denotes its deadline, 7;,, denotes its remaining processing periods,
+and 6;,.4 = 7Ti,t — ri,z denotes its laxity.
+
+For any empty server i ¢ Z;, we let
+xi = (0,0), 7¢ Z. (5)
+11) Action: Let
+ait € {0,...,C;} = {0,1}, VieX (6)
+
+denote the amount of energy consumed by server 7 at stage t,
+which satisfies
+
+teT. (7)
+
+Qi,t < Tits
+
+According to (5) and (7), zero energy is consumed at an empty
+server, 1.€.,
+
+Let J, C ZL; denote the set of tasks with deadline t + 1,1.e., 7; 4 =
+1 for all i € Y%. The total amount of unfulfilled demand at stage
+t is given by
+
+Ut = So(ris _ i,t): (9)
+iCTt
+12) Let A; denote the total energy consumption at stage tf, i.e.,
+
+N
+At = » ait = » Qi,t
+i=1
+
+eT,
+
+(10)
+
+where the second equality follows (8).
+13) State evolution: The state evolution of server i € Z; \ FZ is given
+by
+
+(1)
+
+For a server i € J, it becomes empty at the beginning of stage
+t+ 1. The state of server i at stage t + 1 is determined by the
+global state s;;, which governs the number and initial states of
+newly arrival tasks at stage t + 1.
+
+Remark 1: Motivated by the application of EV charging scheduling,
+our model does not incorporate the queuing of servers: tasks arrive to
+unoccupied servers only. The task arrivals are exogenous and governed
+by the global state s;.
+
+For heavy-traffic queuing systems where the demand scales with
+the number of servers (in the sense of the Halfin-Whitt scaling limit),
+the state-space collapse behavior can lead to significant dimension
+reduction and simplification of the optimal scheduling policy computa-
+tion [38]. For example, the optimality of the Max Weight scheduling pol-
+icy is established for wireless networks in the heavy-traffic regime [39].
+
+B. Dynamic Programming Formulation
+
+We are now ready to formulate the scheduling problem as a (T' + 1)-
+stage dynamic program (DP) by introducing its state space, action sets,
+transition probabilities, and stage cost.
+
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+For notational convenience, let x; = {Xo,t; Liytysss »Nn,t} consist
+of the storage level, vo 4, and the states of all servers, {%1,4,..., yr}.
+The system state of the formulated DP consists of x; and the global
+state sz.
+
+For each t € 7, the amount of energy procured from the grid is given
+by
+
+9+(Se))* € [0, Me(se)]
+
+where (-)* = max{0,-} and a7, = —min{0, a;,4}.
+
+A feasible action at stage t, ay = (do,2,---,@n,t), is an N+ 1-
+dimensional vector such that its Ist component, ao,;, satisfies the
+constraints in (3) and (4), and its following N components satisfy the
+constraints in (6), (7), and (12). Given the current system state (x;, $s),
+we let A(x;z, 5,) denote the set of feasible actions, i.e.,
+
+A(x:, 81) = {ae | (3), (4), (6), (7) and (12)}.
+
+The evolution of the system state is governed by (2), (9), and (11), and
+the arrival of new tasks (that is determined by the global state). The evo-
+lution of the global state s, follows an exogenous time-homogeneous
+Markov chain.
+
+Assumption 1: At stage t, the noncompletion penalty cost qy: is
+assumed to be linear in the unsatisfied demand y;,, where q is the per-unit
+cost that is no less than the highest processing cost, i.e.,
+
+ue = (ag, /7 — na9,4 + At (12)
+
+(13)
+
+q>pr(s:), Vs, € S, VEE T. (14)
+For each t € 7, the stage cost is given by
+We(Xr1, $e, Ar) = Pe(Se)Ue + WY (15)
+
+where wu, is the energy procurement [expressed in (12)].
+At the terminal stage 7’, no action is available, and the stage cost is
+assumed to be zero, i.e.,
+
+wr = 0. (16)
+
+A policy 7 = (UWo,.-., 7-1) is a sequence of decision rules such
+that p:(@4, 54) € A(xz, s,), for all x, s,, and t. We use J/* (xz, s;) to
+denote the cost-to-go function under a policy z and the current system
+state (x;, S;)
+
+If (Xt, 8) = We (Xe, St, He(Xe, St))
+
+T-1
++E {yo Wr (Xz, Sry Mr (X, 8,)) + wrx, sr)}
+(17)
+
+where the expectation is over the sequence of global states {s,}7_, 441
+Since the set of global states S is finite, the cost-to-go function is always
+bounded, under any policy 7.
+
+By aslight abuse of notation, we use J;(x;, s;) to denote the optimal
+cost-to-go function, i.e.,
+
+A. 7
+Ji (Xt, St) = inf{ J; (xz, 54) }- (18)
+We say a policy 7* is optimal, if it attains the optimal cost-to-go defined
+above, i.e., JS (x0, 80) = Jo(xo, So), for all initial states (xo, so).
+For t € 7, the Bellman equation yields
+
+Ji (Xr, 82) =
+
+min
+arcA(xz, st)
+
+{we (Xz, $2, ax) + Jissjs, (X41) } (19)
+where {2,441 }ier, is determined by (2) and (11), and {2141 }i¢z,
+is determined by s,1,. Here, Jt4Als ,(Xz41) denotes the (conditional)
+expected cost-to-go function at stage t + 1 under the state vector x1+1
+at the beginning of stage t + 1, 1.e.,
+
+Jtatlsy (Xt41) S E{ Jezi(Xe415St41) | Sef, CET (20)
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+where the expectation is over the global state s;,1, conditioning on the
+global state at stage t, s;.
+
+Adopting brute-force approaches to directly solve the Bellman equa-
+tion (19) is intractable due to the well known curse of dimensionality:
+The system state space grows exponentially with the number of servers,
+N. We seek to tackle this challenging problem through key characteri-
+zations on an optimal policy (cf. Sections III and IV) and anew approach
+that combines the advantages of optimal policy characterizations and
+(data-driven) RL methods (cf. Section V).
+
+To develop a scalable computational approach for effective schedul-
+ing policies, we will address the following three key questions in the
+following three sections.
+
+1) How to allocate a certain amount of energy to a set of unfinished
+tasks? We seek to characterize an optimal energy allocation policy
+na = (ue; tee up_1) with pi : (Ut, @o,z, Xt, St) > {aie}Ma-
+
+2) How to operate the storage system? We seek to characterize an
+optimal storage operation policy 7° = (u,..., u2_,) with w? :
+(Ut, Xt, St) > Go,t-
+
+3) How much energy to procure from the grid? We seek to compute
+an effective procurement policy 7? = (ud’,..., w_,) with uP :
+(Xt, 54) > Ut.
+
+We note that (7, 75, 7“) constitutes a complete policy 7.
+
+Ill. COMPLETE PRIORITY RULE ON ENERGY ALLOCATION
+
+In this section, we study the optimal allocation of energy among
+multiple tasks.
+At stage t, the laxity of task 7 is defined as
+
+rit(Ci = Ti,t
+
+Oi Tit (21)
+
+Ti,ts Vi Tt
+
+which is the difference between the number of remaining stages at the
+server and its remaining processing time. The laxity 0; reflects the
+maximum number of stages that the task can tolerate before the time
+it has to be continuously processed to avoid noncompletion penalty. A
+lower 6;,, implies a smaller flexibility to process task 7.
+
+Definition 1. (Less Laxity First with Later Deadline Order): At stage
+t, for two tasks 2 and j inthe set Z,, we say2 = 7 ifand only if 6; , > 054,
+or O44 = O54, td < tf. We say task 7 is prior to task 7 (¢ < 7), if and
+only ifi X j anda, , A Xj.
+
+It is straightforward to check that the relation = is reflexive, anti-
+symmetric, transitive, and connex (i.e., any pair of task states of the
+relation are comparable), and is therefore a total order.
+
+Lemma 1: Suppose that Assumption | holds. Consider a system
+state (xz, ,) where task J is prior to task 7, i.e., i < j and the following
+condition does not hold,
+
+O54 < Oit, Tit < Tit, O54 > 9, Tit — 75,4 = I. (22)
+
+For any policy 7 that processes task i but not 7 at (x;, s;), there
+exists a feasible policy 7 that processes task 7 but not ¢ at (xz, s;), such
+that
+
+IT (Xt, 84) < IT (Xt, 84). (23)
+
+The proof of Lemma | is given in Appendix A of [40].
+
+Remark 1; Eq. (22) requires that task 7 with positive laxity must have
+less laxity, less remaining processing time, and strictly less remaining
+demand than task 7. We note that a feasible policy 7 (that follows the
+characterized LLF-LD order) may not exist under Eq. (22), only when
+the future system dynamics make it infeasible to fully utilize the total
+energy consumption (resulting from the original policy 7) for any policy
+that processes task 7 but not 2 at stage t. Indeed, there does not exist a
+complete priority order that guarantees optimality under (22), as shown
+in the following proposition.
+
+5509
+
+Proposition 1: At a system state (x;, s;) with two tasks i, 7 satis-
+fying (22), there exists no complete priority order that always leads to
+an optimal policy.
+
+The proof of Proposition 1 is given in Appendix B of [40].
+
+Lemma | enables us to characterize the optimal energy allocation
+policy (among multiple tasks) in the following theorem under mild
+assumptions. Given the energy procurement amount u; and the storage
+operation ao,z, the total amount of energy available for task processing
+is given by
+
+Ay (ue, o,t, Xt, St)
+
+= min { + 91(St) — Got; S> min{C;, na (24)
+
+ieLy
+
+where the second term in the brackets guarantees the feasibility of the
+action vector a;.
+
+Theorem 1 (Less Laxity First with Later Deadline (LLF-LD)): Sup-
+pose that Assumption 1| holds and (22) does not hold. Given the energy
+procurement amount u; and the storage operation ag ,¢, it is optimal to
+allocate the total amount of energy [expressed in (24)] according to the
+total order defined in Definition 1.
+
+Proof: Theorem 1 follows from Lemma 1. |
+
+Remark 2: The LLF-LD priority rule can be used to allocate energy
+among all deferrable tasks. Under mild assumptions Theorem 1 estab-
+lishes the optimality of this LLF-LD based energy allocation policy
+a4, under arbitrary dynamics of renewable generation, prices, and task
+arrivals (governed by the global state s,).
+
+As a complete priority rule (established for an important case with
+linear noncompletion penalty), LLF-LD rule is more practical than
+the LLLP (less laxity and longer remaining processing time) principle
+established in [31], which is a partial priority rule for the case with
+convex noncompletion penalty. A pair of tasks 7 and j with 0;,4 < 0),
+and t? < td are incomparable under the LLLP principle since 7 has a
+less laxity but shorter remaining processing time than 7, whereas the
+established LLF-LD rule gives priority to task 7 over j.
+
+Although Theorem | is stated for the case where all tasks share
+the same maximum processing rate of 1, the result can be applied to
+the setting where different tasks have various maximum processing
+rates. At stage t, for a task with remaining demand r;, and maximum
+processing rate C;, we can always find a unique pair (d, 7) such that
+
+{0,...,C; — 1}. (25)
+
+Tint => dC; t rT, d N,, r
+
+Lemma 2: Under the energy allocation policy characterized in The-
+orem 1, a task with remaining demand r;,, and maximum processing
+rate C'; is equivalent to C; tasks (processed by C;; servers) with a
+maximum processing rate of 1: r tasks with demand d + 1, and the rest
+C;, — r tasks with demand d. Here, the unique pair (d, 1°) is determined
+by (25).
+
+The proof of Lemma 2 is given in Appendix C of [40]. According
+to Theorem 1 and Lemma 2, at stage t, the optimal amount of energy
+allocation to task i (with remaining demand r; ,) can be obtained as
+follows.
+
+1) Apply Theorem | to all the tasks (with a maximum processing rate
+of 1);
+
+2) Sum up the optimal actions on the C;, equivalent tasks to obtain
+the optimal action on the original task 7 (see Fig. 2 for an example
+with C; = 3).
+
+IV. OPTIMAL STORAGE OPERATION
+
+In this section, we show that the cost-to-go function is convex-
+extensible in storage operation. This result enables us to adopt the binary
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+5510
+
+Task with
+demand 7;
+
+time
+
+C; equivalent
+tasks
+
+Fig. 2. Example for the equivalence between a task with remaining de-
+mand r;,; = dC; + r with maximum processing rate C; and C;; equiva-
+lent tasks with maximum processing rate 1, where C;, = 3,d = 3,r = 2.
+
+search algorithm to find the optimal storage operation decision (along
+the discrete action space) with logarithmic complexity.
+
+Given the energy procurement w,, we define the action space of ao +
+as follows:
+
+Ao(Xt, 84; Ur) = {oor (3), (4), (6), (7) and
+
+N
+ut = (494/97 — 49,4 4 So aint noo}. (26)
+i=l
+By a slight abuse of the notation, we define
+(ut,a0,t) A A
+J, (Xz, St) = We (Xt, St, 0,45 My ((Ut, Go,ts Xt, St)))
++ Sepals; (Xt41) (27)
+
+where the energy allocation policy jv‘ is defined at the end of Section II
+and Jitt\se (X41) is defined in (20).
+
+Lemma 3: Suppose that Assumption 1 holds. For any given
+(uz, Xt, 5¢), the cost-to-go function defined in (27) is convex-extensible
+in storage operation, i.e.,
+
+QT) (x, 54)
+
+< TED (x4 5.) + TOO (x, 54) (28)
+
+where ao,z — 1, @o,4 + 1 € Ao (Xz, St, Ut).
+
+The proof of Lemma 3 is given in Appendix D of [40]. We note that
+the techniques that are commonly adopted for the proof of convexity
+do not apply here due to the discreteness of the action space on storage
+operation. We therefore develop a new construction approach, where
+two storage operation policies that take action ap, at stage ¢ are
+constructed to bridge the cost-to-go functions on the two sides of the
+inequality (28). The construction of these two policies ensures that the
+average cost-to-go (and the average stage costs in all remaining stages)
+resulting from these two policies are always equal to or less than the
+average cost-to-go (and the average stage costs in all remaining stages,
+respectively) of the two optimal policies following the actions ag, — 1
+and ao, +1 at stage t. This, together with the fact that the optimal
+storage operation policy (following the action ao,, at stage t) must
+yield a cost equal to or less than the average cost of the two constructed
+policies, establishes Lemma 3.
+
+Lemma 3 ensures that if ao, is the optimal storage operation over
+the set {a4 — 1,40,4,40,4 + 1}, then it must be optimal over the
+
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+action space Ao (x;, 5;, Uz). We can therefore write an optimal storage
+operation as
+
+a5, = pe" (Xe, St, Ut)
+
+= sup {{a0, = min{Ao(x;, Sz, Ur) }}
+LU {a0, € Ao (Xz, 54; Ut) |
+
+Te (6,80) STE (Kes) bE 29)
+
+which can be obtained using the binary search algorithm according to
+Lemma 3. We note, however, that due to the curse of dimensionality
+(in the system state space), (29) is hard to solve when the number of
+servers, N, is large.
+
+V. PROCUREMENT PoLicy: A NEW COMBINED APPROACH
+
+In this section, we propose a new approach that combines the
+advantages of the optimal policy characterizations and reinforcement
+learning methods to compute an effective procurement policy 1”.
+
+We consider a set of randomized procurement policies parameter-
+ized by a vector © such that 7”°(u|x;, s+) is the probability that
+policy 7”:° procures u amount of energy at system state (x;, s;).
+The dimension of © is determined by the number of features used
+to train the policy 7”©. For each state action pair, we introduce a
+parameterized numerical preference h(x;, s;, u, ©), which reflects the
+preference for selecting the procurement amount u; at system state
+(Xz, $,). The preference function is differentiable in © for all possible
+(xz, $4) and uz, and is assumed to be linear in a set of “features” [41],
+Le.,
+
+h(x, 81,U, ©) = O' B(x, 5:, ur) (30)
+
+where ®(x,, s;, u,) is a real-valued vector of features (for the prefer-
+ence function) with the same number of components as O.
+
+Asin [41], we let the action probability follow a soft-max distribution
+(i.e., Gibbs or Boltzmann distribution)
+
+exp(h(Xz, Sz, Ut, 9))
+uct (xe,81) exp(h(Xz, St, U, 9))
+
+b
+
+(31)
+
+a? (uz|x2, 81) =
+
+where exp(a) = e”, and
+U(x, 84) = {u | (12), a, € A(x, 54)}
+
+is the action space on energy procurement under the system state
+(Xt, 54).
+
+To approximate the cost-to-go function under policy 7 we
+introduce a (column) weight vector, W. The approximate cost-to-go
+function v® (x;, s;, W) is a weighted sum of the basis functions [41],
+[42]
+
+P,O
+>
+
+v9 (xr, 82,W) = S> Widin (Xe, 82) (32)
+
+where ¢;,; is the feature, or the basis function, determined by the state
+(xz, 8+) (for value function approximation). The dimension of W is
+(much) smaller than the dimension of the system state space. The
+approximate cost-to-go function v® (x;, s;, W) is used to approximate
+ao , in (29) and to improve the policy a?® in the proposed approach
+(presented in Algorithm 1).
+
+In Algorithm 1, we first set the parameterized policy models (30),
+(31) and the approximate value function (32) as inputs. In Step 2, we
+use the linear parameterized cost-to-go function v© to approximate
+TE) (x4 84) in (29) to find a suboptimal solution of ao,;. In
+Step 3, we apply the priority rule characterized in Theorem | to
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+-*-LLF-LD + Actor-Critic
+A -&EDF+ Actor-Critic
+fo) —-LLF-LD + Greedy
+
+30 35
+Arrival Rate
+
+Fig. 3.
+systems (B = 20 for the left subplot, B = 50 for the right subplot).
+
+Algorithm 1: Actor-Critic Method With LLF-LD Priority Rule.
+1: Input: Set a differentiable policy parameterization
+a>? (ulx,, s,), and a differentiable approximate cost-to-go
+parameterization v° (x;, s;, W).
+
+2: Initialization: Set the step sizes a, 3 > 0. Initialize the
+policy weights O and the approximate cost-to-go weights W.
+
+3: Repeat
+
+4: Initialize (xo, so).
+
+5: For each step of the stage t € T
+
+6: Step 1: Observe (x;, s,) and decide the procurement u
+
+based on the policy 7° (u|x:z, s¢).
+7: Step 2: Approximate ag,, by v® according to (29).
+
+8: Step 3: Calculate {a;.}®y — uf (uz, aot, Xt, 84)
+according to the optimal LLF-LD priority rule (established
+in Theorem 1).
+9: Step 4: Update the prediction error 6:
+9: 5 + wi(Xz, 8+, at) + UV? (Xe41, St41, W) — v9 (x4, 82,
+W) (if sp is terminal, then v° (x7, s7, W) = 0).
+11: Step 5: Update the approximate cost-to-go weights W:
+WW + BbVw® (x1, 81, W).
+12: Step 6: Update the policy weights O:
+13: O+ 04+ a6Vo logr® (us|Xz, 81).
+
+optimally allocate the energy among multiple deferrable tasks. As such,
+the established characterizations on the optimal storage operation and
+energy allocation policies reduce the N + 1 dimensional output (in
+the original action space A(x;,s,)) to the one dimensional output
+(only on the procurement decision w). In Steps 4, 5, and 6, we update
+the prediction error, the value function, and the policy according to
+Actor-Critic method.
+
+Remark 3: Algorithm 1 has the following advantages in three as-
+pects. First, the established characterizations on optimal energy alloca-
+tion (i.e., the LLF-LD priority rule) and storage operation policy reduce
+the dimensionality of the action space from N + 1 to 1 without loss of
+optimality. Compared with directly applying classic Actor-Critic (AC)
+methods, the proposed approach with one dimensional output sharply
+reduces the number of preference functions that need to be calculated.*
+Second, the utilization of the characterizations on the optimal energy
+allocation and storage operation policies in Steps 2 and 3 ensures that
+Algorithm 1 always leads to feasible actions and performs no worse
+than directly applying the AC method. Finally, with one dimensional
+output, Algorithm 1 performs a better balance between exploration
+and exploitation, which is a fundamental issue for the reinforcement
+learning methods [43], [44].
+
+5511
+
+-*-LLF-LD + Actor-Critic
+
+* 2500 | -E+EDF+ Actor-Critic
+jo} -++LLF-LD + Greedy
+© 2000
+©
+D
+® 1500
+(6)
+>
+< 1000
+500
+25 30 35
+Arrival Rate
+
+Numerical performance benchmark among over 10 000 trajectories for each arrival rate (on the horizontal axis) with different storage
+
+VI. NUMERICAL RESULTS
+
+For an EV charging station with a renewable generation and storage
+system, we compare the performance of Algorithm 1 (referred as LLF-
+LD + Actor-Critic in Fig. 3) with two heuristic policies, the EDF +
+Actor-Critic and the LLF-LD + Greedy, to demonstrate the performance
+improvement resulting from the established results.
+
+In the EDF + Actor-Critic policy, we replace the priority rule es-
+tablished in Theorem | with the EDF (Earliest Deadline First) rule.
+The EDF policy charges EVs with the earliest departure times. If two
+EVs have the same departure time, the policy gives priority to the one
+with less laxity. The procurement method and the storage operation are
+determined by the Actor-Critic method.
+
+In the LLF-LD + Greedy policy, we apply the priority rule established
+in Theorem | to allocate the energy among multiple tasks, and adopt
+a simple greedy policy for storage operation and energy procurement
+decisions:
+
+1) All unfinished tasks are processed at the maximum rate: First with
+renewable generation, then with the discharged energy from the
+storage, and finally with the energy procured from the grid;
+
+2) The storage is charged only when the renewable generation exceeds
+the charging the maximum processing rate of all unfinished tasks
+in the period.
+
+Mathematically, if g:(s¢) < maxa,e4(x;,5;) ye ai,t, then the
+greedy policy does the following:
+
+max
+
+[Z|
+ao,t = max —Rp, —Xo,t+ 9t(St) _ y _, Di,ts Ps
+arcA(xz, St) i=l
+
+\Ze|
+an i,t — Ge(St) + Go,t
+
+max
+arc A(xt, st)
+
+Uz, = min {Mls
+and otherwise,
+
+max
+arcA(xz, st)
+
+a0,t = min Re. B — £0,t; 94(8t) —
+
+uz = 0.
+
+We consider two different storage systems, a small system with ca-
+pacity B = 20 and maximum charging/discharging rates RC = RP =
+10 and a large system with capacity B = 50 and RC = RP = 25.In
+our simulations, the optimal storage operation in (29) is calculated by
+the approximate cost-to-go function v°. The amount of energy that can
+be procured from the grid is limited by M;(s;) = 40 over the entire
+operation horizon.
+
+“For the numerical case with N = 400 (explored in Section VI), directly
+applying the classical AC method is not feasible, due to the large action space
+with 2% possible charging decisions.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+5512
+
+We let the number of arriving EVs at each stage be a time-invariant
+constant (ranging from 25 to 35). For each simulation case (with a
+given arrival rate), we simulate the three policies, and train the policy
+weights © and the cost-to-go weights W for Algorithm 1 over 10 000
+trajectories. Each trajectory consists of 480 decision periods, i.e., T =
+480. The renewable generation outputs are assumed to be a discrete
+time Markov chain, where go(so) is uniformly distributed over the
+set {40,41,..., 160}, and for t > 0, the transition probability from
+gz (Sz) to the five nearest points (including g; (sz) itself) is 0.2. The price
+realizations are set to be a discrete time Markov chain, where po (50) is
+uniformly distributed over {0.1, 0.2, 0.3}, and fort > 0, the probability
+of pe(sz) = pe_-i(st-1) is 0.4 and the probability of transition to any
+other price in the set {0.1, 0.2, 0.3} is 0.3. The penalty cost q constantly
+equals | over all stages.
+
+The initial states of arriving EVs are i.i.d. random variables, i.e.,
+the number of service periods of a newly arrival EV 7;,, is uniformly
+distributed over {1,..., min{10, 7’ — t}}, and its energy demand r; is
+uniformly distributed over {1,... , 7;,.}. Hence, the number of possible
+states for an EV withr;, > Ois 10 * 10 = 100.° The number of EVs at
+each state with r;,, > 0, the storage level ro ;, the time index ¢, the price
+pe(Sz), and the renewable g;(s,) constitute the 104 features in both the
+preference function h and the approximate cost-to-go function v°. The
+preference function h has one more feature, the procure amount wu, and
+thus has 105 features in total. The step size parameters a and ( are set
+as 0.01.
+
+We let N = 400, which is large enough to process all the arriving
+EVs. The average costs (per trajectory) resulting from the three policies
+are compared in Fig. 3. The increase in energy storage capacity reduces
+the cost resulting from all the three policies (in the right subplot).
+
+The proposed Algorithm 1 (LLF-LD + Actor-Critic policy) signifi-
+cantly outperforms the EDF + Actor-Critic policy, due to the optimal
+priority rule characterized in Theorem 1 under mild assumptions,
+especially when system overload is large. For example, when the arrival
+rate is 35, Algorithm | reduces the average cost resulting from the EDF
++ Actor-Critic policy by about 32% (in the left subplot) and 26% (in
+the right subplot).
+
+Fixing the characterized priority rule, we benchmark the proposed
+approach with the LLF-LD + Greedy policy to demonstrate the per-
+formance of the revised Actor-Critic method. We note that the energy
+procurement and storage operation decisions (made by the proposed
+approach) significantly outperform the greedy policy, especially when
+system overload is large. For example, at the arrival rate of 35, Al-
+gorithm 1 reduces the average cost resulting from the LLF-LD +
+Greedy policy by about 28% (in the left subplot) and 29% (in the right
+subplot).
+
+VII. CONCLUSION
+
+We consider a challenging sequential decision making problem on
+the joint scheduling of multiple deferrable tasks (e.g., electric vehicle
+charging) and storage systems, in the presence of stochastic renewable
+generation and processing costs. Through a dynamic programming
+formulation, we establish a complete, index-based priority rule for an
+optimal scheduling policy (excluding a particular corner case): It is
+optimal to process a task with less laxity first, and for two tasks with
+the same laxity, the task with a later deadline should have the priority.
+We further show the nonexistence of an optimal complete priority rule
+for the corner case.
+
+It is straightforward to check that all states with r4,¢ = 0 are equivalent in
+our numerical setting and can be viewed as one feature. However, we do not
+consider it as a feature in our linear model to avoid multicollinearity.
+
+IEEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+We propose a new approach that combines the advantages of opti-
+mal policy characterizations and (data-driven) reinforcement learning
+(RL) methods: Energy allocation (among EVs) and storage operation
+decisions are made based on the established optimal policy characteri-
+zations, and the energy procurement decisions are made by a modified
+Actor-Critic method (cf. Algorithm 1). Numerical results show that the
+proposed approach significantly outperforms the classic Actor-Critic
+method combined with the EDF priority rule, particularly when the
+system overload is large.
+
+REFERENCES
+
+1] J. Jin and Y. Xu, “Priority rules on the charging of electric vehicles with
+energy storage,’ JEEE Innov. Smart Grid Technol. - Asia (ISGT Asia).,
+2019, pp. 3447-3451.
+
+S. Edelstein, “Renault using old EV batteries to power electric car charging
+
+stations,” Aug. 29, 2017. [Online]. Available: http://t.cn/EqH8WP9
+
+3] L-H. Hou and P. R. Kumar, “Packets with deadlines: A framework for
+
+real-time wireless networks,” Synth.Lectures Commun. Netw., vol. 6, no. 1,
+
+pp. 1-116, 2013.
+
+C. Dorsch and B. Hckel, “Combining models of capacity supply to handle
+
+volatile demand: The economic impact of surplus capacity in cloud service
+
+environments,” Decis. Support Syst., vol. 58, pp. 3-14, 2014.
+
+J. Dai and S. He, “Queues in service systems: Customer abandonment and
+
+diffusion approximations,” Tut. Operations Res., pp. 36-59, 2011.
+
+C. Goebel and D. S. Callaway, “Using ICT-controlled plug-in electric
+
+vehicles to supply grid regulation in california at different renewable
+
+integration levels,’ JEEE Trans. Smart Grid, vol. 4, no. 2, pp. 729-740,
+
+Jun. 2013.
+
+Q. Huang, Q. Jia, Z. Qiu, X. Guan, and G. Deconinck, “Matching EV
+
+charging load with uncertain wind: A simulation-based policy improve-
+
+ment approach,” JEEE Trans. Smart Grid, vol. 6, no. 3, pp. 1425-1433,
+
+May 2015.
+
+8] Z. Ma, S. Zou, L. Ran, X. Shi, and I. A. Hiskens, “Efficient decentralized
+coordination of large-scale plug-in electric vehicle charging,” Automatica,
+vol. 69, pp. 35-47, 2016.
+
+9] Z. Yu, Y. Xu, and L. Tong, “Deadline scheduling as restless bandits,” JEEE
+Trans. Autom. Control, vol. 63, no. 8, pp. 2343-2358, Aug. 2018.
+
+[10] Z. Zhu, S. Lambotharan, W. H. Chin, and Z. Fan, “A mean field game
+
+theoretic approach to electric vehicles charging,’ JEEE Access, vol. 4,
+pp. 3501-3510, 2016.
+
+[11] W. Lee, L. Xiang, R. Schober, and V. W. Wong, “Electric vehicle charging
+stations with renewable power generators: A game theoretical analysis,”
+IEEE Trans. Smart Grid, vol. 6, no. 2, pp. 608-617, Mar. 2015.
+
+[12] H.I. Su and A. E. Gamal, “Modeling and analysis of the role of energy
+storage for renewable integration: Power balancing,” JEEE Trans. Power
+Syst., vol. 28, no. 4, pp. 4109-4117, Nov. 2013.
+
+[13] N. Gast, D. C. Tomozei, and J. Y. L. Boudec, “Optimal generation and
+storage scheduling in the presence of renewable forecast uncertainties,”
+IEEE Trans. Smart Grid, vol. 5, no. 3, pp. 1328-1339, May 2014.
+
+[14] J. Garcia-Gonzalez, R. D. la Muela, L. Santos, and A. Gonzalez, “Stochas-
+tic joint optimization of wind generation and pumped-storage units in an
+electricity market,’ JEEE Trans. Power Syst., vol. 23, no. 2, pp. 460-468,
+May 2008.
+
+[15] L. Xie, Y. Gu, A. Eskandari, and M. Ehsani, “Fast MPC-based coordination
+of wind power and battery energy storage systems,” J. Energy Eng.,
+vol. 138, no. 2, pp. 43-53, 2012.
+
+[16] O.Mégel, J. L. Mathieu, and G. Andersson, “Scheduling distributed energy
+storage units to provide multiple services under forecast error,” Int. J. Elect.
+Power Energy Syst., vol. 72, pp. 48-57, 2015.
+
+[17] S. Lakshminarayana, T. Q. Quek, and H. Poor, “Cooperation and storage
+tradeoffs in power grids with renewable energy resources,” IEEE J. Sel.
+Areas Commun., vol. 32, no. 7, pp. 1386-1397, Jul. 2014.
+
+[18] S. Lakshminarayana, Y. Xu, H. V. Poor, and T. Quek, “Cooperation of
+storage operation in a power network with renewable generation,” JEEE
+Trans. Smart Grid, vol. 7, no. 4, pp. 2108-2122, Jul. 2016.
+
+[19] P. van de Ven, N. Hegde, L. Massoulié, and T. Salonidis, “Optimal control
+of end-user energy storage,’ IEEE Trans. Smart Grid, vol. 4, no. 2,
+pp. 789-797, Jun. 2013.
+
+[20] P. Harsha and M. Dahleh, “Optimal management and sizing of energy
+
+storage under dynamic pricing for the efficient integration of renewable
+
+energy,” IEEE Trans. Power Syst., vol. 30, no. 3, pp. 1164-1181, May
+
+2015.
+
+2
+
+fe}
+
+4
+
+&
+
+5
+
+=
+
+6
+
+=o
+
+7
+
+=
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 8 ---
+21
+
+22
+
+23
+
+24
+
+25
+
+26
+
+27
+
+28
+
+29
+
+30
+
+31
+
+33
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on March 25,2026 at 07:06:06 UTC from IEEE Xplore. Restrictions apply.
+
+X. Xi, R. Sioshansi, and V. Marano, “A stochastic dynamic programming
+model for co-optimization of distributed energy storage,’ Energy Syst.,
+vol. 5, no. 3, pp. 475-505, 2014.
+
+X. Xiand R. Sioshansi, “A dynamic programming model of energy storage
+and transformer deployments to relieve distribution constraints,’ Comput.
+Manage. Sci., vol. 13, no. 1, pp. 119-146, 2016.
+
+D. P. Bertsekas, Dynamic Programming and Optimal Control, 3rd ed.,
+Volume II, Belmont, MA: Athena Scientific, 2011.
+
+C. J. Watkins and P. Dayan, “Q-learning,” Mach. Learn., vol. 8, no. 3-4,
+pp. 279-292, 1992.
+
+G. A. Rummery and M. Niranjan, On-Line Q-Learning Using Connec-
+tionist Systems. Univ. Cambridge, Dept. Eng. Cambridge, England, U.K.,
+1994.
+
+R. S. Sutton, D. A. McAllester, S. P. Singh, and Y. Mansour, “Policy gra-
+dient methods for reinforcement learning with function approximation,”
+in Proc. Adv. Neural Inf: Process. Syst., 2000, pp. 1057-1063.
+
+R. S. Sutton, D. A. McAllester, S. P. Singh, and Y. Mansour, “Policy gra-
+dient methods for reinforcement learning with function approximation,”
+in Proc. Adv. Neural Inf: Process. Syst., 1999, pp. 1057-1063.
+
+V. R. Konda and J. N. Tsitsiklis, “On actor-critic algorithms,” SJAM J.
+Control Optimization, vol. 42, no. 4, 1143-1166, 2003.
+
+V. Mnih, A. Badia, M. Mirza, A. Graves, and K. Kavukcuoglu, “Asyn-
+chronous methods for deep reinforcement learning,” in Proc. 33nd Int.
+Conf. Mach. Learn., vol. 48, 2016, pp. 1928-1937.
+
+S. Gu, T. Lillicrap, Z. Ghahramani, R. E. Turner, and S. Levine, “Q-
+prop: Sample-efficient policy gradient with an off-policy critic,’ CoRR,
+vol. abs/1611.02247, 2016.
+
+Y. Xu, F. Pan, and L. Tong, “Dynamic scheduling for charging electric
+vehicles: A priority rule,’ JEEE Trans. Autom. Control, vol. 61, no. 12,
+pp. 4094-4099, Dec. 2016.
+
+M. Negrete-Pincetic, A. Nayyar, K. Poolla, F. Salah, and P. Varaiya, “Rate-
+constrained energy services in electricity,’ IEEE Trans. Smart Grid, vol. 9,
+no. 4, pp. 2894-2907, Jul. 2018.
+
+Y. Xu and L. Tong, “Optimal operation and economic value of energy
+storage at consumer locations,” JEEE Trans. Autom. Control, vol. 62, no. 2,
+pp. 792-807, Feb. 2017.
+
+[34]
+
+[35]
+
+[36]
+
+40
+
+41
+42
+
+43
+
+44
+
+5513
+
+EEE TRANSACTIONS ON AUTOMATIC CONTROL, VOL. 66, NO. 11, NOVEMBER 2021
+
+J. Jin and Y. Xu, “Joint scheduling of electric vehicle charging and
+energy storage operation,” in Proc. IEEE Conf. Decis. Control, Dec. 2018,
+pp. 4103-4109.
+
+K. Murota, Discrete Convex Analysis. (SIAM monographs on discrete
+mathematics and applications), Society for Industrial and Applied Math-
+ematics, 2003.
+
+S. M. Ismael, S. H. A. Aleem, A. Y. Abdelaziz, and A. F. Zobaa,
+“State-of-the-art of hosting capacity in modern power systems with
+distributed generation,’ Renewable Energy, vol. 130, pp. 1002-1020,
+2019. [Online]. Available: http://www.sciencedirect.com/science/article/
+pli/S0960148 118307936
+
+I. Buchmann, “Bu-409: Charging lithium-ion,’ 2018. [Online].
+Available: https://batteryuniversity.com/learn/article/charging_lithium_
+ion_batteries.
+
+S. Banerjee and D. Mukherjee, “Join-the-shortest queue diffusion limit in
+halfinwhitt regime: Tail asymptotics and scaling of extrema,” Ann. Appl.
+Probability, vol. 29, no. 2, 2019, Art. no. 1262.
+
+A. Eryilmaz and R. Srikant, “Asymptotically tight steady-state queue
+length bounds implied by drift conditions,” Queueing Syst., vol. 72,
+no. 3-4, pp. 311-359, 2012.
+
+J. Jin, L. Hao, Y. Xu, J. Wu, and Q. Jia, “Joint scheduling of deferrable
+demand and storage with random supply and processing rate limit,’ 2021.
+[Online]. Available: http://dwz.date/eCj9
+
+R. S. Sutton and A. G. Barto, Reinforcement Learning: An Introduction.
+Cambridge, MA, USA: MIT Press, 2018.
+
+M. Wiering and M. Van Otterlo, “Reinforcement learning,” Adapt., Learn-
+ing, Optim., vol. 12, pp. 3-42, 2012.
+
+R. McFarlane, “A survey of exploration strategies in reinforcement learn-
+ing,’ McGill Univ., 2018. [Online]. Available: http://www.cs.mcgill.ca/
+cs526/roger.pdf.
+
+N. Meuleau and P. Bourgine, “Exploration of multi-state environments:
+Local measures and back-propagation of uncertainty,’ Mach. Learn.,
+vol. 35, no. 2, pp. 117-154, May 1999. [Online]. Available: https://doi.
+org/10.1023/A:100754 1107674

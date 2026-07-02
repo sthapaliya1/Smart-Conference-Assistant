@@ -1,0 +1,31 @@
+# Web requests
+requests
+
+# Numerical & data
+numpy
+pandas
+
+# Embeddings
+sentence-transformers
+
+# Vector search
+faiss-cpu
+
+# PDF extraction
+pdf2image
+
+# OCR
+pytesseract
+
+# LLM / Ollama client
+ollama
+
+# Flask (for admin-app.py)
+flask
+werkzeug
+
+# Word document support (for admin-app.py docx upload)
+python-docx
+
+# PDF text extraction (alternative to pdf2image + pytesseract)
+pdfplumber

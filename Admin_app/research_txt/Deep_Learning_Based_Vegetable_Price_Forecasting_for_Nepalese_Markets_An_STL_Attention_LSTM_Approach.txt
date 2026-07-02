@@ -1,0 +1,439 @@
+Deep Learning Based Vegetable Price Forecasting
+for Nepalese Markets: An STL Attention LSTM
+Approach
+Pranaya Nakarmi Asst. Prof. Nabin Lamichhane Nabaraj Subedi
+Department of Computer Science Electronics and Computer Engineering Department of Computer Science
+Asian College of Higher Studies Institute of Engineering, Paschimanchal Campus University of Wyoming
+Kathmandu, Nepal Pokhara, Nepal Wyoming, United States
+pranaya@achsnepal.edu.np babunabin@wrc.edu.np nsubedi1@uwyo.edu
+Janak Kumar Lal Pravin Poudel Bikrant Poudel, Ph.D.
+Department of Computer Science Department of Computer Science The University of New Orleans
+Orchid International College Asian College of Higher Studies IEEE Member
+Kathmandu, Nepal Kathmandu, Nepal New Orleans, United States
+janak.lal@oic.edu.np pravin@achsnepal.edu.np bikrantpoudel.p@gmail.com
+Abstract—Agricultural price volatility poses significant chal- Farmers rely heavily on successful price forecasting when
+lenges to food security in developing economies. This paper making sowing decisions, traders use such forecasts to man-
+proposes a hybrid deep learning architecture that combines
+age an efficient inventory, while governments require these
+Seasonal-Trend decomposition using local Estimated Scatterplot
+forecasts for ensuring food security [3]. Vegetable prices
+Smoothing (STL) with attention-enhanced Long Short-Term
+Memory (LSTM) networks for daily vegetable price forecasting. showscomplexnon-linearpatternsaffectedbyseasonalcycles,
+The STL component explicitly decomposes price series into weathervariability,andculturaleventscreatingdemandsurges
+interpretable trend, seasonal, and residual patterns, while the [4], making forecasting particularly challenging in developing
+attention mechanism automatically identifies temporally impor-
+markets [5].
+tant observations. The model integrates 11.5 years of historical
+Traditionalforecastingmethodshavetheirlimitations.Many
+price data from Kalimati market with meteorological variables
+andculturaleventindicators.Evaluationonfivemajorvegetables statisticaltechniques,suchasAutoRegressiveIntegratedMov-
+demonstrates strong predictive capability with mean coefficient ingAverage[6],relyontheassumptionofastationaryprocess
+ofdeterminationof0.833andmeanabsolutepercentageerrorof and linear relationships. As a result, traditional forecasting
+15.67%. Analysis of the attention weights further demonstrated methods may not be able to fully account for the nonlinear
+that the vegetable price forecasts made by the LSTM and
+dynamics associated with weather and seasonalities as well
+Attention model rely heavily upon data from vegetables traded
+onthemarketapproximately18-22dayspriortotheforecastday, as cultural events, such as holidays [4]. In addition, many
+whichconfirmsthattheLSTM+Attentionmodelisbestsuitedto machine learning techniques require extensive amounts of
+detect relatively short-term trends in the agricultural market. ’manual’ or handcrafted ’feature engineering’ and are not
+Index Terms—Deep learning, LSTM networks, Attention able to utilize temporal structures that are often critical to
+mechanism, Time series forecasting, Agricultural economics, analyzing sequential data [3]. Recently, advances in deep
+Price prediction, STL decomposition
+learning, particularly recurrent neural networks, provides new
+opportunities to make use of these advantages. RNNs are
+I. INTRODUCTION unique in that they can automatically learn features from
+a sequence of inputs, while also maintaining a long-term
+With 66% of the work force employed in agriculture, and memory of previous inputs [7].
+27%ofGDPattributedtoagriculture,creatingpricestabilityis Despite the independent existence of STL decomposition
+anessentialelementforcreatingaviableagriculturaleconomy [8] and attention mechanisms [9], none of the existing works
+in Nepal. [1]. Kalimati Fruits and Vegetable Market operates incorporating these methods within the context of agricultural
+over 400 tons daily with price fluctuations exceeding 40% forecasting have been identified; previous research has either
+within single trading days [2]. The variability in the daily incorporated the concept of decompositions within LSTMs
+pricesmakesitverydifficultforfarmerstoeffectivelyplanfor using only deep learning methods without applying attention
+their production schedules, traders find it difficult to manage [10] or used an attention based LSTM model without using
+their inventories and consumers are affected regarding their any form of decomposition [11].This clearly indicates a need
+food security. for further systematic integration of these techniques.
+48258411.6202.89976PTCI/9011.01
+:IOD
+|
+EEEI
+6202©
+00.13$/62/1-9827-5133-8-979
+|
+)PTCI(
+scinotohP
+dna
+TCI
+no
+ecnerefnoC
+lanoitanretnI
+6202
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 28,2026 at 09:17:17 UTC from IEEE Xplore. Restrictions apply.
+This work makes four contributions: a hybrid architecture III. METHODOLOGY
+integratingSTLdecompositionwithattention-enhancedLSTM
+A. System Architecture
+networks, explicitly extracting interpretable temporal compo-
+Figure1illustratesthecompletepipeline.Theoverallmodel
+nentswhilelearningimportantpatterns,integrationofdomain-
+breaksrawpricedatadowninto6stagesthroughthefollowing
+specific features including meteorological variables and cul-
+stages; Data input, STL decomposition, feature engineering,
+tural event indicators, comprehensive evaluation beyond stan-
+Neural network operation, and Prediction creation.
+dard regression metrics including directional accuracy, and
+attention weight analysis providing interpretable insights into
+vegetablepriceformationmechanismsinagriculturalmarkets.
+📊 Data Input
+II. RELATEDWORK
+💰 Vegetable Price
+╱╲╱╲╱╲╱╲
+Cleveland et al. [8] developed STL decomposition using 4,217 daily records
+locally estimated scatterplot smoothing, which enables an
+adaptable extraction of seasonality. The Box-Jenkins AutoRe- 🔄 STL Decomposition
+gressiveIntegratedMovingAverage[6]modelhasbeenwidely
+📦 Components 🌐 External Data
+applied for forecasting, but it lacks the ability to account for
+non-linear dynamics found in many agricultural applications. │╱ ┌ └ ─ ─ 🌊 ╲ ─ ─ ╱ ─ ─ S ─ ─ ╲ e ─ ─ a ╱ ─ ─ so ╲ ─ ─ n ─ ─ ╱ a ─ ─ l ╲ ┐ ┘ │ ┌ └ ─ ─ │ ─ ─ 📈 ╱ ─ ─ ─ ─ ‾ T ‾ ─ ─ ╲ r ─ ─ e _ n ─ ─ _ d ─ ─ │ ─ ─ ┐ ┘ ┌ └ │ ─ ─ ︵ 📉 ─ ─ ︶ ─ ─ R ─ ─ ︵ e ─ ─ s ︶ ─ ─ id ︵ ─ ─ u ─ ─ ︶ a ─ ─ l │ ┐ ┘ Te P ☁ m re p c W , i p H e , u a W m th i i n e d r d ity 🎉 F H e o s E li t d v iv e a a n y l s t s s
+The advancements in machine learning techniques proposed
+byZouetal.[4]havedemonstratedthatArtificialNeuralNet-
+🔧 Feature Matrix
+works (ANNs) can outperform traditional time series method-
+ologies when applied to grain price prediction, while Paul et 📊 ┌─ ─ 9 ─ F ─ ea ─ t ─ u ─ re ─ s ─ × ─ 6 ─ 0 ─ D ─ a ─ y ┐ s
+│💰 Price, T, S, R│
+al.[3]foundthatusingensembleapproachesprovidessuperior │ │ 🎭 🌡 W F e e a s t t h iv e a r l D F a la ta g │ │
+└──────────────┘
+forecasting accuracy for vegetable crops. Nonetheless, these
+machine learning techniques require features to be manually
+created, and do not adequately capture temporal relationships. 🧠 Neural Network
+HochreiterandSchmidhuber[7]introducedLSTMnetworks 📥 Input Layer
+which utilize gated memory cells to avoid the issue of van- ⏱ ● t-59 ⏱ ● t-40 ⏱ ● t-20 ⏱ ● t-1
+● ● ● ●
+ishing gradients. Fischer and Krauss [11] have shown that ● ● ● ●
+LSTMs provide useful tools for predicting financial assets.
+Attention mechanisms have been developed to enhance the 🔄 LSTM Layers
+interpretability of such modules. Bahdanau et al. [9] proposed ┌ 🧠 ── L ─ S ─ T ─ M ─ -1 ┐
+│128 │
+an additive attention system for translating natural language, │┌─┬─┬─┐│
+││f│i│o││
+│└─┴─┴─┘│
+while Qin et al. [12] proposed a dual-stage attention system └──────┘
+to allow for a multivariate time-series forecasting and Shih
+et al. [13] introduced a temporal pattern attention scheme for ┌ 🧠 ── L ─ S ─ T ─ M ─ -2 ┐
+│128 │
+their model. There have been a number of hybrid approaches │ │ ┌ │ ─ f ┬ │ ─ i│ ┬ o ─ │ ┐ │ │
+│└─┴─┴─┘│
+combining these concepts. Qiu et al. [10] demonstrated the └──────┘
+combination of Empirical Mode Decomposition (EMD) with
+deeplearningtoimprovemodelperformance,whileBouktifet ⚡ Attention Layer
+🎯 Attention
+al.[14]haveutilizedgeneticalgorithmstooptimizetheLSTM ┌──────────┐
+│ ▁▃▆█▆▃▁ │
+architecture. └─ │ ─ ▁ ─ ▃ ─ ▆ ─ █ ─ ▆ ─ ▃ ─ ▁ ─ │ ─┘
+📍 Peak: 18-22d
+The potential of deep learning applications to agriculture
+has not yet been fully realized by the agricultural sector
+[5]. Van Klompenburg et al. [15] identifies gaps in multi- 🔷 Dense Layers
+◼ Dense(64)
+modal integration and explainability. Table I provides a quick ════════
+overview of the major approaches to this process.
+◼ Dense(32)
+══════
+TABLEI
+COMPARISONOFKEYFORECASTINGAPPROACHES ◼ Dense(1)
+══
+Study Method Interp. KeyGap
+Box&Jenkins[6] ARIMA High Linearonly
+Clevelandetal.[8] STL High Noprediction
+Fischer&Krauss[11] LSTM Low Nodecomp. 📈 Ne x P t r - i D c a e y P F re o d re ic c t a io s n t
+Qinetal.[12] DA-RNN Med. Nodecomp.
+Qiuetal.[10] EMD-LSTM Med. Noattention
+Pauletal.[3] RF/GB Med. Notemporal
+ThisWork STL-Attn-LSTM High —
+Fig.1. SystemarchitectureshowingSTLdecomposition,featureengineering,
+andattention-LSTMnetwork.
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 28,2026 at 09:17:17 UTC from IEEE Xplore. Restrictions apply.
+B. Data Collection and Preprocessing resolutions. The outcome of this type of decomposition is a
+representationofthedifferentcomponentsthateachconsistof
+The dataset includes a total of 4,217 daily observations,
+unique and interpretable patterns, allowing the model to learn
+covering the period of June 2013 through December 2024,
+fromeachoftheidentifiedpatternsacrossvaryingtimeframes.
+forfivedifferentvegetableproductsfromtheKalimatimarket.
+Thefivevegetableproducts(Potato-Red,Tomato-SmallLocal,
+Cabbage-Local, Cauliflower-Local, and Radish-White Local) E. Feature Engineering
+representawidevarietyofcharacteristicsincludingperishabil-
+Feature matrix is constructed combining decomposed com-
+ity, storage capability, and seasonality. Price ranges span 15-
+ponents with external variables. For each timestep, nine fea-
+113.5 NPR/kg for Potato, 5.8-125 NPR/kg for Tomato, 5.5-
+tures are assembled: original price, trend component, sea-
+105 NPR/kg for Cabbage, 9-206.7 NPR/kg for Cauliflower,
+sonal component, residual component, temperature, humidity,
+and 6.5-115 NPR/kg for Radish.
+precipitation, wind speed, and festival indicator. A sliding
+Themeteorologicalmeasurementsgatheredonadailybasis
+windowoflength60dayscapturesmedium-termpatterns.The
+from the Kathmandu station include temperature, humidity,
+resulting matrix has shape (batch, 60, 9), where each of 60
+precipitation, and wind speed. Any missing values have been
+timesteps contains 9 features.
+addressed with forward-fill imputation. There are binary in-
+dicators for major Nepalese festivals which generate spikes
+F. Attention-Enhanced LSTM Architecture
+in demand, therefore influencing price changes. Every feature
+has been scaled using Min-Max scaling to produce an output The neural network comprises five components processing
+valueintherangeof[0,1],calculatedusingonlythetraining sequential features hierarchically.
+data and the same scaling has been applied to the validation Input Layer: Accepts sequences of shape (batch, 60, 9)
+and test datasets. representing 60 days with 9 features per day.
+C. Vegetable Selection LSTM Layers: Two stacked layers with 128 hidden units
+each model temporal dependencies. Recurrent connections
+Five vegetables were selected based on systematic crite-
+enable learning from historical context:
+ria: 1) Market volume: collectively representing 45% of
+Kalimati market transactions; 2) Perishability: spanning from
+h =LSTM(x ,h ,c ) (2)
+t t t−1 t−1
+extended storage (Potato: 3-6 months) to highly perishable
+(Tomato, Cauliflower: 3-7 days); 3) Seasonality: from year-
+where h is the hidden state, c is the cell state, and x is
+t t t
+round (Potato, Tomato) to strongly seasonal (Cauliflower:
+the input at timestep t. Dropout of 0.2 is applied after each
+winter); 4) Volatility: coefficient of variation from 0.31 to
+layer for regularization. The first layer returns full sequences
+0.68; 5) Data quality: >93% completeness over 11.5 years.
+for attention computation.
+Table II shows detailed characteristics. This selection ensures
+Attention Mechanism: Bahdanau-style attention [9] com-
+evaluation across diverse market dynamics representative of
+putes importance weights for each timestep. For hidden states
+agricultural commodities in developing economies.
+h where j ∈{1,...,L}, attention scores are:
+j
+TABLEII e =vT tanh(W h +W h ) (3)
+tj 1 t 2 j
+CHARACTERISTICSOFSELECTEDVEGETABLES
+exp(e )
+α = tj (4)
+Vegetable Records Coverage CV PriceRange tj (cid:80)L exp(e )
+k=1 tk
+(%) (NPR/kg)
+Potato 4,347 96.0 0.31 15.0–113.5 whereW ,W arelearnedweightmatricesandvisalearned
+1 2
+Tomato 4,269 94.3 0.52 5.8–125.0 parameter vector. The context vector combines weighted hid-
+Cabbage 4,352 96.1 0.48 5.5–105.0 den states:
+Cauliflower 4,364 96.4 0.68 9.0–206.7 L
+(cid:88)
+Radish 4,216 93.1 0.44 6.5–115.0 c t = α tj h j (5)
+j=1
+D. STL Decomposition Attentionweightsα revealwhichpastobservationsinfluence
+tj
+Additive component decomposition of a time series is predictions, providing interpretability.
+performed as follows: Dense Layers: Three fully-connected layers progressively
+reduce dimensions. The first layer with 64 units applies batch
+p =T +S +R (1)
+t t t t normalization and ReLU activation followed by 0.2 dropout.
+where T is the long-term trend or growth, S is the annual The second layer with 32 units uses batch normalization
+t t
+seasonality (365 days per year), and R is the residuals and ReLU. The final layer with single unit produces the
+t
+(including the random component of the time series). pricepredictionthroughlinearactivation.Thecompletemodel
+Adaptive seasonal extraction was performed using a slid- contains 237,762 trainable parameters per vegetable-specific
+ing window of 13 to extract patterns at varying temporal network.
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 28,2026 at 09:17:17 UTC from IEEE Xplore. Restrictions apply.
+G. Training Configuration this leads to a lower percentage error. Cauliflower had the
+highestvolatility(9-206.7NPR/kg),hadverystrictseasonality
+Data splits chronologically: 70% training (2,909 samples),
+(October-March), and had a very short shelf-life (3-5 days)
+10% validation (415 samples), 20% testing (833 samples).
+and thus could not buffer prices. Despite this, it still has the
+This temporal split ensures realistic evaluation on future un-
+highestdirectionalaccuracy(36.2%)indicatingthatthemodel
+seendata.Adamoptimizerwithlearningrate0.001minimizes
+doescapturetheoveralltrendofprices,althoughitmaynotbe
+mean squared error loss using batch size 32. Early stopping
+accurate in terms of magnitude of the forecast. Cabbage is an
+monitors validation loss with patience of 15 epochs, restoring
+intermediatevegetable(R²=0.814)andhasabimodalseasonal
+best weights. ReduceLROnPlateau decreases learning rate by
+cycle and the ability to store for 1-2 months. Radish had a
+0.5whenvalidationlossplateausfor5epochs,withminimum
+rate 10−6. solid medium-level performance (R²=0.834) due to having a
+year-round production cycle and being able to store for 2-3
+Implementation Platform: The system was implemented
+weeks,althoughithasthelowestdirectionalaccuracy(25.1%);
+using Python 3.12 with TensorFlow 2.19.0 framework. Train-
+this likely suggests there are more stochastic or random
+ing was conducted on Google Colab platform with NVIDIA
+fluctuations occurring over the short term. Overall, the order
+GPU acceleration, providing accessible and reproducible re-
+of performance between vegetables indicates that crops that
+search infrastructure. All experiments utilize open-source li-
+perform well have consistent production characteristics and
+braries including NumPy for numerical computation, Pan-
+moderatevolatility;forcropsthatperformpoorly,theextremes
+das for data manipulation, Scikit-learn for preprocessing and
+in either seasonality or perishability factor in. The directional
+metrics, and Statsmodels for STL decomposition. Training
+accuracyrange(25.1–36.2%)indicatesthatdirectionalchanges
+converges in average 1.8 minutes per vegetable on GPU, with
+in prices over the short term have involved stochastic factors
+inference time under 100 milliseconds per prediction, making
+that are not predictable in nature.
+the system suitable for real-time deployment.
+H. Evaluation Metrics
+C. Attention Mechanism Analysis
+Beyond root mean squared error, mean absolute error,
+The distributions of attention weights for all five vegeta-
+coefficient of determination, and mean absolute percentage
+bles in Figure 2 show crop-specific temporal importance and
+error, two additional metrics are evaluated.
+patterns.
+IV. RESULTSANDDISCUSSION For potatoes, there is a peak in attention with weights of
+0.021 on days 18 through 22 (20% total), indicating planning
+A. Overall Performance
+for medium-term supply. This correlates with vegetable pro-
+The overall evaluation is presented in Table III. The model
+duction cycle timelines of 2-4 weeks from harvest decision
+had strong predictive accuracy, with a mean coefficient of de-
+to market availability; farmers review prices 2-3 weeks before
+termination of 0.833 and an average absolute percentage error
+planting for potatoes and observe that their effects will be
+of 15.67%. The model demonstrated consistent performance
+evident approximately 18-22 days later. The second highest
+in a variety of market environments over 11.5 years.
+attention will occur weekly as part of the repeating cycles of
+the market.
+TABLEIII
+Tomatoes (with their bimodal distribution) exhibited peak
+PERFORMANCEACROSSFIVEVEGETABLES
+attention with weights of 0.030 during days 56 through 60,
+Vegetable RMSE MAE R² MAPE DA because tomatoes are produced all year and because the
+Potato 6.19 4.53 0.880 8.49% 35.5%
+transitionsbetweengreenhousesandoutdoorfields(dryseason
+Tomato 7.17 4.80 0.886 16.15% 34.5%
+versuswetseason)createdependenciesonenvironmentalcon-
+Cabbage 8.14 5.80 0.814 17.31% 28.2%
+Cauliflower 14.61 10.51 0.753 19.89% 36.2% ditions8-9weekspriortomarket.Thelong-rangedependency
+Radish 6.76 4.68 0.834 16.50% 25.1% oftomatoesisalsoresponsiblefortheirhighR2value(0.886)
+Average 8.57 6.06 0.833 15.67% 31.9% despite significant market volatility.
+For cabbages, peak attention occurs during days 5 through
+9 with a weight of 0.018; this indicates that cabbage grows
+B. Vegetable-Specific Performance Analysis quickly and, therefore, has a lot of short-term memory asso-
+As shown in Table III, vegetables differ significantly in the ciated with its relatively short perishability (5-7 days) and the
+performanceofpredictivemodelsduetothespecificdynamics bimodal production cycle seen in cabbages. The price history
+oftheircropmarkets.Thepredictivemodelfortomatohadthe of cabbages after the 15-day mark contributes relatively little
+highest R² (0.886) among all vegetables despite having the information.
+highest price range (5.8-125 NPR/kg) because of year-round Cauliflowers exhibit a very strong recency bias with an
+availability.ThepotatohadthelowestMeanAbsolutePercent- exponentialdecayoverdays1through5(from0.043to0.023).
+ageError (MAPE)for theforecasts(8.49%) becauseit canbe The volatility in price and strong seasonality that cauliflowers
+storedforupto3monthsandthushavepricestabilizationand displaysuggestthatthecurrentpricesaredependentprimarily
+asignificantlylowerpricerange(15-113.5NPR/kg);therefore, upon current supply, not historical patterns.
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 28,2026 at 09:17:17 UTC from IEEE Xplore. Restrictions apply.
+0.04
+0.03
+0.02
+0.01
+0.00
+60 40 20 0
+Days Before Prediction (t-k)
+noitnettA
+dezilamroN
+(a) Potato (Red) (b) Tomato (Small Local) (c) Cabbage (Local)
+Peak: t-60
+Peak: t-20
+Peak: t-6
+60 40 20 0 60 40 20 0
+Days Before Prediction (t-k) Days Before Prediction (t-k)
+0.04
+0.03
+0.02
+0.01
+0.00
+60 40 20 0
+Days Before Prediction (t-k)
+noitnettA
+dezilamroN
+Attention Weight Attention Mass Top-3 Time Steps
+(d) Cauliflower (Local) (e) Radish (White Local)
+Peak: t-1
+Peak: t-34
+60 40 20 0
+Days Before Prediction (t-k)
+Fig.2. Attentionweightdistributionsacross60-daysequencesforallfivevegetables.
+Radishes exhibit a mid-range focus on the weight given five vegetable sample over an 11.5-year period, the model
+to days 32 through 36 (0.019 each) with two significant produces a coefficient of determination of 0.833 and a mean
+peaks because of the way that the market reacts immediately absolute percentage error of 15.67%.
+to changes in the supply and develops medium-term cycles Some of the key findings of this work include: (1) the use
+based upon supply regions that are located in more than one ofadecomposedSTLoftimeserieswithanexplicittemporal
+geographical area. component and an accompanying set of rules that allows for
+Through the recognition of crop adaptation, medium-term easierinterpretationofthe18thto22nddaysoftheprediction
+strategy is supported by the utility of storageable crops (e.g., window (which are the most influential), and (2) the use of
+potatoes), while seasonal produce (e.g., cauliflower and cab- a directionally accurate evaluation framework has provided a
+bage) represent more immediate conditions. However, year- better evaluation of the model’s accuracy.
+round crops (e.g., tomatoes) capture seasonal shift(s). At- There are three primary areas of future research for veg-
+tention peak timing is also aligned with production/storage etablepricepredictionsindevelopingmarkets.Thefirstareais
+attributes, thus establishing that the model assiduously learns using ensemble methods (combining deep learning techniques
+agricultural marketplace mechanics throughout time without withstatisticalbaselinemodels)toimprovetheoverallperfor-
+any specific guidance or programming. manceofstablevegetables.Thesecondareaiscreatingmulti-
+step price forecasts for agricultural markets instead of only
+V. CONCLUSION
+single-day price predictions, which will allow for effective
+This study provides evidence that the Hybrid STL- long-term planning of vegetable production and supply chain
+Attention-LSTM inter-architecture is suitable for predicting operations by farmers and governmental organizations. Third,
+daily vegetable prices in developing country contexts. For a by conducting uncertainty quantification via a probabilistic
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 28,2026 at 09:17:17 UTC from IEEE Xplore. Restrictions apply.
+forecasting approach, decision makers will be able to make
+informed and risk-aware choices about their vegetable prices.
+Other possible avenues for future research include utilising
+satelliteimagerytomonitorcropproduction;utilisingprevious
+years’ market sentiments to forecast demand and modelling
+multiplevegetablecropssimultaneouslytocorrelateandquan-
+tify the interdependencies of crop yields among mixed crops.
+ACKNOWLEDGMENT
+TheauthorsthanktheKalimatiFruitsandVegetableMarket
+Development Board for making available historical pricing
+data as well as the Nepal Department of Hydrology and
+Meteorology for weather data used in this research.
+REFERENCES
+[1] MinistryofAgricultureandLivestockDevelopment,Nepal,“Statistical
+InformationonNepaleseAgriculture2019/20,”2020.
+[2] Kalimati Fruits and Vegetable Market Development Board, “Annual
+MarketReport2020/21,”2021.
+[3] R.K.Pauletal.,“Machinelearningtechniquesforforecastingagricul-
+turalprices:AcaseofbrinjalinOdisha,India,”PloSOne,vol.17,no.
+7,p.e0270553,2022.
+[4] H. F. Zou, G. P. Xia, F. T. Yang, and H. Y. Wang, “An investigation
+andcomparisonofartificialneuralnetworkandtimeseriesmodelsfor
+Chinesefoodgrainpriceforecasting,”Neurocomputing,vol.70,no.16-
+18,pp.2913-2923,2007.
+[5] A.KamilarisandF.X.Prenafeta-Boldu´,“Deeplearninginagriculture:
+Asurvey,”ComputersElectronicsAgriculture,vol.147,pp.70-90,2018.
+[6] G.E.P.BoxandG.M.Jenkins,TimeSeriesAnalysis:Forecastingand
+Control,Holden-Day,1970.
+[7] S. Hochreiter and J. Schmidhuber, “Long short-term memory,” Neural
+Computation,vol.9,no.8,pp.1735-1780,1997.
+[8] R.B.Cleveland,W.S.Cleveland,J.E.McRae,andI.Terpenning,“STL:
+Aseasonal-trenddecompositionprocedurebasedonLOESS,”J.Official
+Statistics,vol.6,no.1,pp.3-73,1990.
+[9] D. Bahdanau, K. Cho, and Y. Bengio, “Neural machine translation by
+jointlylearningtoalignandtranslate,”inProc.ICLR,2015.
+[10] X.Qiu,Y.Ren,P.N.Suganthan,andG.A.J.Amaratunga,“Empirical
+mode decomposition based ensemble deep learning for load demand
+timeseriesforecasting,”AppliedSoftComputing,vol.54,pp.246-255,
+2017.
+[11] T.FischerandC.Krauss,“Deeplearningwithlongshort-termmemory
+networks for financial market predictions,” European J. Operational
+Research,vol.270,no.2,pp.654-669,2018.
+[12] Y.Qinetal.,“Adual-stageattention-basedrecurrentneuralnetworkfor
+timeseriesprediction,”arXiv:1704.02971,2017.
+[13] S.-Y. Shih, F.-K. Sun, and H. Lee, “Temporal pattern attention for
+multivariatetimeseriesforecasting,”MachineLearning,vol.108,no.8,
+pp.1421-1441,2019.
+[14] S.Bouktif,A.Fiaz,A.Ouni,andM.A.Serhani,“Optimaldeeplearning
+LSTM model for electric load forecasting using feature selection and
+geneticalgorithm,”Energies,vol.11,no.7,p.1636,2018.
+[15] T.vanKlompenburg,A.Kassahun,andC.Catal,“Cropyieldprediction
+using machine learning: A systematic literature review,” Computers
+ElectronicsAgriculture,vol.177,p.105709,2020.
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 28,2026 at 09:17:17 UTC from IEEE Xplore. Restrictions apply.

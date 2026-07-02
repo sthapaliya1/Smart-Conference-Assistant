@@ -1,0 +1,16 @@
+# Virtual environments
+Admin_app/miscellaneous/venv_win/
+Admin_app/miscellaneous/venv_se/
+
+# Python cache folders
+Admin_app/__pycache__/
+__pycache__/
+
+# Python compiled files
+*.pyc
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/

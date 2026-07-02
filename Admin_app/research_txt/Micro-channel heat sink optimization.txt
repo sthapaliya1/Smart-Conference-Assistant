@@ -1,0 +1,775 @@
+--- Page 1 ---
+24-26 September 2008, Rome, Italy
+
+Micro-Channel Heat Sink Optimization
+
+Ivan Catton
+Morrin-Martinelli-Gier Memorial Heat Transfer Laboratory
+Department of Mechanical and Aerospace Engineering
+School of Engineering and Applied Science
+University of California, Los Angeles
+
+ABSTRACT
+
+An increasing demand for a higher heat flux removal
+capability within a smaller volume for high power electronics
+led us to focus on micro channels in contrast to the classical
+heat fin design. A micro channel can have various shapes to
+enhance heat transfer, but the shape that will lead to a higher
+heat flux removal with a moderate pumping power needs to be
+determined. The micro channel geometries explored are pin
+fins (staggered) and parallel plates. The problem solved here
+is a conjugate problem involving two heat transfer
+mechanisms; 1) porous media effective conductivity and 2)
+internal convective heat transfer coefficient. Volume
+Averaging Theory (VAT) is used to rigorously cast the point
+wise conservation of energy, momentum and mass equations
+into a form that represents the thermal and hydraulic
+properties of the micro channel (porous media) morphology.
+Using the resulting VAT based field equations, optimization of
+a micro channel heated from one side is used to determine the
+optimum micro channel morphology. A standard commercial
+size and design is chosen for analysis and to demonstrate the
+utility of the VAT based process.
+
+NOMENCLATURE
+
+Ca drag coefficient [--]
+
+H, fin height [m]
+
+Pr fin pitch per fin thickness [--]
+
+Pr Prandtl number [--]
+
+R thermal resistance [°K/W]
+Re Reynolds number [--]
+
+Sw specific surface [m™]
+
+T temperature [°K]
+
+Xr heat sink length [m]
+YL heat sink width [m]
+
+b kinetic turbulent energy [m7/s]
+Cp specific heat coefficient [J/kg K]
+dr sphere and pin fin diameter [m]
+f friction factor [--]
+
+m porosity [--]
+
+p pressure [Pa]
+
+te fin thickness [m]
+
+ty heat sink base plate thickness [m]
+u velocity (x-dir.) [m/s]
+
+a heat transfer coefficient [W/m? K]
+v viscosity [m7/s]
+
+©EDA Publishing/THERMINIC 2008
+
+p density [kg/m?]
+Cr fluid phase
+
+O)p particle
+
+( por pore
+
+Os solid phase
+Qsph Sphere
+
+Or turbulent
+
+INTRODUCTION
+
+Despite the crucial role of heat sinks in thermal management
+of microelectronic microstructures and electronic parts in
+general, there is still a great deal of empiricism in their design.
+Although current guidelines provide an ad-hoc solution to
+their design, a unified approach based on simultaneous
+modeling of thermal hydraulics and thermal-structural
+behavior has not been proposed beyond direct numerical
+simulation and direct numerical simulation is too costly to
+consider optimization of a design. As a consequence, designs
+are often overly constrained with a resulting economic penalty.
+In this work we will demonstrate a more scientific procedure
+for the design and optimization of heat sink geometries.
+
+The method of modeling heat sinks that will be developed
+and used in this work is general and can be applied to any type
+of heat sink. Its present use has been limited to heat sinks
+although the equations have been developed for much more
+complex configurations. Transport phenomena in
+heterogeneous hierarchical media includes many types of
+problems, only one of which is a heat sink.
+
+A majority of past investigations focus on solutions to a
+specific optimization task with a very limited number of
+spatial parameters being varied, usually a fixed geometric
+configuration that they tune in their search for a maximum
+level of heat exchange (see, for example, Bejan and Morega,
+1993). This approach is a "single-scale" approach yielding an
+optimum for a certain morphology and flow intensity without
+giving an explanation for why it was achieved. Without an
+explanation, there is little guidance on how to change the
+design to improve its performance. For each new morphology,
+the experiment, whether experimental or numerical, needs to
+be performed again. In the heat exchanger industry there are
+countless research studies devoted to this problem.
+
+Travkin et al. (1994) used Volume Averaging Theory
+(VAT) to develop a mathematical basis and models for
+optimization of a heterogeneous, hierarchical scaled media.
+The treatment of the optimization process can be applied to
+
+ISBN: 978-2-35500-008-9
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+any specific hierarchical heterostructure with the aim to
+optimize its performance. Development of VAT for the
+description of transport phenomena in heterogeneous media
+will be applied to optimization of heat dissipation from a
+heterogeneous media. The media is an unspecified porous
+(heterogeneous) layer and the optimization process is
+accomplished with rigor using the idea of scaled energy
+transport. The enhancement of heat transport is stated
+mathematically in a way that the lower scale conventional
+micro channel transport enhancement and the performance of
+the total device are incorporated for optimization.
+
+In earlier work by Travkin and Catton (1998, 2001) and
+Gratton et al. (1996) a procedure to optimize a semiconductor
+heat sink design was developed. Optimal control variables for
+heat sink design are generated from VAT equations and
+controlled by VAT equations. The variable design parameters
+are constrained between upper and lower bounds due to
+physical limitations. Computer aided numerical simulation can
+not yet replace experimental work, but with the aid of
+computer calculations micro channel design can be focused on
+achieving recommended optimum properties. Model
+calculations can be used to examine the sensitivity of porous
+media performance to key performance parameters.
+
+Global optimization over continuous spaces is often
+needed in scientific research and systems optimization. There
+are a number of possibilities for the investigation of
+optimization strategies (DE, DOE, Gur, etc). Typically, the
+task is to optimize certain properties of a system by choosing
+and addressing appropriate system parameters. When the cost
+function is nonlinear and non-differentiable, the methods of
+choice are often direct search approaches. The general strategy
+in direct search methods is to generate variations in the
+parameter vector and a decision is made to accept or deny the
+newly derived parameters. Most standard direct search
+methods use the greedy criterion to make decisions such that a
+new parameter vector is accepted if it has an improved cost
+function. The basic approach to a stochastic search is the hill-
+climbing procedure in which a random location is picked to
+begin and the location is moved to its neighboring position
+with a better evaluation value. Although this provides
+convergence fairly quickly, these algorithms run the risk of
+being trapped in a local maximum. On the other hand, parallel
+search techniques have built-in safeguards against
+misconvergence by running several vectors simultaneously.
+
+We will use Design of Experiments (DoE), a methodology
+on how to conduct and plan experiments in order to extract the
+maximum amount of information in the fewest number of
+runs. It is a time tested approach with a known outcome. DoE
+is a structured, organized method for determining the
+relationship between factors affecting a process and the output
+of that process. After screening, the goal of the investigation is
+usually to create a valid map of the experimental domain
+(local space) given by the significant factors and their ranges.
+This is done with a quadratic polynomial model. The higher
+
+©EDA Publishing/THERMINIC 2008
+
+24-26 September 2008, Rome, Italy
+
+order models have an increased complexity and therefore also
+require more experiments than screening designs. After the
+planning stage, when the set of experiments are laid out
+according to a statistical design, the planned experiments are
+made, either in parallel, or one after another. Each experiment
+gives results, i.e. values of the response variables. Thereafter,
+these data are analysed by means of multiple regression, or
+generalizations thereof such as PLS and O-PLS. This gives a
+model relating the factors to the results, showing which factors
+are important, and how they combine in influencing the
+results. The model is then used to make predictions, e.g. how
+to set the factors to achieve desired (optimal) results.
+Information about the DoE commercial code that we used can
+be found at the URL: http://www.smatrix.com/fusion-pro.html
+
+VAT Based Conservation Equations
+
+An important feature of VAT is being able to consider
+specific medium types and morphologies, lower-scale
+fluctuations of variables (temperature, velocity and pressure),
+cross-effects of different variable, and interface variable
+fluctuations effects. Another important feature of VAT is
+passing thermal physical information through different scales
+in hierarchical manner, starting form the lowest scale and
+ending with the macro scale. It is not possible to include all of
+these characteristics in current models using conventional
+theoretical approaches. The VAT approach has the following
+desirable features:
+
+1. Effects of interfaces and boundaries can be included
+in the modeling.
+
+2. The effect of morphology of the different phases
+(solid, liquid and vapor) are incorporated. The
+morphology description is directly incorporated into
+the integro-differential field equations.
+
+3. | Separate and combined fields and their interactions
+are described described exactly through the integral
+terms appearing in the field equations. No
+assumptions about effective transport coefficents are
+required.
+
+4. Effective coefficients correct mathematical
+description - those "theories" used right now for that
+purpose, are only approximate descriptions - often
+simply wrong.
+
+5. Deliberate design and optimization of materials using
+hierarchical physical descriptions based on the VAT
+governing equations can be used to connect
+properties and morphological characteristics to heat
+exchanger features.
+
+The governing equations used in the analysis are the
+volume averaged momentum and energy equations describing
+transport phenomena within and between the fluid and solid
+phase (Travkin and Catton, 2001). The averaged turbulent
+momentum equation is
+
+ISBN: 978-2-35500-008-9
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+147), oS, 8 ait (1)
+"2p; de fy (m(z)) 2 “a (me) v4) a)
+
+The terms on the right hand side represents pressure drop,
+internal drag (2 terms), viscous dissipation and Reynolds
+stresses. Internal drag is a sum of friction and form drag, due
+to the solid fluid interfaces inside of the channel. The turbulent
+kinetic energy of a porous media flow from Gratton et.
+
+al.(1996),
+
+ax} Ox|\ Pr, Re, aon Re,,, \_ ax “Vy
+is used to close the momentum equation. The relationship
+between the eddy viscosity and the turbulent kinetic energy is
+
+=C,l(z)vb (3)
+
+where /(z) is a turbulent scale function, defined by an assigned
+porous medium structure from Travkin and Catton, 1992 (a,
+b), Cy is the turbulent exchange coefficient, and bz) is the
+mean turbulent fluctuation energy function.
+
+The enerey equation for the fluid phase is given by
+
+Jeans (7,-T,)
+
+(2)
+
+or,
+Coy Py (mars —= f= 2 men +k J x
+and for the solid phase by
+é oT, é oT, ~ ~
+O= E((1-(mte)) Fo S[((-(oe))n 2 ))-a, S,(T,-T,) (5)
+
+Both the momentum and the energy equations need
+closure; the friction, f, for the momentum equation, and the
+
+(4)
+
+internal heat transfer coefficient, @,, for the energy equations.
+
+The needed closure is obtained experimentally from available
+data for a specific morphology. The remaining parameters
+appearing in the VAT conservation equations, <m> and S,,,
+are the porosity and the specific surface area. For engineered
+devices, these are easily calculated.
+
+METHOD OF SOLUTION
+The energy and momentum equations are rewritten in finite
+difference form using numerical schemes found in Samarskii
+[3] and rearranged into a form suitable for solving with an
+ADI scheme. Fig. (1) shows the numerical simulation flow
+diagram for flow and heat transfer in porous media using VAT
+model.
+
+For ADI schemes, an implicit equation in each direction is
+solved at each psuedo-time step (or iteration). Hence, for the
+present two-dimensional case, each time pseudo-step is
+divided into two steps. For example, the solid phase energy
+equation, the finite difference equation for the sweep in the
+vertical direction is
+
+Ags T et + Bis To” + CisTe +D° Ti = Fi. (1)
+and for the horizontal direction,
+i + BisT + CisT se" +D'T™ =F? 2)
+
+Similarly, for the fluid phase, the finite difference
+equation for the sweep in the vertical direction is
+
+©EDA Publishing/THERMINIC 2008
+
+179
+
+24-26 September 2008, Rome, Italy
+
+Assign morphology functions m, S,,
+
+Initialize all the variables, b, u, T
+—o
+
+Solve the turbulent kinetic energy equation for b**!
+
++ Clb
+1
+
+Solve the solid temp. Eq. for 7,3*/
+
+Solve the momentum equation for u**!
+
+Using closure correlation, solve for c, and
+
+Solve the fluid temp. equation for 7*!
+
+Figure 1. VAT flow diagram.
+
+Asp Ti? + Bi To? + Co THN 4 DTN = Fi, 3)
+and for the horizontal direction,
+
+5 ms4l Asal S s+ Sp s+ s+1/2
+Ap T+ Boy T* + Cpl "+ D'TS" = Fie! (4)
+
+In these four equations, the effects of the non-uniform
+grid, relaxation, morphology, and thermo-physical properties
+of the working solid and liquid materials are grouped together
+and accounted for in the coefficients A, B, C, D, and F.
+
+CODE VALIDATION
+
+Code validation is accomplished by comparing predictions
+with measurements for two geometries; pin fin and plane fin
+geometries. Optimization of these two geometries will be
+demonstrated in a later section.
+
+To illustrate the validity of the present mathematical
+model and numerical scheme for pin fins, calculated local
+Nusselt number is compared with the Nusselt number reported
+by Zukauskas (1987) as it is the local Nusselt number
+averaged around a pin fin. To compare with Zukauskas, the
+Nusselt number is “fined as
+
+Gd yoy
+
+A poy
+
+Nus kk, AQS 9 aii nt (1)
+Equation (11) is simplified with the help of Eq. (4)
+Nu yoy = OE yy =
+
+Mr Q)
+~/.\OT(x,z) aT (x,z
+a, cwPrletey 2-2) (ope, 72)
+k, S,(z)T,(x,z)—T (x, z)
+
+Using calculated temperature distributions, the above
+Nu,o, is found by substituting temperature values into the
+above equation. The pin fin surface heat transfer results were
+compared with those obtained from Zukauskas (1987) and the
+end wall values with Rizzi and Catton (2002). Comparison
+with the results of Rizzi and Catton are shown in Fig. 2.
+
+ISBN: 978-2-35500-008-9
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+{|
+
+Further more complete comparisons can be found in Hu
+(2002). As can be seen the comparisons are excellent.
+
+160 5
+
+140
+
+120 ° Sinsation P/dp =
+F100 | 2 Experiment, P/dp =
+
+80 ry Simulation, P/dp =
+
+60
+
+40 4 + * *
+
+20 +
+
+0 t
+0 5000 10000 15000 20000
+Re,,,
+
+Figure 2. Comparison of simulated pin fin channel local
+Nusselt number with Rizzi and Catton (2002).
+
+The solution to the momentum equation was validated by
+comparing the calculated pressure drop to the pressure drop
+determined from the friction factor in Travkin (2001) as
+follows:
+
+2
+SapP U SL, (5)
+2<m>
+
+The pressure drop as a function of velocity for channels of
+width 0.125 inch and 0.25 inch are shown in Figure 3. The
+pressure drop calculated by the VAT code agrees closely with
+the pressure drop calculated by the method use by Travkin et
+al. (2001) over the range of Reynold’s number used in the
+optimization cases.
+
+For plane fins, the validity of the numerical solution of
+the solid and fluid energy equations was determined by
+comparing the calculated Nusselt number to the Nusselt
+number resulting from Eq. (13) (Copelend’s (2000) fit to data
+from Shah and London (1978)) that was initially used to
+provide the heat transfer coefficient closure condition. The
+Nusselt number is calculated locally by the VAT code using
+the steady-state temperature solution to determine the local
+heat transfer coefficient.
+
+AP =
+
+_ Q -ate D, h
+
+calc ~
+k,
+
+where ai is the average the local heat transfer coefficients as
+determined from the temperature difference and heat transfer.
+The agreement between VAT theory and the overall Nusselt
+number was tested as a function of one parameter, while
+holding the others constant. Figure 4 shows the agreement
+between the correlation and the VAT code results.
+
+Nu (6)
+
+©EDA Publishing/THERMINIC 2008
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+~~ 24-26 September 2008, Rome, Italy
+
+between the fluid and solid phases in each cell of the solution
+orid.
+
+—?— VAT code
+
+—#— Correlation
+
+VAT D =
+0.125
+
+500
+
+1000 1500
+
+Re
+Figure 3. Pressure Drop versus Reynold’s Number
+
+2000 2500
+
+14.0
+
+12.0
+10.0
+8.0
+
+F 60
+4.0
+
+—®Nu_calc Dfin = 0.125 in.
+-@-Nu_cope Dfin = 0.125 in.
+~~ Nu_cale Dfin = 0.25 in.
+
+= Nu_cope Dfin = 0.25 in.
+
+2.0
+
+0.0
+
+0 1000 2000 3000
+
+Re
+
+Figure 4. Nu variation with Re from Blake and Catton
+(2005)
+
+ANALYSIS
+
+A Broad Area Announcement titled Microtechnoligies for
+Air-Cooled Exchangers (MACE) was issued by DARPA on 8
+January 2008. To aid in determination of program metrics,
+DARPA has identified a goal for an air-cooled exchanger
+system.The stated goal is the following:
+
+Heat Source Power 1kW
+Inlet air temperature 30C
+Power consumption of the cooling system 33W
+System Coefficient of Performance 30
+
+Heat Sink thermal resistance 0.05 C/W
+Lateral Dimensions of heat sink 4x4”
+Fin height + base thickness 1”
+Heat sink mass 300 g
+
+We chose the DARPA stated goal as our goal for this study.
+
+180 ISBN: 978-2-35500-008-9
+
+--- Page 5 ---
+Initial attempts to achieve the goals set by MACE were
+with constant diameter staggered pin fins. This was not
+successful. Another parameter was introduced by allowing the
+pins to be tapered. The results are shown in Figs. 5 and 6,
+
+" eo
+Model Term Ranking Pareto Chat Gisses,
+
+A Finbase diameter
+B Fintip diameter
+C PitchFinbase diameter
+
+24
+
+2.0
+100000 200000 300000 400000
+
+Figure 6. Pin Fin Geometry with pin tip diameter of
+0.958mm and pitch to pin base diameter of 2.0
+Model Term Ranking Pareto Chart
+
+wee seers:
+
+Fin base Thickness
+Fin tip thickness
+Pitch/Fin base thickness
+
+Reynolds number
+
+Figure 7. Model Term Ranking Pareto Chart For Plane Fins
+
+output from Fusion Pro. Figure 5 is a Pareto Diagram showing
+the relative importance of the different parameters. The
+parameter that is conspicuously absent is the base thickness. It
+
+©EDA Publishing/THERMINIC 2008 181
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+24-26 September 2008, Rome, Italy
+
+is only hwne it becomes very thin that it becomes important.
+Figure 6 is the trajectory of the temperature at the midplane of
+the heatsink (TMID), the temperature at the heatsink exit
+(TMAX) and the effectiveness as a function of pin base
+diameter and Reynolds number. These results were achieved
+with a staggered array of pins having a pin base diameter of
+2.2mm, a pin tip diameter of 1.0mm and a pitch to pin base
+diameter of 2.0 at a Reynolds number of 43,000. This result is
+not fully optimized because the author is not yet skilled
+enough at the use of DoE. It is, nevertheless, remarkable.
+
+A similar effort was made to design an optimum heatsink
+using plane fins. This was not as successful as for the pin fins.
+The Pareto Diagram. Fig. 7, shows that the first three
+parameters are almost equal in importance making the search
+for an optimum even more difficult. An effectiveness of 15
+was achieved, however, with tip thickness of 0.1mm, pitch to
+base diameter of 4.0 and base thickness of Imm at a Reynolds
+number ranging from 1150 to 2000, see Fig. 8. Note the strong
+dependence on the base diameter. The reason is the need for
+more metal to conduct heat to the fluid-solid interface as the
+heat transfer coefficient increases with increasing velocity.
+
+CONCLUSIONS
+
+A preliminary study of micro heat sink optimization was
+carried out. The problem was kept manageable by assuming
+the morphologies evaluated were relatively simple. The heat
+flux to the heat sink was assumed to be uniform.
+
+The design of a micro channel heat sink for 4 inch by 4
+inch base was optimized for a uniform 1000W heat load with
+two constraints; first, the midpoint of the base temperature
+must be below 65°C and the overall heat sink height is limited
+to | inch. Statistical design of experiment was used to find the
+optimum performance variables. The VAT governing
+equations were solved with the proper closure to describe fluid
+flow and heat transfer in micro channels in lieu of experiment.
+DOE is shown to be a useful tool in both achieving an optimal
+design and in determining the importance of the geometric
+parameters describing the micro channel.
+
+Table 1. Optimal Designs
+
+Base Dimension
+Tip Dimension
+
+Dimension
+50 20
+
+Staggered Pin Fins
+
+Reynolds Number 41,000 | «1000s
+
+Q/PP
+
+Mass Flow ee eS
+
+CFM ee ey
+|
+
+Pressure Drop -13300
+
+The major conclusion that can be drawn from this study is
+that optimization is difficult to accomplish. With each value of
+the Reynolds number having a different "best geometry",
+
+ISBN: 978-2-35500-008-9
+
+--- Page 6 ---
+1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000
+RECHAN (*)
+
+Figure 8. Plane Fin Geometry with a fin base of 0.2mm, a
+tip of 0.1 mm and a pitch to base dimension of 4.0
+
+another approach should be taken. An optimum configuration
+should have been sought for a given mass flow rate. The
+configurations that yielded a temperature that was within
+allowable limits could then be evaluated to see which was
+most suitable based on the maximum effectiveness.
+Nevertheless, the results demonstrate that significant
+improvements can be made by solving the conjugate problem.
+
+The axially uniform morphology and heat flux
+assumption made in this work is easily relaxed so that the
+morphology variation can become part of the optimization
+process. This would enable one to try and make the heat
+transfer coefficient high where temperature differences are
+small leading to an even more optimal configuration. It should
+be noted that the staggered pin fin may not be the best when
+the heat flux to the heat sink is non-uniform. Both morphology
+and its variation would be different.
+
+As far as we know this is the first complete optimization
+of a micro heat sink.
+
+ACKNOWLEDGEMENTS
+
+The support of a Department of Energy NERI grant, Award Number
+DE-FC07-071D14827,is gratefully acknowledged. The CFD
+computations were performed using a commercial version of
+SC/Tetra.
+
+REFERENCES
+
+Bejan, A. and Morega, A.M. (1993), "Optimal Arrays of Pin Fins
+and Plate Fins in Laminar Forced Convection," Journal of Heat
+Transfer, Vol. 115, pp. 75-81.
+
+Bird, R., B., Stewart, W., E., Lightfoot E., N., 2001 Transport
+Phenomena, 2nd ed., Wiley, pp.178-179.
+
+Catton, I. And Hu, K., 2003, ‘VAT Based Optimization of Heat
+Transfer in a Flat Channel Filled with a Porous Media’’, in
+Proceedings of Summer Heat Transfer Conference Summer Heat
+Transfer conference Las Vegas, Nevada, USA
+
+Gratton, L., Travkin, V.S., and Catton, I. (1996), "The Influence
+of Morphology upon Two- Temperature Statements for Convective
+Transport in Porous Media," Journal of Enhanced Heat Transfer,
+Vol. 3, No. 2, pp.129-145.
+
+©EDA Publishing/THERMINIC 2008
+
+————"" 24-26 September 2008, Rome, Italy
+
+Hwang, G., J., and Cao, C., H., 1994°*Heat Transfer Measurement
+and Analysis for sintered porous channels.*, Journal of Heat
+Transfer, Vol.116, pp.456-464.
+
+Jiang, P., Si, G., Li, M. Ren, Z., 2004, “Experimental and
+Numerical Investigation of Forced Convection Heat Transfer of Air
+in Non-sintered Porous Media‘’, Experimental Thermal and Fluid
+Science, Vol.28, pp.545-555.
+
+Kawano, K., Minakami, K., Iwasaki, H. and Ishizuka, M., 1998,
+“Micro Channel Heat Exchanger for Cooling Electrical Equipment’,
+in Proceedings of ASME Heat Transfer Division — volume 3, HTD
+vol.361-3/PID-vol.3, pp.173-180.
+
+Kosar, A., Peles, Y ,2006, ‘‘Thermal-Hydraulic Performance of
+MEMS-based Pin Fin Heat Sink’* Journal of Heat Transfer, Vol.
+128, No.2, pp. 121-131.
+
+Lin, Y., Y., Semenic, T., Catton, I., 2005,’Thermophysical
+Properties of Biporous Sintered Copper’, ASME _ International
+Mechanical Engineering Congress and Exposition, Orlando, Florida,
+November 5-11.
+
+Peles, Y., Kou, C., Kosar, A., Mishra, C. and Schneider, B.,
+“Forced Convective Heat Transfer Across a Pin Fin Micro Heat
+Echanger’’, Int. J. Heat Mass Transfer, Vol.48, No.17, pp.3615-
+3627.
+
+Rizzi, M., and Catton, Ivan, 2002, ‘Experimental Results for
+Endwall and Pin Fin Heat Transfer Coefficients’, Proceedings of the
+12th INHTC, 2002
+
+Travkin, V.S. and I. Catton, 1999a, "Compact Heat Exchanger
+Optimization Tools Based on Volume Averaging Theory," in Proc.
+33rd ASME NHTC, NHTC99-246. ASME, New Mexico.
+
+Travkin, V.S. and Catton, I., (1998), "Porous Media Transport
+Descriptions - Non-Local, Linear and Nonlinear Against Effective
+Thermal/Fluid Properties", Advances in Colloid and Interface
+Science, Vol. 76-77, pp. 389-443.
+
+Travkin, V.S. and I. Catton, 1999b, “Turbulent Flow and Heat
+Transfer Modeling in a Flat Channel with Regular Highly Rough
+Walls,” International Journal of Fluid Mechanics Research, Vol 26,
+No. 2, pp 110-135.
+
+Travkin, V.S. and Catton, I. (2001), "Transport Phenomena in
+Heterogeneous Media Based on Volume Averaging Theory",
+Advances in Heat Transfer, Vol. 34, pp.1-144.
+
+Wakao, N., Kaguei, S, 1982, Heat and Mass Transfer in Packed
+Beds, Taylor & Francis
+
+Watanabe H, 1989, ** Drag Coefficient And Voidage Function On
+Fluid-Flow Through Granular Packed-Beds **, International Journal
+Of Engineering Fluid Mechanics, Vol.2, No.1:, pp.93-108.
+
+ISBN: 978-2-35500-008-9
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.

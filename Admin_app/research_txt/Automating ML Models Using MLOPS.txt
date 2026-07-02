@@ -1,0 +1,595 @@
+--- Page 1 ---
+2024 International Conference on Advancements in Smart, Secure and Intelligent Computing (ASSIC) | 979-8-3503-7018-8/24/$31.00 ©2024 IEEE | DOI: 10.1109/ASSIC60049.2024.10507923
+
+Automating MI Models Using MLOPS
+
+N Sirisha
+
+Department of Computer Science and Engineering
+MLR Institute of Technology
+Dundigal,Hyderabad
+Dr.nallashirisha@gmail.com
+
+Mohammad Arshad
+
+Professor, D
+Department of IT,
+Deccan college of Engineering and Technology,
+arshad@deccancollege.ac.in
+
+Abstract— Machine learning engineering relies on MLOps, a
+collection of best practises for commercializing models. As fresh
+data is added, machine learning models can become less
+effective. ML models can't use all data. To do this, we must
+reimagine the model by changing the front and back ends. Our
+project regularly tracks and trains models to overcome this
+constraint. MLOps (Machine Learning Operations) can help. ML
+pipeline automation integrates the trained model into the cloud,
+which can take a dataset as input and output. To quickly update
+the cloud ML algorithm in response to fresh data, we don't need
+to change the model. This guarantees the chosen model is valid
+and can be used with fewer flaws, improving performance. Our
+main objective is to build a reliable automated pipeline and
+install, maintain, and optimise machine learning models and
+systems securely and efficiently.
+
+Keywords - CI/CD, DevOps, Machine Learning, ML Models
+MLOps, ML Flow.
+I. INTRODUCTION
+
+Many companies are investing in data science and machine
+learning to build prediction models for their clients. MLOps
+is a machine learning (ML) engineering approach and
+practise that links Dev and Ops. MLOPs are best practices
+for securely deploying and managing ML models in
+manufacturing.The term combines machine learning and
+DevOps continuous ~—development.Automation — and
+monitoring are prioritized throughout the ML system
+development process, including infrastructure management,
+integration, testing, releasing, and deployment. Data
+scientists need training data to build and train predictive
+machine learning models[7].The hardest part is integrating
+and iterating an ML system in production. The ideal model
+incorporates configuration, automation, data collection,
+verification, testing, debugging, resource allocation, model
+analysis, and metadata processing. DevOps is applied to ML
+systems to design and run MLOps. Large-scale software
+systems are often designed and run using DevOps. Benefits
+include shorter development cycles, faster deployment, and
+more dependable releases. Two ideas are used to construct
+the software system for these benefits problems arise when
+many team members work on the same model to enhance
+performance over time. MLOPs offers simple APIs [8].
+MLOps improves efficiency, accuracy, and delivery
+
+Ajmeera Kiran
+Assistant Professor
+Department of Computer Science and Engineering
+MLR Institute of Technology, Hyderabad
+Kiranphd.jntuh@gmail.com
+
+Mounika M
+Assistant Professor
+Department of AI & DS
+B V Raju Institute of Technology
+mounika.m@bvrit.ac.in"
+
+timeframes. DevOps and machine learning are combined in
+"MLOps"[9].ML and other software systems use continuous
+source control integration, unit testing, integration testing,
+and module delivery.However, ML has some differences: In
+addition to components and code, continuous integration
+now tests and validates models, data schema, and data.
+Instead of one software or service, Currently, "CD" refers to
+an ML training pipeline that automatically builds another
+model prediction service.CT, a new ML component,
+
+autonomously maintains and retrains models.
+
+Il. LITERATURE SURVEY
+
+"Evaluation of Italian wine by the electronic
+tongue: recognition, quantitative analysis, and correlation
+with human sensory perception."Italian red wines were
+tested with an electronic tongue[10]. It includes 23
+potentiometric cross-sensitive chemical sensors, pattern
+recognition, and multivariate calibration data processing.
+Twenty Barberad'Asti and 36 Gutturnio wines were
+measured. The electronic tongue's sensitivity to a variety of
+wine taste and flavor components allowed the system to
+predict human sensory scores for Barberad'Asti wines with
+13% precision and Gutturnio wines with 8% precision. A
+variety of sensors and data processing produce forecasts.
+Risks to humans have decreased. The process takes time and
+results vary with temperature[1]."Using ML techniques to
+select important features and predict wine quality."This
+study examines linear regression, neural networks, and
+support vector machines for product quality. First assess the
+target variable's dependence on independent factors, then
+predict its value. All tests use Red and White Wine datasets.
+This study shows that variable selection enhances
+prediction. More accurate forecasts. However, large datasets
+yield unreliable results[2]."MLOps: Overview, Definition,
+and Architecture."ML solutions are hard to automate and
+operationalize, hence many fail. The MLOps paradigm
+addresses this. The post defined MLOps and identified field
+difficulties. DevOps and ML pipelines are emphasized. This
+work guides machine learning researchers and practitioners
+who seek to automate and operate ML products using
+specified technologies. Also showed the value of human
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+help [3]."The life cycle of machine learning and the cloud:
+implications for drug discovery."AI and ML are quickly
+being used in medicinal development. Data management,
+software stacks, and computing infrastructure are
+complicated by larger data volumes and Deep Neural
+Networks. Model retraining and production availability are
+becoming increasingly important in drug development.
+Cloud computing can help drug discovery and machine
+learning. The authors discuss containerization, scientific
+workflow, and MLOps, which may help drug research
+organizations support reproducible and robust ML
+modeling. ML was discussed for sensitive, regulated, and
+private data. Before collecting sensitive data from multiple
+sources, we must build trust[4]."A Data-Quality-Driven
+View of MLOps."Machine learning models differ from
+typical software development since their quality depends on
+the data used to train or evaluate them. This study showed
+how data quality factors spread throughout machine learning
+development. The authors showed how to efficiently build
+different components of a typical MLOps pipeline by
+analyzing the effects of well-known data quality criteria on
+the downstream machine learning process from a technical
+and theoretical perspective.[5]. "Challenges in the
+deployment and operation of machine learning in
+practise."This research systematically elicits deployment
+and operating challenges to spread machine learning
+systems. After a thorough literature review, machine
+learning practitioners from multiple industries were
+interviewed and a qualitative content analysis was
+performed to identify pertinent issues. Automated data drift
+detection and treatment, machine learning infrastructure
+standardization, and communication and_ expectation
+management are key concerns. Pre-deployment,
+deployment, and non-technical difficulties are addressed and
+solved. The essay could not cover all business sectors, thus
+only a few basic statements about problem severity are
+presented.[6].
+
+Manual data preparation, analysis, model training,
+and validation are used. Interactive and programmed
+methods train and validate models. Each step and phase
+change must be done manually. Data scientists create code
+and run it in notebooks to build a model.Manual inspection
+or chemical component analysis are the most popular wine
+quality assessment methods. Machine learning models were
+developed to detect high-quality wines to overcome manual
+rating restrictions. Traditional methods take time and money
+because they require professional opinions from real
+people.Linear regression, neural network, SVM, random
+forest, naive Bayes, and others are used to estimate wine
+quality. However, these models cannot handle large
+datasets. Machine learning models degrade over time when
+exposed to new data. Not all data can be used by ML
+models. This requires rebuilding the model by changing the
+front and back ends.
+
+Ill. PROPOSED SYSTEM
+Many industrial endeavours aim to create ML models and
+quickly integrate them into production. However, it can be
+difficult to automate and operationalize ML solutions, which
+is why many fail to meet expectations. Machine learning
+models often worsen over time when exposed to new
+(produced) data. We use MLOps to deploy, maintain, and
+
+improve production-ready Machine Learning models and
+systems.
+
+The machine learning pipeline must be automated in order
+to execute continuous model training and deliver continuous
+model prediction services. The use of new data to retrain
+models in production must be automated, which necessitates
+pipeline triggers, automated data and model validation
+approaches, and metadata management. To update
+production pipelines rapidly and reliably, a _ strong
+automated CI/CD system is required. With our automated
+CI/CD solution, data scientists can swiftly investigate novel
+feature engineering, model architecture, and hyperparameter
+concepts. These ideas can be put into action, and the new
+pipeline components can be automatically built, tested, and
+delivered to the target environment.
+
+V. System Architecture:
+Model Model
+Pent Evaluation H Validation
+
+Data Validation be
+Preparation
+
+ct
+
+Data
+Preparation
+
+Model
+Validation
+
+Evaluation
+
+—
+
+Fig.1. MLOps architecture.
+
+‘> Development/Experiment
+
+Pipeline continuous
+Sour cad atin
+
+Pipeline continuous
+P;
+vackages > New data
+
+]
+¥ y
+
+-
+Automated pveine —»  contnuous raining
+
+M
+
+Trained mode! = —~p/ Model continuous delivery |
+
+Prediction service —> ‘Mortoring
+Fig.2. Phases of the automated CI/CD ML process.
+
+Figure 1 & 2 explains about MLOps architecture. and
+Phases of the automated CI/CD ML process of proposed
+method.
+
+Following are the stages that the pipeline goes through:
+
+i. Development and experimentation: You set up the
+experiment phases as you continually test new ML
+algorithms and fresh modelling.The source code for the
+ML pipeline stages is created and posted to a source
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+repository during this stage.
+
+ii. Continuous integration pipeline: You write source code
+and run numerous tests. Packages, executables, and other
+artefacts are the end products of this step and will be
+deployed later.
+
+iii. Pipeline continuous delivery: You introduce the CI
+stage's artefacts into the target environment. The stage's
+output is a pipeline that has been deployed with the
+updated model implementation.
+
+iv. Automated triggering: The pipeline in production runs
+automatically in response to a schedule or a trigger. Also as
+result, the trained model is made available on the model
+registry.
+
+v. Model continuous delivery: You offer a prediction
+service based on predictions made with the learned model.
+A model prediction service is the final product of this
+phase.
+
+vi. Monitoring: Based on real-time data, statistics on the
+model's performance are compiled. The result of this stage
+initiates a new cycle of tests in the pipeline.
+
+ML pipeline automation approaches are used to deploy the
+trained model into the cloud, i.e., the model is integrated
+into an existing environment (cloud)which can take in
+dataset as an input and returns output that can be used in
+making practical business decisions.
+
+IV. METHODOLOGY
+
+A. Developing ML Model (Wine Quality Prediction):
+
+Create an environment with Anaconda. The next step is to
+create the model's template requirements. We relied on a
+model for predicting wine quality. The datasets will now be
+fed to the model. After data extraction, load the data. 80% of
+the data will be used for training and 20% for testing. The
+metrics root-mean-square error (RMSE), mean absolute
+error (MAE) and R2 score are used to train and evaluate the
+model. For evaluation, the ElasticNet regression technique
+is used.
+
+a). ElasticNet regression: Elastic net is a _ penalised
+regression model that takes into account both L1 and L2
+penalties in order to deliver the most optimal results. To
+improve statistical model regularisation, the approach
+combines the lasso and ridge regression techniques while
+taking into account their drawbacks. It retains the
+effectiveness of the ridge penalty as well as the feature
+selection quality of the lasso penalty. Figure 3 explains
+about .Workflow diagram of proposed method.
+
+Data Collection
+
+|
+
+Data preprocessing
+
+|
+
+Training & Testiong the model
+
+|
+
+Source code
+
+|
+
+DVC pipeline
+
+|
+
+GIT workflow
+
+|
+
+Mode! registory
+
+|
+
+Cioud deployment
+
+|
+
+Model retraing |
+
+Mode! monitoring
+
+Fig. 3.Workflow diagram
+
+B. Build pipeline through DVC:
+
+Create the pipeline by defining the stages that must be
+executed. The pipeline should then be run to achieve those
+stages. Create an environment with Tox, then test the entire
+model in it. PyTest additionally serves to automatically
+discover the tests that have been written, execute them, and
+report the results. DVC:Data Version Control is a free, open-
+source tool for managing experiments, automating the ML
+pipelines and managing data. DVC is designed to make ML
+models reproducible and shareable. It enables you to version
+your data and models and store them in the cloud. Also, it
+offers a way to switch between these versions.
+
+C. Deploy the pipeline into source repository:
+
+Set necessary jobs for the git workflow to create an
+automated pipeline. Push the source code to GitHub, and the
+activities will be triggered. The defined jobs will execute in
+the automated pipeline continuously, allowing us to
+accomplish continuous integration. Create a new job and
+include the necessary tokens in the source code for
+deploying our prediction model to the cloud through which
+we are able to achieve continuous delivery.
+
+CI is a method of software development whereby
+programmers regularly incorporate their code changes into a
+public code repository. An automated build and testing
+procedure is then used to verify each integration in order to
+detect and fix any errors as early as possible. By using CI in
+MLOps, teams can ensure that machine learning models are
+continuously tested and validated, and that any errors or
+problems are discovered and resolved as soon as possible.
+This decreases the possibility of human error, increases the
+quality and reliability of the models, and makes it possible
+for teams to create and use new models more quickly.
+Furthermore, CI enables teams to cooperate more efficiently
+by guaranteeing that code changes are integrated and tested
+in a consistent and automated manner.
+
+c). Continuous deployment:CD is a software development
+technique that entails delivering new features and
+improvements to production on a continuous basis using a
+number of automated tests and deployments. By the use of
+CD in MLOps, teams can ensure that machine learning
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+models are constantly updated and pushed to production,
+enhancing their accuracy and relevance over time. The
+danger of human mistake can also be decreased, the speed
+and effectiveness of the development processes can be
+increased, and the overall agility of the organisation can be
+increased with CD.
+
+D. Register the model into ML Flow:
+
+Set up an additional job in the automated pipeline of your
+current git workflow to register the model with ML Flow.
+After experimenting, ML Flow stores multiple versions of
+the model and keeps track of them. The best version of the
+model (based on evaluation metrics) will be forwarded to
+production. While other versions will be in the staging zone.
+If any parameters are changed or additional features are
+provided to the model in order to improve it, ML Flow will
+launch the git workflow and model will be retrained.
+Performance is also monitored to verify that the model does
+not suffer from concept drifting or data drifting.
+
+a). ML Flow.:ML flow is a free and open-source platform for
+managing end-to-end machine learning workflows. It allows
+users to log experiments, reproduce results, develop models,
+and deploy models to production, making it an extremely
+useful tool for data scientists and machine learning
+engineers. Teams can make their machine learning
+workflows more scalable, transparent, and reproducible by
+utilisingMLflow in MLOps.
+
+b). Concept Drifting: Concept drifting presents an enormous
+challenge for MLOps since it can cause machine learning
+models to perform poorly. When a model is trained on one
+dataset and subsequently deployed in an environment where
+the statistical features of the data have changed, the model
+may no longer be accurate or useful. Poor outcomes,
+decreased productivity, and even major errors or mistakes
+might emerge from this. It takes considerable consideration
+and planning to guarantee that machine learning models stay
+effective and accurate over time in order to retain the
+correctness of the trained model.
+
+a). Data Drifting: Data drifting in MLOps is a phenomenon
+in which the statistical features of the data used to train a
+machine learning model change over time, resulting in a
+decrease in model performance. This may happen for a
+number of reasons, including changes in user behavior,
+adjustments made to the way data is generated, or
+adjustments made to how the data is distributed. When data
+drift is identified, the machine learning model can be
+updated or retrained using fresh data.The pipeline still needs
+to conclude the data analysis phase manually by data
+scientists before launching a fresh iteration of the
+experiment. A manual technique is also used for the model
+analysis step.It is evident that suggested automating ml
+models using MLOps can surpass all other existing models
+in terms of accuracy when measured against one another.
+The proposed methodology is unique in that it can
+automatically track and retrain the models in production
+continuously[11]. Hence, reducing manual errors, detecting
+errors if any, fixing them as soon as they are identified
+which ensures reliability. Figure 4 & 5 shows about
+Response time graphical representation and Accuracy
+graphical representation of proposed method[ 12-14].
+
+Dataset Size vs Response Time
+
+10 -@- Line!
+—@ Line2
+_ 8
+So
+a
+Q
+2 6
+=
+ry
+3 4
+3
+&
+o—e—e—_ o_o 00 oo?
+0
+0 1 2 3 4 5
+Dataset Size (GB)
+Fig. 4.Response time graphical representation
+No. of datasets vs Accuracy
+100 WB Existing
+Model
+80 HB Proposed
+Model
+> 60
+£
+8
+< 40
+20
+0
+1-10
+
+11-20 21-30 31-40 41-50
+Number of datasets
+
+Fig. 5. Accuracy graphical representation
+
+V. CONCLUSION
+
+We discussed the shortcomings of existing models and the
+advantages of implementing an MLOps architecture to
+automate the pipeline for machine learning models. MLOps
+offers a complete process for creating a production-ready
+ML model. A machine learning pipeline will automatically
+deploy and retrain models. New pipeline implementations
+can be automatically tested and published by implementing
+a CI/CD system. Using this solution, you will be able to
+quickly adapt to changes in your data and_ business
+environment. You can gradually implement these tactics to
+accelerate the expansion of ML systems and production
+automation.
+
+REFERENCES:
+
+[1] Sahoo, S., Mishra, S., Panda, B., Bhoi, A. K., & Barsocchi, P. (2023).
+An Augmented Modulated Deep Learning Based Intelligent Predictive
+Model for Brain Tumor Detection Using GAN Ensemble. Sensors,
+23(15), 6930.
+
+[2] M.Sen, K. Sharma, S. Mishra, A. Alkhayyat and V. Sharma,
+"Designing a Smart and Intelligent Ecosystem for Autistic Children,"
+2023 4th International Conference on Intelligent Engineering and
+Management (ICIEM), London, United Kingdom, 2023, pp. 1-5, doi:
+10.1109/ICIEM59379.2023.10166057.
+
+[3] Ghosh, S., & Mishra, S. (2022, November). Intelligent Virtual
+Ambulance Model using Predictive Learning. In 2022 International
+
+Conference on Advancements in Smart, Secure and Intelligent
+Computing (ASSIC) (pp. 1-5). IEEE.
+
+[4] Ebeler S. (1999) “Flavor Chemistry — Thirty Years of Progress:
+chapter Linking flavour chemistry to sensory analysis of wine”. Kluwer
+Academic Publishers.
+
+[5] Sun, Danzer and Thiel. (1997) “Classification of wine samples by
+means of artificial neural networks and discrimination analytical
+methods”. Fresenius Journal of Analytical Chemistry.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+[6] Vlassides, Ferrier and Block. (2001) “Using historical data for
+bioprocess optimization: modeling wine characteristics using artificial
+neural networks and archived process information”. Biotechnology and
+Bioengineering.
+
+[7] Lucas Baier, NiklasKiihl, and Gerhard Satzger. 2019. How to Cope
+with Change? Preserving Validity of Predictive Services over Time. In
+Hawaii International Conference on System Sciences (HICSS-52),
+Grand Wailea, Maui, Hawaii, USA.
+
+[8] Son, L. H., Tripathy, H. K., Acharya, B. R., Kumar, R., & Chatterjee,
+J. M. (2019). Machine learning on big data: A developmental approach
+on societal applications. Big Data Processing Using Spark in Cloud,
+143-165. .
+
+[9] Saha, L., Tripathy, H. K., Nayak, S. R., Bhoi, A. K., & Barsocchi, P.
+(2021). Amalgamation of customer relationship management and data
+analytics in different business sectors—A systematic literature
+review. Sustainability, 13(9), 5279.
+
+[10] Venkatesh, B.; Khan, M.; Alabduallah, B.; Kiran, A.; Babu, J.C.;
+Bhargavi, B.; Alhayan, F. Design Optimization of Counter-Flow
+Double-Pipe Heat Exchanger Using Hybrid Optimization Algorithm.
+Processes 2023, 11, 1674. https://doi.org/10.3390/pr1 1061674.
+
+(11) Kiran, A.; Mathivanan, P.; Mahdal, M.; Sairam, K.; Chauhan, D.;
+Talasila, V. Enhancing Data Security in IoT Networks with
+Blockchain-Based Management and Adaptive Clustering Techniques.
+Mathematics 2023, 11, 2073. https://doi.org/10.3390/math 11092073.
+
+[12] Chinnasamy, P.; Albakri, A.; Khan, M.; Raja, A.A.; Kiran, A.; Babu,
+J.C. Smart Contract-Enabled Secure Sharing of Health Data for a
+Mobile Cloud-Based E-Health System. Appl. Sci. 2023, 13, 3970.
+http://dx.doi.org/10.3390/app 13063970
+
+[13] Chaudhury, P., & Tripathy, H. K. (2017). An empirical study on
+attribute selection of student — performance prediction
+model. International Journal of Learning Technology, 12(3), 241-252.
+
+[14] Tripathy, H. K., Tripathy, B. K., & Das, P. K. (2008). A knowledge
+based approach using fuzzy inference rules for vowel recognition. J.
+Convergence Inf. Technol., 3(1), 51-56.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 07:59:32 UTC from IEEE Xplore. Restrictions apply.

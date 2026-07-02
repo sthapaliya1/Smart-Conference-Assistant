@@ -1,0 +1,606 @@
+--- Page 1 ---
+2025 International Conference on New Power System Technology (PowerCon) | 979-8-3315-6552-7/25/$31.00 ©2025 IEEE | DOI: 10.1109/POWERCON66300.2025.11294537
+
+Defect Detection Method of Basin Insulator Based
+on Pulse Ultra-Wideband MIMO Radar Array
+
+Panlong Zhang
+Anhui Province Key Laboratory of
+Renewable Energy Utilization and
+Energy Saving
+Hefei University of Technology
+Hefei, China
+2560913027@qq.com
+
+Rui Cao
+Laboratory of Aperture Array and
+Space Application, Hefei
+No.38 Research Institute of CETC
+Hefei, China
+wxtcao@outlook.com
+
+Xianjun Qi
+Anhui Province Key Laboratory of
+Renewable Energy Utilization and
+Energy Saving
+Hefei University of Technology
+Hefei, China
+qxj_216@163.com
+
+Xiaohui Tao
+Laboratory of Aperture Array and
+Space Application, Hefei
+No.38 Research Institute of CETC
+Hefei, China
+taoxiaoh@qq.com
+
+Yan Zhang
+Laboratory of Aperture Array and
+Space Application, Hefei
+No.38 Research Institute of CETC
+Hefei, China
+fyzhangyan@sina.com
+
+Jingjing Zhang
+Anhui Province Key Laboratory of
+Renewable Energy Utilization and
+Energy Saving
+Hefei University of Technology
+Hefei, China
+
+Abstract—Defects of basin insulators seriously threaten
+power grid safety. Traditional detection technology has
+limitations such as insufficient penetration, complex operation
+and low efficiency. In contrast, microwave non-destructive
+testing technology has great potential due to its advantages of
+non-contact, high penetration and high resolution. Aiming at the
+demand for rapid and accurate detection of basin insulator
+defects, based on the Novelda X4 chip, a low-power, portable
+pulse ultra-wideband MIMO (Multiple-Input Multiple-Output)
+radar array system is designed in this paper. Ultra-wideband
+pulse technology and MIMO radar array technology are
+employed to significantly improves spatial resolution of
+microwave imaging. To find defects of a 252kV ventilated basin
+insulator, such as surface metal particles, internal bubbles and
+surface cracks, an experimental platform is built, and the
+imaging algorithms of DAS (Delay and Sum) and DMAS (Delay
+Multiply and Sum) are used to process echo data. The
+experimental results show that the pulse ultra-wideband MIMO
+radar method can effectively identify the above defects, verifying
+the feasibility of applying microwave non-destructive testing to
+basin insulator defect diagnosis, but the defect location accuracy
+and size quantification accuracy still need to be further improved.
+
+Keywords—Ultra-wideband MIMO radar, basin insulator,
+microwave nondestructive testing
+
+I. INTRODUCTION
+
+The numerous benefits of Gas Insulated Switchgear
+(GIS), including its small footprint, strong environmental
+adaptability, high reliability, flexible layout, diverse
+configurations, ease of installation and commissioning, and
+low maintenance requirements, have led to its widespread
+use in power utilities and associated facilities [1]. Basin
+insulators are a crucial part of GIS equipment because they
+support cables, provide electrical insulation, and isolate gas
+chambers. Their performance has a major influence on the
+stability, safety, and dependability of power transmission and
+transformation projects while they are in operation, and they
+are widely used in GIS systems [2]. However, faulty
+procedures, high test loads, wear, mechanical vibrations, or
+operational mistakes may introduce a number of problems,
+including as air gaps, microcracks, and metal particles on or
+within the insulators, during the manufacturing, testing,
+installation, and operation of basin insulators. Therefore, the
+safe and stable operation of GIS equipment and the entire
+power grid depends on the ability to quickly and precisely
+identify these flaws and evaluate their severity.
+
+XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE
+
+dragonzjj@126.com
+
+Rapid substation inspection is currently severely limited
+by the conventional detecting technology of basin insulators.
+Its low detection efficiency, poor operating comfort, and
+inadequate penetration ability make it challenging to satisfy
+the real needs: The pulse current approach has a high rate of
+misjudgment in complex electromagnetic environments and
+is readily constrained by electromagnetic compatibility;
+Despite the high sensitivity of the UHF technique, setting up
+a successful discharge calibration system is challenging; X-
+ray examination is costly to buy and maintain, necessitates
+large protective gear, and presents ionizing radiation dangers;
+Conventional ultrasonic nondestructive testing necessitates a
+very high level of professional quality from the testing staff
+and is sensitive to the specimen's surface roughness and
+material anisotropy [3-5]. Microwave non-destructive testing,
+on the other hand, is based on the analysis of electromagnetic
+properties and offers the benefits of great penetration, high
+spatial resolution, and non-contact. Without posing a
+radiation risk, its sensitivity in quantitatively detecting
+surface metal contamination, deep air gap flaws, and cracks
+can reach the micron level. Imaging algorithms allow for the
+straightforward presentation of the detection results.
+
+In this study, a pulse ultra-wideband MIMO radar array
+system for basin insulator defect detection—a type of
+microwave non-destructive testing—is designed and
+implemented based on the Novelda X4 radar processor. The
+method makes use of ultra-wideband pulses' broadband
+properties to allow them to pass through non-metallic
+materials. Simultaneously, multi-channel signal synthesis is
+used in conjunction with MIMO virtual array technology [6-
+8] to increase the spatial aperture. This helps to improve the
+spatial resolution under constrained hardware size in order to
+meet the accuracy requirements of microscopic defect
+detection. The pulse ultra-wideband MIMO radar array has
+the advantages of portability and low power consumption as
+compared to conventional detection equipment. It offers a
+viable portable solution for the insulation state assessment of
+basin insulators and is appropriate for mobile detection
+scenarios in intricate industrial settings like substations.
+
+II. SYSTEM DESIGN AND METHODSC
+
+A. Radar System Design
+
+1) Radar module: Up to nine radar modules can operate
+simultaneously with this system. A XeThruX4 single-chip
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+ultra-wideband radar transceiver with high-pass filters to
+lessen out-of-band interference and amplifiers added to the
+transmit and receive signal channels to increase sensitivity
+make up each module. The transmitting waveform has an
+adjustable center frequency and resembles a Gaussian
+modulated sine wave. The central frequency of the X4 chip
+chosen for this work is 7.29 GHz. TABLE I. lists its primary
+performance metrics. As illustrated in Fig. 1., each radar
+module is enclosed in a 3D printed conductive box
+composed of conductive graphene wire and coated with
+conductive paint to improve shielding.
+
+Fig. 1. A single radar module, 3D printed shell sprayed with conductive
+paint to improve shielding capabilities
+
+TABLE I. MAIN PERFORMANCE PARAMETERS OF X4 RADAR CHIP
+Parameter name index
+Operating voltage 3V
+Center frequency 7.29GHz/8.748GHz
+Sampling rate 23.328GS/s
+Sampling frequency 17GHz
+Sampling points 1536
+Maximum detection distance 9.9m
+
+2) Radar array: A 3D printed array of radar modules,
+boxes, and antennas is placed in place. There are nine single
+radars in the rectangular array. Cascade is used to control the
+radars. The synchronization clock for the other radars is
+provided by a host radar. As seen in Fig. 2, they are grouped
+in a grid to create a 9-transmit and 9-receive MIMO radar
+array. The MIMO radar system employs multiple receive
+antennas to pick up scene echoes and multiple transmit
+antennas to send mutually orthogonal broadband signals. A
+transmitting and receiving co-located antenna in the middle
+of the transmitting and receiving antennas can record a radar
+echo that is about equal to the radar echo recorded by each
+pair of transmitting and receiving antennas. As a result, a
+virtual aperture antenna array made up of PxQ virtual
+transceiver antennas can be created from a MIMO antenna
+array made up of P transmitting and Q receiving antennas. A
+virtual aperture antenna array made up of 9x9=8 virtual
+transceiver antennas can be created for the 9-transmit and 9-
+receive MIMO radar array described in this article.
+
+Fig. 2. Pulse Ultra-Wideband MIMO Radar Array
+
+B. Imaging Principles and Imaging Algorithms
+
+The target to be measured is imaged in the imaging
+region by the radar. The imaging result of the target is
+obtained by first obtaining the target echo signal reflected
+from the imaging area, then extracting from the echo signal
+the phase amplitude information related to the target to be
+measured, and finally processing this information through
+coherent and incoherent imaging algorithms.
+
+This study chooses a coherent imaging approach for
+basin insulator defect identification that is quite easy to
+understand and intuitive, incorporating the DMAS and DAS
+algorithms. The simplest beamforming algorithm is DAS. Its
+main concept is to use time delay to correct for the
+propagation time difference of the received signals of various
+array members. This aligns and superimposes the signals in
+the desired direction, improving the target signal and
+reducing noise. The expression for its algorithm is:
+
+N
+Ypas = yx, (1)
+i=l
+
+Where N is the number of receiving channels, x, is the
+delayed echo signal received by the i receiving channel, and
+Yas 1S the output signal of DAS beamforming.
+
+DMAS is an improved algorithm of DAS. It introduces
+the multiplication operation between signals after delay
+compensation, uses signal correlation to enhance target
+information, and suppresses non-correlated noise. Its core
+idea is that the target signal has strong correlation between
+different array elements, while the noise is usually non-
+correlated, and the multiplication operation can amplify the
+signal correlation characteristics. If the number of receiving
+channels is NV , the number of multiplications required is the
+number of all possible signal pair combinations, that is:
+
+N(N-1)
+2
+
+Finally, the signal expression after DMAS beamforming
+is:
+
+C(N,2) = (2)
+
+N=1 _N
+pas = x-x, (3)
+
+i=l j=i+l
+
+Where Ypyj4s 1S the output signal of DMAS beamforming.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+Fig. 3 shows a flowchart of the imaging algorithm
+utilized in this paper. The DMAS algorithm flowchart is on
+the right branch, and the DAS algorithm flowchart is on the
+left. Where s, is the echo data received by the n receiving
+
+channel, and x, is the delayed echo signal received by the n
+
+receiving channel. Because the physical magnitude and
+original phase relationship of the signals would change as a
+result of the multiplication operation between channels, the
+DMAS algorithm must conduct unit and sign correction after
+the multiplication operation. In order to achieve this, a
+corrective operation must be carried out, which involves both
+restoring the phase information using the sign function and
+restoring the signal amplitude to its initial physical level.
+This procedure increases the coherent signal strength of the
+defect target while guaranteeing that the imaging results
+follow the physical laws of electromagnetic scattering.
+When it comes to clutter reduction, DMAS offers a number
+of advantages over the DAS algorithm. In practical
+applications, however, algorithm selection must fully take
+into account imaging quality requirements and available
+computing resources, as this results in a significant increase
+in computational complexity and resource consumption,
+which significantly lengthens the algorithm's running time.
+
+x |] [sx | [5 ]-Ls,
+Vv y Vv Vv
+LDelay | x, | x | | X, | ~| x,
+- 5 E
+t
+DAS |; DMAS
+|
+2.Sum Across | 2.Multiply Unique Pairs
+Receive Channels (S) | of Receive Channels
+|
+|
+v | 3.Correct Unit and Sign Unit and Sign
+Ypas | After Multiplication Adgustment
+|
+| 4.Sum Across Multiplie
+| Receive Pairs >
+J
+v
+Ypmas
+
+Fig. 3. DAS and DMAS imaging algorithm flow chart
+
+II. EXPERIMENT
+
+In this research, three types of fake defects—metal
+particles, bubbles, and cracks—are prefabricated on the
+surface of ventilated basin insulators, which are used as the
+detecting object. DAS and DMAS algorithms are employed
+for imaging, while pulse ultra-wideband MIMO radar is used
+for detection. The outcomes demonstrate that this approach
+may successfully identify flaws and confirm its viability.
+
+A. Construction of Basin Insulator Defect Detection
+Platform
+
+To accomplish the non-destructive detection of basin
+insulator flaws, this study uses a vented basin insulator with
+a voltage level of 252kV, a diameter of 450mm, and a
+thickness of 120mm as the research object. Assuming faults
+exist, a model for detecting defects in basin insulators is
+created. To collect defect data, an experimental platform was
+built, as shown in Fig. 4Fig. 4. The basin insulator, which
+has typical purposefully made defects preset on it for
+detection, was in front of the pulse ultra-wideband MIMO
+radar. The SPI communication protocol is utilized to send the
+
+radar's acquired echo data to the host computer for
+processing, and the DAS and DMAS algorithms are used for
+imaging, respectively. The type of flaw in the basin insulator
+is then identified and determined by analyzing the imaging
+results.
+
+Pulsed UWB MIMO radar Upper computer
+
+SPI
+
+N
+~
+
+poe
+
+Fig. 4. Defect detection model for basin insulators
+
+B. Detection Test of Simulated Surface Metal Defect
+
+First, the surface of the basin insulator was subjected to a
+simulated metal particle defect detection test. To replicate the
+surface metal particle defect, a transparent tape was used to
+secure a metal sheet measuring 11 mm in length and 2 mm in
+breadth. The center insert and the outer metal flange of the
+basin insulator are covered with absorbing materials to lessen
+their interference during the test, and the basin insulator is
+placed in a darkroom environment constructed with
+absorbing materials to lessen the interference of outside
+factors, as illustrated in Fig. 5. The DAS and DMAS
+algorithms were used to image the experimental data, and the
+ultra-wideband MIMO radar was positioned 220 mm from
+the basin insulator for detection. Fig. 6 displays the outcomes
+of the experiment.
+
+Fig. 5. Simulated surface metal defect in basin insulator
+
+D,
+
+DMAS
+
+50
+
+AS
+ae |
+“
+10
+8
+4
+0 ©650~—100—«180
+
+50
+60
+100
+160
+150-100 50
+
+yfit/mm
+yiti/mm
+
+150-100 50
+
+100150
+
+x4iti/mm x4ii/mm
+
+(a) DAS imaging algorithm results (b) DMAS imaging algorithm results
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+Fig. 6. Imaging results of metal defects on the surface of basin insulators
+
+The imaging data make it easy to see the metal particles
+on the basin insulator. Among these, the DMAS algorithm
+has clear imaging targets and virtually no artifacts, but it
+takes dozens of times as long as the DAS algorithm. In
+contrast, the DAS algorithm can detect metal particles, but
+there are more interferences surrounding the target and
+artifacts.
+
+C. Detection Test of Simulated Internal Bubble Defect in
+Basin Insulator
+
+An internal fault, the bubble defect of the basin insulator
+is primarily caused by gas mixing as a result of careless or
+flawed manufacturing procedures. This study uses a
+mechanical processing method to drill four cylindrical holes
+on the side wall of the ventilated basin insulator, each
+measuring 4 mm in diameter and 6 mm in depth. This is
+done to simulate internal bubble defects, which are difficult
+to fully replicate in a laboratory setting. As illustrated in Fig.
+7, the entire experimental sample was then put in a darkroom
+constructed with absorbing materials after the insulator
+center insert and the outer metal flange had been wrapped
+with absorbing materials. The ultra-wideband MIMO radar
+was positioned 220 mm from the basin insulator to gather
+data during the detection, and the experimental data was
+image processed using the DAS and DMAS algorithms. Fig.
+8 displays the final imaging results.
+
+Fig. 7. Simulating bubble defects in basin insulators
+
+DMAS
+
+2
+2
+18
+16
+4
+2
+10
+“ 8
+6
+- 4
+2
+“150-100-500 50 100180
+
+xfili/mm
+
+150
+100
+
+DAS
+0-100 50 50 100180
+
+150
+
+yfti/mm
+yiti/mm
+
+1
+
+xfiti/mm
+
+(a) DAS imaging algorithm results (b) DMAS imaging algorithm results
+
+Fig. 8. Imaging results of internal bubble defects on basin insulators
+
+Although only two defect locations can be differentiated,
+the imaging findings can detect the bubble defect. The
+following factors are to blame for this: The four tiny holes
+that simulate bubbles are not at the same distance because of
+the arc in the basin insulator body, but the bubbles
+themselves are close together. The four initially isolated
+bubble faults in the imaging data cannot be successfully
+
+distinguished due to the combined influence of these two
+causes. There are certain artifacts in both the DMAS and
+DAS imaging techniques. Although the DMAS imaging
+findings are more lucid, the positioning accuracy still has to
+be increased and there are issues with accurately identifying
+the quantity of flaws.
+
+D. Detection Test of Simulated Crack Defect in Basin
+Insulator
+
+This study created artificial linear cracks on the outer
+surface of basin insulators using the mechanical scratching
+approach to mimic their surface crack flaws. The crack
+measured 20 mm in length, | mm in width, and 2 mm in
+depth. To reduce electromagnetic scattering in non-target
+areas, absorbing materials are then fully applied to the metal
+flange interface and the insulator center insert. The ultra-
+wideband MIMO radar probe was tested 220 mm from the
+sample surface while the experimental sample was in an
+anechoic chamber, as illustrated in Fig. 9. The background
+subtraction approach is used to preprocess the data in order
+to highlight the defect signal because of the slight variation
+in the relative dielectric constant between the insulator body
+and air. Prior to the pre-crack, the background information is
+gathered. The DAS and DMAS algorithms, respectively,
+were used to image the data following background
+subtraction. Fig. 10 displays the results of the crack detection.
+
+Fig. 9. Simulating bubble defects in basin insulators
+
+Ea |
+14
+2
+10
+8
+6
+4
+2
+150 100-500 50 100-150
+
+xfili/mm
+
+yiti/mm
+ySli/mm
+
+(a) DAS imaging algorithm results (b) DMAS imaging algorithm results
+
+Fig. 10. Imaging results of surface crack defects on basin insulators
+
+The imaging results demonstrate the ability to distinguish
+fracture faults. The DMAS method is clearer, but the DAS
+algorithm has more artifacts surrounding it. Nevertheless, it
+is impossible to identify the size of the trap precisely, and
+detection accuracy needs to be increased even further.
+
+IV.CONCLUSION
+
+A pulse ultra-wideband MIMO radar array based on the
+Novelda X4 radar chip is developed for typical defect
+detection of ventilated basin insulators in this paper. The
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+collected data was processed by DAS and DMAS algorithms
+for imaging. The experimental results show that this method
+can clearly identify three types of simulated defects: surface
+metal particles, cracks and internal bubbles, and verify the
+feasibility of microwave nondestructive testing technology in
+the diagnosis of basin insulator defects. However, there is
+still room for improvement in defect location accuracy and
+size quantification accuracy.
+
+[1]
+
+REFERENCES
+
+WEN W, SHIY, LIM, etal. Effect of the surface charge on the
+flashover voltage for GIS basin insulator under switching impulse
+voltage[C]//Proceedings of IEEE Confer- ence on Electrical
+Insulation and Dielectric Phenomenon . Fort Worth : IEEE,
+2017 : 798-801.
+
+W. Wang et al., "Tomography Technology of GIS Basin Insulator
+Based on Laser Ultrasonic," 2022 IEEE 6th Advanced Information
+Technology, Electronic and Automation Control Conference
+(IAEAC ), Beijing, China, 2022, pp. 727-730.
+
+TIAN F, HAO Y, ZOU Z,etal. An ultrasonic pulse-echo method to
+
+detect internal defects in epoxy composite insulation[J]. Energies,
+2019, 12(24): 480
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+
+X. Wang et al., "Non-destructive Testing of Internal Defects in
+composite post insulators Using Microwave Technique," 2021
+International Conference on Sensing, Measurement & Data Analytics
+in the era of Artificial Intelligence
+(ICSMD),Nanjing,China,2021,pp.1-5.
+
+P. Yunging, T. Shujun, J. Shengchao, L. Tailin, W. Feifeng and W.
+Bin, "Study on the nondestructive detection method of composite
+insulator internal defect based on microwave reflection," 2023 IEEE
+6th International Electrical and Energy Conference (CIEEC), Hefei,
+China, 2023, pp. 3050-3055.
+
+N. K. Sichani, M. Alaee-Kerahroodi, E. Raei, B. S. M. R., E.
+Mehrshahi and S. A. Ghorashi, "MIMO Virtual Array Design for
+mmWave 4D-Imaging Radar Sensors," 2023 31st European Signal
+Processing Conference (EUSIPCO), Helsinki, Finland, 2023, pp.
+1569-1573.
+
+H. Yamada, T. Kato and H. Mori, "2D Virtual Array Techniques for
+MIMO Radar," 2022 19th European Radar Conference (EuRAD),
+Milan, Italy, 2022, pp. 381-384.
+
+A. Di Serio et al., "Flexible Testbed at 300 GHz for Performance
+Assessment of 1-D and 2-D Antenna Arrays for MIMO Radar
+Applications," in IEEE Transactions on Microwave Theory and
+Techniques, vol. 72, no. 1, pp. 435-445.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:18 UTC from IEEE Xplore. Restrictions apply.

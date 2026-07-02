@@ -1,0 +1,926 @@
+--- Page 1 ---
+ICIIBMS 2018, Track 2: Artificial Intelligent, Robotics, and Human-Computer Interaction, Bangkok, Thailand
+
+The Design of Diabetic Retinopathy Classifier Based
+on Parameter Optimization SVM
+
+Jiangxue Han
+
+School of Electrical and Electronics Engineering
+Shanghai institute of Technology
+Shanghai, China
+790221338@qq.com
+
+Cuixia Dai
+
+School of Sciences
+Shanghai institute of Technology
+Shanghai, China
+470334969@qq.com
+
+Abstract—Diabetic retinopathy is a kind of disease which can
+seriously damage eyesight. Early diagnosis and regular treatment
+can effectively reduce visual deterioration. Artificial judgment of
+fundus images is time-consuming and easy to misdiagnose.
+Machine learning is an algorithm which automatically analyzes
+rules from data and uses rules to predict unknown data. Support
+Vector Machine (SVM) is one of the most important methods of
+machine learning. SVM is a classifier with learning ability. It is
+broadly applied to image recognition and image processing.
+Based on machine learning, a parametric optimized SVM
+classifier for diabetic retinopathy is proposed. Firstly, the
+classifier uses PCA and KPCA method to extract the prominent
+features of the image without artificial recognizing the features of
+the image, eliminates the specific feature extraction method,
+reduces the algorithm complexity, increases the generalization
+ability of the algorithm, and greatly improves the image
+processing speed. Secondly, grid search and genetic algorithm are
+used to optimize the parameters, avoid the problem of slow
+operation speed and low classification accuracy due to the large
+amount of data or the unsuitable selection of kernel parameters.
+Finally, a combinatorial optimization algorithm of KPCA and
+grid search is created. Meanwhile, the designed experiments
+verify that this combination optimization algorithm can make the
+classifier achieve the best classification state. The experimental
+results show that the classification accuracy of this combinatorial
+optimization algorithm reaches 98.33%, which can realize the
+automatic classification of diabetic retinopathy more accurately
+and rapidly.
+
+Keywords—Support Vector Machine; parameter optimization;
+Kernel Principal Component Analysis; grid search; Genetic
+Algorithm; classification accuracy
+
+I. INTRODUCTION
+
+In recent years, the prevalence of diabetes is high, while
+diabetic retinopathy (DR) is one of the most common vascular
+
+978-1-5386-7516-8/18/$31.00 ©2018 IEEE
+
+Wenping Jiang”
+
+School of Electrical and Electronics Engineering
+Shanghai institute of Technology
+Shanghai, China
+29850104@qq.com
+
+Hongyan Ma
+
+Beijing Electric Power Hospital
+STATE GRID Corporation of China
+Beijing, China
+
+complications of diabetes. Diabetic retinopathy may cause
+severe ocular vascular injury, and even blindness. Therefore,
+diabetic retinopathy is a difficult problem that cannot be
+neglected in ophthalmology clinical research in the world.
+Internationally, the researchers divided the diabetic retinopathy
+into two stages: non-proliferative diabetic retinopathy (NPDR)
+and proliferative diabetic retinopathy (PDR) [1]. In general,
+NPDR patients accounted for 80% of the total number of DR
+patients, and the non-proliferative diabetic retinopathy can be
+further divided into: mild, moderate, and severe. The results
+show that early diagnosis and regular treatment of DR patients
+can effectively prevent further deterioration of vision. At
+present, in the clinical field, DR diagnosis is mainly performed
+by experienced doctors, which determines the patient's disease
+stage and treatment plan by means of artificially interpreting
+the fundus images. However, with the exponential growth of
+the number of patients, clinicians have huge workload and
+different medical experience. The artificial interpretation
+method is far from satisfying the demands. Therefore, an
+accurate and rapid method is urgently needed to assist the
+diagnosis of diabetic retinopathy for ophthalmologists.
+
+In artificial intelligence research, an algorithm or model can
+be designed to implement data-based machine learning. In
+other words, the intrinsic relationship of existing data can be
+found via learning from known data and the known data is
+predicted and judged. Next, the designed algorithm or model
+can be generalized to a wider range of applications. Support
+Vector Machine (SVM) is one of the most important methods
+of machine learning. SVM is based on the main idea that a
+classification hyperplane as the decision surface is establishesd
+to maximize the isolation edge between positive and negative
+cases. SVM is actually a classifier with learning ability. SVM
+algorithm was originally designed for two-class classification
+problems. However, with the improvement of problem
+
+IEEE
+
+52
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:19 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+ICIIBMS 2018, Track 2: Artificial Intelligent, Robotics, and Human-Computer Interaction, Bangkok, Thailand
+
+complexity and the diversification of classification, a suitable
+multi-class classifier began to be constructed by scholars. SVM
+is characterized by its versatility, robustness and simplicity of
+computation. At the same time, even in the case of a limited
+number of samples, SVM can obtain better classification
+results.
+
+Recently, SVM has been widely applied in medical image
+processing. E.V. Carrera et al. [2] proposed a method of
+automatic detection of diabetic retinopathy based on SVM.
+Compared with the decision tree method, the detection of
+diabetic retinopathy and the diagnosis of NPDR lesion type
+were realized better. E.S. Barriga et al. [3] introduced a method
+of amplitude modulation-frequency modulation to extract
+image features. A SVM classifier which classifies the retinal
+images into normal and abnormal was built subsequently. R.
+Sahebrao et al. [4] proposed that features of images can be
+extracted through the adoption of the threshold processing,
+morphological operation, boundary sketch and other methods.
+Then, the detection of diabetic retinopathy was realized by
+SVM. J. Lachure et al. [5] also introduced morphological
+operation and K-Nearest Neighbor method. Compared with K-
+Nearest Neighbor method, SVM method gave better
+performance on detection of diabetic retinopathy type. Several
+preprocessing techniques were used to optimize the
+performance of the SVM automatic detection system [2-5].
+Although these preprocessing techniques improve the
+classification accuracy, the preprocessing techniques of the
+feature extraction are complex. Meanwhile, the ability of
+identifying medical images is necessary, and this ability means
+that corresponding feature extraction method can be found
+according to the analysis of known image features. The
+complexity of algorithm is increased and the classification
+speed is greatly reduced by the corresponding feature
+extraction method.
+
+In order to reduce the number of sample attributes
+automatically, several data dimensionality reduction methods
+have been proposed. S. Yin et al. [6] proposed the principal
+component analysis (PCA) method which was used for the
+multi-fault classification. The combination of principal
+component analysis and SVM is proposed by M. Lopez et al.
+[7], which was used to realize the diagnosis of Alzheimer’ s
+disease. D. Sarwinda et al. [8] introduced a new Local Binary
+Pattern method which was used to extract features. Then, the
+method, which combines kernel principal component analysis
+(KPCA) with SVM, was used to detect diabetic retinopathy.
+PCA was used to process the high dimensional data and speed
+up the extraction of the important information from the data [6-
+8]. In addition, many researchers continue to explore the
+automatic detection system of diabetic retinopathy, in an
+attempt to construct a more objective, accurate and rapid
+classifier to diagnose the type of diabetic retinopathy from
+small sample data.
+
+In this paper, we propose a parameter-optimized detection
+system for diabetic retinopathy. Firstly, several image
+preprocessing techniques including size adjustment, grayscale
+conversion and contrast adjustment are used. Secondly, KPCA
+is used to simplify the input of SVM model, reduce the
+preprocessing complexity, speed up the processing and
+improve the generalization ability of the model. Finally, the
+
+grid search and genetic algorithm are used to optimize the
+SVM model while the two methods are compared to improve
+the classification accuracy and stability of the model.
+
+Il.
+
+The design framework of diabetic retinopathy classifier is
+shown in Fig. 1. The whole block diagram is mainly divided
+into two modules: image preprocessing and classifier design.
+First, the original image data is preprocessed. After the model
+is trained by the preprocessed data, the images is predicted and
+classified via the trained model.
+
+Raw Image Data
+
+PARAMETER OPTIMIZED S VM ALGORITHM
+
+Image
+
+preprocessing
+
+Classifier Design
+Fig.1. Design framework of diabetic retinopathy classifier
+
+A. Image Preprocessing
+
+Image preprocessing is an important part of image
+processing. Before the classification of the image data, the
+image needs to be preprocessed properly. Combined with
+design requirements of the classifier, the preprocessing is
+designed to standardize the image size and highlight the
+outstanding features of the image for post-classification
+processing.
+
+Fig. 2 describes the preprocessing flow diagram which
+consists of three main steps as follows:
+
+e Size adjustment: In order to avoid the processing
+error caused by different image size and _ the
+computational complexity caused by large image size,
+it is necessary to adjust the color image to a consistent
+and small size.
+
+e Grayscale conversion: After the color image is
+converted into gray image, the remarkable
+characteristics of images are found easily. Gradient is
+the key factor of image feature recognization. Color
+does not contain obvious information, while gray image
+can be displayed and extracted gradient information
+well.
+
+e Contrast and brightness adjustment: The contrast
+and brightness need to be adjusted to enlarge the
+difference between features in the image, which are
+beneficial for later algorithm to recognize the
+difference and reduce the recognition error.
+
+IEEE
+
+53
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:19 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+ICIIBMS 2018, Track 2: Artificial Intelligent, Robotics, and Human-Computer Interaction, Bangkok, Thailand
+
+adjustment
+
+Save Image Data
+
+Fig.2. Flow diagram of image preprocessing
+
+B. Design of Diabetic Retinopathy Classifier
+
+The procedure flow diagram of diabetic retinopathy
+classifier based on SVM algorithm is shown in Fig. 3. The
+classification model is described as: Firstly, the training set and
+test set are selected from the image preprocessing data. These
+sets are reduced dimensionality uniformly, all data are
+normalized into the uniform range. Secondly, the training
+model is established by combining the training set with the
+SVM algorithm. Finally, the image of test set is predicted and
+classified via the trained model. After the predicted results are
+compared with the actual results, the classification accuracy is
+recorded and the forecast results are displayed.
+
+Select Training Sets
+and Test Sets
+
+Dimensionality
+Reduction
+
+Data normalization
+
+Establish Training Model
+with Training Set
+
+Predict test set with trained model
+
+Record Classification Accuracy
+
+and Display Forecast Results
+
+Fig.3. Flow diagram of classifier
+e Dimensionality reduction
+
+Dimensionality reduction refers to the transformation of
+high-dimensional data into low-dimensional data. Computers
+need to maintain high-speed operation during image data
+processing, so when there is no processing of dimensionality
+reduction, huge image data may result in heavy computer load
+and slow operation. Meanwhile, all the image information are
+taken into account in the calculation, which lead to repetitive
+computation and waste of computer resources. Therefore,
+dimensionality reduction, which is crucial in large-capacity
+image processing, can be achieved by principal component
+
+analysis, partial least nonlinear
+
+projection pursuit.
+
+squares, mapping and
+
+PCA is a statistical transformation method, which replaces
+many indexes with fewer comprehensive indices, thus reducing
+the dimensions of dataset in the condition of lossless or less
+loss. KPCA maps the input space to a higher-dimensional
+space through nonlinear functions, so data processing in this
+feature space is greatly simplified.
+
+e Data normalization
+
+In order to avoid the problem that some features in the
+larger range of values overwhelm the features in the smaller
+range, data normalization can normalize the data to a certain
+interval. There are many methods of data normalization,
+including Min-Max normalization and Zero mean
+normalization. The Min-Max normalization means that the
+maximum value is normalized to 1, the minimum is normalized
+to -1, or the maximum value is normalized to 1, the minimum
+is normalized to 0. This method is applicable to the original
+data which are distributed in a limited range. The zero mean
+normalization method, which is generally to normalize the
+mean to 0 and the variance to 1, is suitable for the situation
+where the data distribution has no obvious boundary.
+
+In this paper, the training set eigenvector of the
+dimensionality reduction process can be limited to [—1, 1] by
+the Min-Max normalization. The Min-Max normalization is
+mapped as follows:
+
+7%, min
+
+fix >V= (Snax Sanin + Sin (1)
+
+max min
+
+Where X is the original data, y is the transformed data,
+
+max 18 the maximum value in each dimension, X,..
+
+n
+
+minimum value in each dimension, g,,,, 1s the set maximum
+
+value, Z,,;, 18 the set minimum value.
+
+e Parameter optimization
+
+Various parameters inevitably appear in the program of
+image processing. The selection of parameters affects the
+operation results of the program. Therefore, some methods are
+adopted to optimize the adjustable parameters.
+
+Before establishing the SVM training model, the original
+high-dimensional data are reduced to a relatively low
+dimensionality (W) by KPCA, which facilitates the
+establishment of later training model. If the value of W is too
+large to reduce the principal component, the training model
+considers the repetitive characteristics, which leads to the
+increase of the computational complexity. If the value of W is
+too small, the principal component is too small to represent all
+features, which leads to higher training error. Therefore, the
+choice of W is very important and the appropriate W can
+simplify the training model.
+
+The steps for optimizing the W parameter are as follows:
+
+Step1: Image data and initial parameter values are input.
+The initial parameters include dimensionality reduction value,
+
+IEEE
+
+54
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:19 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+ICIIBMS 2018, Track 2: Artificial Intelligent, Robotics, and Human-Computer Interaction, Bangkok, Thailand
+
+maximum classification accuracy, classification accuracy and
+optimal dimensionality reduction value.
+
+Step2: According to the dimensionality of the original
+data, the measuring range of W is set, and the circulating
+optimization of W is carried out. In the process of circular
+training, if the classification accuracy after training is greater
+than the maximum classification accuracy, the value of the
+maximum classification accuracy is replaced by _ this
+classification accuracy, and the value of the optimal
+dimensionality reduction is replaced by the dimensionality
+reduction value corresponding to this classification accuracy.
+
+Step3: Circulating optimization of W is finished. The
+maximum classification accuracy and optimal dimensionality
+reduction value are recorded.
+
+During the establishment of SVM training model, sample
+linearity inseparability may occur, even after high dimensional
+space mapping. So it is necessary to set some SVM parameters
+artificially. These SVM parameters will directly affect the
+training model.
+
+The main parameters of SVM include two parameters:
+penalty coefficient (C) and kernel parameter (g). Penalty
+coefficient reflects the control of the model over the sample
+data. Too small value of C will leads to the small penalty for
+exceeding the sample data, the large training error and the
+worse model generalization ability. When the new data is
+predicted with a trained model, the error rate is high and the
+"under learning" state is formed. If the value of C is too large,
+the training accuracy will be relatively improved. However, the
+model has insufficient cognition of new data due to the
+dependence on training samples, which increases the error rate
+and leads to the "over-learning" state. Therefore, it is essential
+to find a suitable penalty coefficient for the current sample data
+so that the training model can find a balance between the
+complexity of sample data and the training error to ensure the
+extensive application ability of this training model.
+
+The kernel parameter indicates the complexity of the
+sample in the data space. The types of nuclear functions are
+varied, the kernel parameters of different kernel function are
+different. After the type and parameter value of kernel function
+are selected, the complexity of the optimal classification plane
+based on sample data is determined. So the appropriate g can
+simultaneously reduce the complexity and ensure the accuracy
+of classification. Overall, the selections of C and g have
+important influence on the accuracy of training. These
+parameters can be optimized by grid search or genetic
+algorithm.
+
+Grid search is a method of multi-layer cyclic optimization.
+This method tries various possible combination values of C and
+g, and then adopts cross validation to find the most accurate
+parameters. The original data is divided into two parts by cross-
+validation (CV) according to some rules, one as a training set,
+the other as a validation set. After the classifier is trained with
+the training set, the validation set is used to test the trained
+model. The classification accuracy, which is called the
+accuracy in the sense of CV, is used as the performance index
+of the evaluation classifier.
+
+Universally, there are three CV methods: Hold-Out Method,
+K-fold Cross Validation (K-CV), Leave-One-Out Cross
+Validation (LOO-CV). Hold-Out Method is a method of
+randomly dividing raw data into two parts, one part as a
+training set, the other part as a validation set, and the final
+classification accuracy as the evaluation index. This method is
+simple to handle, but it has less persuasive power because of its
+random selection of training sets. After the original data is
+divided into K groups by K-CV, each subset of data is
+validated separately. And the remaining K-1 subsets of data are
+used as training set to gain the K models. The average
+classification accuracy of the final validation set of the K
+models is recorded as an evaluation index. K-CV can
+effectively avoid the formation of "over-learning" or "under-
+learning" state, and the results are persuasive. LOO-CV is
+consistent with the K-CV, except that the number of models is
+equal to the number of original data samples. The advantages
+of this method are that all samples in the set are used for
+training models and there are no random factors. The result is
+completely reliable, but the training speed is extremely slow
+because of the high computation costs and large number of
+samples. Therefore, considering the factors of accuracy and
+operation speed, K-CV combined with grid search is the most
+appropriate method to parameter optimization.
+
+The heuristic algorithm can find the global optimal solution
+without traversing all the parameter points in the grid. In
+heuristic algorithm, genetic algorithm is a parameter
+optimization method. The accuracy in the sense of CV is taken
+as the fitness function value, and the genetic algorithm is used
+to optimize the parameters [9]. This method has strong
+robustness and high reliability. An algorithm flowchart for
+optimizing SVM parameters using genetic algorithms is shown
+in Fig. 4.
+
+The steps for optimizing parameters with genetic algorithm
+are as follows:
+
+Step1: The parameters are initialized: the maximum
+number of iterations is 200, the number of populations is 20,
+and the crossover probability is 0.9.
+
+Step2: Fitness function is decided,
+population is generated.
+
+Step3: After the SVM model is obtained by the training
+set that is trained according to the initial population, the model
+is applied to exercise the test set.
+
+Step4: The next generation population, which is the
+parameter, can be obtain by select, cross, and mutate based on
+the criteria of fitness.
+
+Step5: The SVM model is trained via the obtained
+parameters, and the fitness is calculated. If the best fitness is
+achieved or the maximum of iterations is reached, the
+optimization process finishes. Otherwise, return Step4.
+
+and the initial
+
+IEEE
+
+55
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:19 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+ICIIBMS 2018, Track 2: Artificial Intelligent, Robotics, and Human-Computer Interaction, Bangkok, Thailand
+
+Termination
+condition
+No
+
+select
+cross
+variation
+
+Determine fitness function
+(classification accuracy)
+
+Generate initial
+population
+Calculation of
+fitness function
+Set standards of
+Fitness
+
+Fig.4. Flowchart of Optimization Parameters Based on Genetic Algorithm
+
+Determine
+the optimal
+solution
+
+Output optimal
+solution
+
+Il]. EXPERIMENTAL DESIGNS
+
+A. Experimental Data
+
+The DR diagnosis [10] of computer is facilitated by the
+messidor database that was published internationally, and this
+test selects 120 eye fundus photographs of the Messidor
+database as a screening sample. The original resolution of each
+picture is: 2240 x 1488. These pictures contain four types:
+normal, mild NPDR, moderate NPDR, and severe NPDR. Each
+type has 30 pictures, with the first 15 pictures of each type as
+the training set, and the last 15 pictures as the test set. Overall,
+the training set of sample has 60 pictures, and the test set has
+60 pictures.
+
+B. Experimental Platform
+
+The computer employed has an Inter Core i3 processor at
+2.4GHz with 6GB of RAM memory. Based on Windows 10
+laptop, LIBSVM toolbox and Matlab R2010a simulation tool,
+an automatic diabetic retinopathy screening system with high
+accuracy and speed is established by the optimized SVM
+classifier to test the image library of diabetic retinopathy.
+
+C. Experimental Procedure
+
+Firstly, the original image data is preprocessed. The
+resolution of images is adjusted to accommodate regions with
+different aspect ratio by non-equal scaling of images. Therefore,
+the display of image information is not affected by non-equal
+scaling. In order to get the appropriate scaling effect, the
+original 120 color images with the resolution of 2240 x 1488
+are processed into gray images with the resolution of
+256 x 128. Images of diabetic retinopathy before and after
+preprocess are shown in Fig.5. Secondly, after reading the
+preprocessed image data, each image is stored as a 1 x 32768
+row vector, so the 60 images in the training set is formed a
+60 x 32768 data matrix. The dimensionality reduction method
+is used to reduce the dimensionality of the data matrix. After
+dimensionality reduction, the training data is processed by
+Min-Max normalization. Then, the normalized training set
+
+data is trained and the training model is obtained. Finally, the
+data of the reduced dimensionality and normalized test set are
+introduced into the trained model for prediction, and the
+classification accuracy of the classifier is obtained.
+
+The performance of the proposed classifier is evaluated on
+the basis of four measures, namely, true positive (TP)
+indicates that the patient suffers from the disease and test
+result was also positive, false positive (FP) indicates that the
+patient does not suffer from the disease and was diagnosed as
+positive, true negative (TN) indicates that the patient does not
+suffer from the disease and was diagnosed as negative, false
+negative (FN) indicates that the patient suffers from the
+disease but diagnosed as negative. The accuracy of this
+classifier can be calculated as following equation.
+
+TP+TN
+TP+TN+FP+FN
+
+x 100%
+
+Accuracy = (2)
+Meanwhile, the running time of the program can be
+calculated as following equation.
+Time = T.
+
+end
+
+-T.
+
+start
+
+(3)
+
+Where 7, , is the ending time, 7 is the beginning time.
+
+Fig.5. Pictures of diabetic retinopathy before and after preprocess (left: before
+preprocess, right: after preprocess)
+
+The following three experiments are designed to determine
+the optimal design of the classifier.
+
+1) Experiment 1: After W=5, 10, 20, 30, 40, 50 is set,
+PCA and KPCA are applyed to data dimensionality reduction
+respectively. Then, the classification accuracy and running time
+of different dimensionality reduction methods with different
+dimensionality can be recorded. Finally, the appropriate
+dimensionality reduction method and dimensionality reduction
+value are determined.
+
+2) Experiment 2: Before training the model, direct training
+and data normalized training methods are used for further data
+processing. The classification accuracy and running time under
+these two methods are recorded to determine whether data
+normalized processing is needed before training.
+
+3) Experiment 3: Random selection, genetic algorithm and
+grid search are used to find the appropriate values of C and g
+respectively. Because random selection has contingency, three
+groups of C and g parameter values are randomly selected for
+verification. After the optimization of the parameters, the
+classification accuracy and the parameter selection time of
+
+IEEE
+
+56
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:19 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+ICIIBMS 2018, Track 2: Artificial Intelligent, Robotics, and Human-Computer Interaction, Bangkok, Thailand
+
+three methods are recorded. Therefore, the appropriate
+parameter optimization method is determined by this
+experiment.
+
+IV. EXPERIMENTAL RESULTS
+
+A. Dimensionality Reduction Method and Dimensionality
+Reduction Value
+
+The method of dimensionality reduction and the selection
+of dimensionality reduction value have great influence on the
+classification accuracy. The results of experiment | are shown
+in Table I. From Table I, it can be seen that the classification
+accuracy increases with the addition of dimensionality
+reduction value (W) within a certain range, and the running
+time of classification increases slightly with the addition of
+dimensionality reduction value (W). Because the
+dimensionality reduction value increases, the dimensionality of
+training set data increases, the lesion features included in the
+data are more detailed, the classification accuracy is higher. By
+designing the optimization program (in section II. B. parameter
+optimization) of dimensionality reduction value W, the optimal
+
+dimensionality reduction value (W=47) for this dataset is found.
+
+At the same time, the corresponding accuracy of PCA and
+KPCA in Table I are compared. The analysis shows that the
+dimensionality reduction method of KPCA is obviously better
+than PCA.
+
+TABLE I. INFLUENCE OF DIMENSIONALITY REDUCTION METHOD AND
+DIMENSIONALITY REDUCTION VALUE ON ACCURACY
+
+w PCA KPCA
+Accuracy Time Accuracy Time
+5 20% 0.56s 43.33% 0.69s
+10 26.67% 0.57s 46.67% 0.70s
+20 30% 0.57s 15% 0.71s
+30 25% 0.61s 86.67% 0.71s
+40 25% 0.61s 95% 0.73s
+47 33.33% 0.65s 96.67% 0.73s
+50 30% 0.67s 96.67% 0.73s
+
+B. Influence of Data Normalization on Classification
+Accuracy
+
+The results of experiment 2 are shown in Table II. As can
+be seen from Table II, in a certain range, the classification
+accuracy of training after data normalization is slightly higher
+than the training without normalization. Data normalization can
+avoid two bad situations as follows: 1) the operation result of
+kernel function exceed the memory of the computer. 2) some
+features with small numerical spans are replaced by features
+with large numerical spans. Therefore, the classification
+accuracy of the classifier is improved after data normalization.
+
+TABLE II. INFLUENCE OF NORMALIZATION ON ACCURACY
+
+Normalized classification
+accuracy
+
+Classification accuracy
+without normalization
+
+45%
+68.33%
+
+46.67%
+
+86.67%
+
+96.67%
+
+98.33%
+
+C. Effect of Grid Search and Genetic Algorithm on Accuracy
+
+The penalty coefficient (C) and the kernel parameter (g)
+have influence on the training accuracy. The 3D view of the
+grid search is shown in Fig.6. As shown in the Fig.6, after the
+optimization of the grid search, the optimal C is 256, g is
+0.35355, and the corresponding CV sense of the optimal
+classification accuracy is 71.6667%. Parameter optimization
+diagram based on genetic algorithm is shown in Fig.7. After
+the optimization of genetic algorithm, the optimal C is 57.4015,
+g is 1.4 and the corresponding CV sense of the optimal
+classification accuracy is 66.6667%. Grid search and genetic
+algorithm have similar parametric optimization effects.
+However, only the data of training set is used to optimize the
+model parameters, which obtained the accuracy that is the
+classification accuracy in the sense of CV. Therefore, it is
+necessary to substitute the optimized parameters into the
+training model to improve the performance of the training
+model. After adding the test set, the model of parameter
+optimization is experimented to verify the performance of two
+algorithms.
+
+Best c=256 g=0.35355 CVAccuracy=7 1.6667%
+
+Accuracy(%)
+
+log,g logoc
+
+Fitness
+
+<a
+Le
+S
+
+~
+
+Ss
+
+60 680 100 120 140
+
+Evolutionary Algebra
+
+160 180 200
+
+Fig.7. Parameter optimization based on Genetic Algorithm
+
+The results of experiment 3 are shown in Table III. It can
+be seen from Table III that the random selection of parameters
+
+IEEE
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:19 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+ICIIBMS 2018, Track 2: Artificial Intelligent, Robotics, and Human-Computer Interaction, Bangkok, Thailand
+
+cannot guarantee the desired training classification accuracy.
+Sometimes, the more appropriate parameters may selected by
+experienced experts, but the selected parameters may not be
+optimal. The adoption of genetic algorithm or grid search can
+find the most appropriate parameters, so that the classification
+accuracy can achieve the desired results. The accuracy after
+parameter optimization shows that the effect of genetic
+algorithm and grid search is basically the same. However,
+compared with the grid search, the genetic algorithm has
+complex calculations and slow calculation speeds due to its
+large amount of computation. Therefore, it is more reliable to
+use the method of grid search to optimize the parameters of C
+and g.
+
+TABLE III. INFLUENCE OF GRID SEARCH AND GENETIC ALGORITHM ON
+
+ACCURACY
+Methods Cand g Performance
+
+C g Accuracy Time
+
+Random | 272.6987 26.8654 25% 0.70s
+Random 2 63.2359 80.4919 18.83% 0.70s
+Random 3 27.8498 9.3763 28.33% 0.70s
+GA 57.4015 1.4 98.33% 39.34
+Grid search 0.35355 31.13s
+
+V. CONCLUSIONS
+
+The automatic detection system of diabetic retinopathy is
+significant for the diagnosis and treatment of diabetic
+retinopathy. Based on the SVM algorithm, a parametric
+optimized retinopathy classifier is designed to identify 120
+images from the Messidor database.
+
+Firstly, the original images are preprocessed by gray
+conversion, size adjustment, and contrast adjustment. Then, the
+dimensionality of data is reduced by PCA or KPCA, the
+features of image are extracted, and the training model of SVM
+is established. Finally, the training parameters of SVM are
+optimized by grid search or genetic algorithm, so the training
+model can reaches the best classification state.
+
+The experimental results show that the KPCA
+dimensionality reduction method is superior to PCA under
+condition of selecting suitable dimensionality reduction value.
+In the process of parameter optimization, the effect of grid
+search and genetic algorithm are better than random selection,
+and the classification accuracy after parameter optimization
+reaches 98.83%. Although the results are roughly the same, the
+
+speed of grid search is slightly faster than the genetic algorithm.
+
+Therefore, compared with previous algorithms, this parameter-
+optimized classifier has higher accuracy and less time-
+consuming of the identification diabetic retinopathy images.
+Combining machine learning with biomedicine, parameter-
+optimized SVM classification algorithm provides a reliable and
+effective diagnostic method for the classification of ocular
+fundus disease pictures, which has very important potential
+application value.
+
+VI.
+
+This research is supported by the following grants: National
+Natural Science Foundation of China (61675134, 61307015),
+Special-funded programme on _ national key scientific
+instruments and equipment development (182780039), State
+Key Laboratory of Transient Optics and Photonics, Chinese
+Academy of Sciences (SKLST201501).
+
+ACKNOWLEDGMENT
+
+REFERENCES
+
+Z. Chen, S.S Zhang, and H.M. Zhu, “Analysis of international clinical
+diabetic retinopathy disease severity scale,” International Journal of
+Ophthalmology, vol. 11, no. 8, pp. 1394-1401, 2011.
+
+E.V. Carrera, A. Gonzalez, and R.Carrera, “Automated detection of
+diabetic retinopathy using SVM,” IEEE XXIV International Conference
+on Electronics, Electrical Engineering and Computing, 2017.
+
+a
+
+[2]
+
+[3] E.S. Barriga, V. Murray, C. Agurto, G. Zamora, G. Zamora, G. Zamora,
+et al., “Automatic system for diabetic retinopathy screening based on
+AM-FM, partial least squares, and support vector machines,” IEEE
+International Conference on Biomedical Imaging: From Nano To Macro.
+
+IEEE Press, pp. 1349-1352, 2010.
+
+R. Sahebrao, N. Sangramsing, T. Sandip, M. Dhopeshwarkar,
+“Automated Diagnosis Non-proliferative Diabetic Retinopathy in
+Fundus Images using Support Vector Machine,” International Journal of
+Computer Applications, vol. 125, no. 15, pp. 4, 2015.
+
+J. Lachure, A.V. Deorankar, S. Lachure, S. Gupta, and R. Jadhav,
+“Diabetic Retinopathy using morphological operations and machine
+learning,” Advance Computing Conference. IEEE, pp. 617-622, 2015.
+
+S. Yin, C. Jing, J. Hou, O. Kaynak, and H. Gao, “PCA and KPCA
+integrated Support Vector Machine for multi-fault classification,”
+Industrial Electronics Society, IECON 2016, Conference of the IEEE.
+IEEE, pp. 7215-7220, 2016.
+
+M. Lopez, J. Ramirez, J.M. Gorriz, and D.S. Gonzalez, “Neurological
+image classification for the Alzheimer's Disease diagnosis using Kernel
+PCA and Support Vector Machines,” Nuclear Science Symposium
+Conference Record. IEEE, pp. 2486-2489, 2009.
+
+D. Sarwinda, A. Bustamam, A.M. Arymurthy, “Fundus image texture
+features analysis in diabetic retinopathy diagnosis,” Eleventh
+International Conference on Sensing Technology, pp. 1-5, 2017.
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+
+[9] H.H. Chen, Q. Wang, Y.Shen, “Decision tree support vector machine
+based on genetic algorithm for multiclass classification,” Journal of
+Systems Engineering and Electronics, vol. 22, no. 2, pp. 322-326, 2011.
+
+[10] Methods to evaluate segmentation and indexing techniques in the eld of
+retinal ophthalmology [EB/OL], http://messidor.crihan.fr/, [accessed Jun,
+
+3, 2018].
+
+IEEE
+
+58
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:04:19 UTC from IEEE Xplore. Restrictions apply.

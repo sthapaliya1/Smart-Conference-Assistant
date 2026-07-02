@@ -1,0 +1,1581 @@
+--- Page 1 ---
+IEEE ENGINEERING IN MEDICINE AND BIOLOGY SOCIETY SECTION
+
+IEEE Access
+
+Multidisciplinary : Rapid Review = Open Access Journal
+
+Received June 26, 2021, accepted July 6, 2021, date of publication July 9, 2021, date of current version July 15, 2021.
+
+Digital Object Identifier 10.1109/ACCESS.2021.3095914
+
+Linear Model Selection and Regularization for
+Serum Prostate-Specific Antigen Prediction
+of Patients with Prostate Cancer Using R
+
+GONGLI LI® AND HAN LI
+
+The Australian National University, Canberra, ACT 2601, Australia
+Corresponding author: Gongli Li (u6141461 @anu.edu.au)
+
+ABSTRACT Prostate cancer is the commonly diagnosed cancer worldwide, and there were 1,276 thousand
+new prostate cancer cases and 359 thousand deaths in 2018. Prostate-specific antigen (PSA) blood level
+is often elevated in men with prostate cancer, so PSA testing can detect prostate tumours when they are
+small, low-grade, and localized. The PSA testing is hard to apply on the less developed and poor areas
+without sufficient medical funds, so the early accurate PSA level prediction by statistical machine learning
+models is significant to avoid later stages of prostate cancer that spread outside the Prostate. In this literature,
+we compare three linear model selection and regularization methods (shrinkage, subset selection, dimension
+reduction) and nine candidate models (OLS regression, Ridge regression, Lasso regression, Elastic net,
+best subset selection, forward subset selection, backward subset selection, PCR, PLS) based on leave-one-
+out-cross-validation (LOOCV) prediction error. As the selection criteria leave-one-out cross-validation is
+sensitive to outliers, Mahalanobis distance is used for outlier detection and deletion before running each
+model. The shrinkage method (only lasso and elastic net models) and subset selection method (based on
+adjusted R?, BIC, Cp, and cross-validation prediction error) can select the variables out. The feature selection
+results show that prostate weight, cancer volume, amount of benign prostatic hyperplasia, and whether
+seminal vesicle invasion is necessary variables must include predicting PSA. Age and capsular penetration
+are the least important variables. The variables of Gleason score, a percent of Gleason scores 4 or 5 are
+essential sometimes. All the diagnostic figures and results are coded by R, open access, and published on
+TEEE Xplore Code Ocean.
+
+INDEX TERMS Machine learning, linear model selection and regularization, prostate-specific antigen
+prediction, prostate cancer screening, R programming.
+
+I. INTRODUCTION
+
+An adenocarcinoma is a type of cancer that arises in the
+cells of glands. Most prostate gland cells are of the glandular
+type, so adenocarcinoma is the most common cancer type in
+the prostate [1]. Prostate cancer is a commonly diagnosed
+cancer worldwide and crucial challenges in developed and
+developing countries [2]. Statistical results show that there
+were 1,276 thousand new prostate cancer cases and 359 thou-
+sand deaths in 2018 [3]. However, the prognosis for prostate
+cancer is relatively good if it is detected early. Prostate-
+specific antigen (PSA) is a protein that is produced in the
+glandular epithelium of the prostate. It is secreted into the
+
+The associate editor coordinating the review of this manuscript and
+approving it for publication was Gina Tourassi.
+
+VOLUME 9, 2021
+
+prostatic acini lumen and has an important physiological role
+in prostatic fluid [4]. As The blood level of Prostate-specific
+antigen is often elevated in men with prostate cancer [5],
+PSA has profoundly affected the diagnosis and treatment of
+prostate cancer, and prostate tumours can be detected by PSA
+testing when they are small, low-grade, and localized [6].
+Some doctors and professional organizations suggested that a
+man has to take PSA examinations every year from age 50 [7],
+but most medical testing, including PSA testing, is hard
+to apply on the less developed and poor areas without
+sufficient medical funds [8], so the early accurate PSA
+prediction by statistical learning models is meaningful to
+avoid later stages of prostate cancer that spread outside the
+prostate. In recent years, plenty of machine learning classifi-
+cation models have been proposed and published for Prostate
+
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/ 97591
+
+--- Page 2 ---
+IEEE Access
+
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+TABLE 1. Description and statistics summary of all nine attributes for PSA prostate cancer dataset.
+
+Attributes Description Mean+SD / Set
+
+Icavol log of cancer volume (cc). 1.350+1.179
+
+lweight log of prostate weight (g) 3.629+0.428
+
+age age of a patient 68.866+7.445
+
+Ibph log of the amount of benign prostatic hyperplasia (cm?) 0.100+1.451
+
+SVi Seminal vesicle invasion; 1=Yes, O=No {'0'=76, '1'=21}
+
+Icp log of capsular penetration (cm) -0.179+1.398
+
+gleason Gleason score {'6'=35, '7'=56, '8'=1, '9'=5}
+pgge4s percent of Gleason scores 4 or 5 24.381428.204
+
+Ipsa log Prostate specific antigen (ng/mL) 2.478+1.154
+
+cancer monitoring as well as detection, such as decision
+tree (DT) [9], Logistic Regression (LG) [10], and Random
+Forest [11]. Besides, some literature has been proposed
+computer-vision models to predict and detect Prostate cancer,
+such as Fully Convolutional Neutral Network (FCNN) [12],
+Near-infrared (NIRF) [13], and Artificial Neural Networks
+System (ANNS) [14]. However, few papers predict Prostate-
+specific antigen for Patients with Adenocarcinoma of the
+Prostate.
+
+We compare three linear model selection and regulariza-
+tion methods (subset selection, dimension reduction, and
+shrinkage) and eight models (forward selection, backward
+selection, exhaustive selection, PLS, PCR, ridge, lasso, and
+elastic net) to find their optimal tuning parameters and leave-
+one-out cross-validation prediction error from the pre-process
+prostate cancer dataset. Besides, lasso, elastic net, and subset
+selection did variable selection to choose the necessary three
+predictors and not important predictors for PSA prediction.
+All the diagnostic figures and results are coded by R, open
+access, and IEEE Xplore Code Ocean. The framework of the
+remaining paper is as follows: Section II describes the dataset
+and proposed methodology. Finally, the experimental results
+are reported with the interpretation and concluded with a
+discussion in section III.
+
+ll. DATA AND METHODS
+
+This section focuses on the data and methodology used for
+the literature. Subsections II-A, II-B, and II-C respectively
+explain the dataset, background of a PSA test and proposed
+framework.
+
+A. DATA DESCRIPTION
+
+The linear Machine Learning models were trained and tested
+on a pubic source prostate-specific antigen dataset [15] of
+97 male patients before radical prostatectomy. The surgical
+operation that removes the entire prostate gland along with
+some surrounding tissue.
+
+Table | shows the descriptions and brief statistical sum-
+mary of the attributes, where the set of svi and gleason are
+discrete numerical variables only with two and four values.
+The Gleason grading system divides the two largest tumour
+areas in a tissue sample into (1-5) levels, where | is the least
+
+97592
+
+aggressive and 5 is the most aggressive, then add these two
+levels together to get a Gleason score. The BPH and capsular
+penetration variables originally contained zeros, and a small
+number was substituted before the log transform was taken.
+The original paper did not declare why the log transform was
+taken though PSA varies over a wide range, probably aiming
+for the variable’s linearity. Besides, it is also not clear why
+the variable pgg45 was constructed.
+
+Fig. | shows the bar plots for gleason and svi and density-
+histogram plots for other variables. Fig. 2 shows the density
+correlation plots and Pearson correlation, calculated as (1),
+for the other six variables.
+
+Sibi = 901-3) wy
+(di ei — PVD 01-9?
+
+The left-bottom correlation plot between a log of cancer
+volume and a prostate-specific antigen log shows a high pos-
+itive Pearson correlation of 0.734. Besides, a log of prostate
+weight, a capsular penetration log, and percent of Gleason
+scores 4 or 5 are also positively correlated with a log of
+prostate-specific antigen with Pearson correlation equal to
+0.433, 0.549, and 0.422. Fig. 3 shows the box plots of vari-
+ables of svi and gleason with outliers. The outliers are data
+points x that do not fall within the distances as (2).
+
+x €[Q, — 1.5 x IOR, 03 + 1.5 x IOR] (2)
+
+B. PSA TESTING
+
+Prostate-specific antigen is a protein generated by normal and
+malignant prostate cells. In the PSA test, the laboratory analy-
+sis blood samples usually reported nanograms of PSA per mL
+of blood. In the past, most doctors thought that PSA levels
+of 4.0 ng/mL or lower were normal [16]. However, recent
+studies have shown that some men with PSA levels below
+4.0 ng/mL have prostate cancer, while many men with higher
+PSA levels do not have prostate cancer [17]. For instance,
+if a person has prostatitis or a urinary tract infection, his PSA
+level will usually rise. In contrast, some drugs used to treat
+benign prostatic hyperplasia can reduce men’s PSA levels,
+such as finasteride and dutasteride [18]. However, generally
+speaking, the higher a person’s PSA level, the more likely he
+is to develop prostate cancer.
+
+VOLUME 9, 2021
+
+--- Page 3 ---
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+IEEE Access:
+
+03 0.75
+
+2 2
+= = 0.50
+oo e
+} ®
+no} ae)
+
+0.1 0.25
+
+0.0 tint oe 1 EE emi 0.00
+
+0.0 25 -2.5
+Icavol
+1.00 76
+60
+
+0.75
+2
+2 0.50 6 *°
+5 co}
+ne}
+
+0.25 20
+
+0.00 1 ttt M0 emo 0
+
+2 3 4 5 0=No
+Iweight
+
+0.06 0.75
+PJ 2S
+B 0.04 3
+a @ 0.50
+o o
+no] me}
+
+0.02 0.25
+
+0.00 oot Poth bt PUREED EECEO Rete thee 0.00
+
+40 50 60 70 80 -4 2
+age
+
+56
+
+40
+
+c 35
+2
+20
+t bette) 0 4 5
+2.5 5.0 score:6 score:7 score:8 score:9
+Ibph gleason
+0.04
+0.03
+2
+2 0.02
+o
+ne}
+0.01
+21
+0.00 Pm@rribete bot tit ote
+1=Yes 0 50 100
+svi pgg45
+0.4
+2
+7
+c
+o
+9D 0.2
+1 tian nine 0.0 tt eee
+2 4 0.0 25 5.0
+Icp Ipsa
+
+FIGURE 1. The population distribution of all attributes in the PSA prostate cancer dataset.
+
+C. PROPOSED FRAMEWORK
+
+In this literature, the proposed framework has been illustrated
+in Fig. 4. Transfer numerical variables to Factor variables,
+data standardization, and outlier detection are applied in data
+pre-processing. There are ten candidate models (OLS regres-
+sion, Ridge regression, Lasso regression, Elastic net, best
+subset selection, forward subset selection, backward subset
+selection, PCR, and PLS) using to find the lowest LOOCV
+prediction error. Subset selection methods using adjusted R?,
+BIC, and Cp to eliminate unnecessary variables do not follow
+this framework.
+
+1) FACTOR VARIABLES AND DATA STANDARDIZATION
+
+In Fig. 3, the box plots show prostate-specific antigen levels
+are significantly different for patients whether seminal vesicle
+invasion (p-value < 0.001) and a Gleason score greater than 6
+(p-value < 0.001). Therefore, the Gleason score is classified
+by the cut-off level of a Gleason score greater than 6. These
+two variables are treated as factor variables. Standardization
+is the concept and step of scaling and transforming to equal
+each feature’s equal contribution. As formulation (3), Z-score
+normalization is one of the standardization techniques for
+achieving standard normal distribution with zero mean and
+unit variance.
+
+Xx—X
+
+S (x) =— (3)
+
+VOLUME 9, 2021
+
+The variables of Icavol, lweight, age, lbph, Icp, and
+pgg45 are treated as numerical variables and did the Z-score
+normalization.
+
+2) MAHALANOBIS DISTANCE TO DETECT OUTLIER
+Mahalanobis distance [19], introduced by
+Prof. P. C Mahalanobis in 1936, is a reasonable multivariate
+distance metric that measures the distance between a point
+and a distribution. Mahalanobis distance calculates the dis-
+tance between two points by considering a covariance factor
+that is a difference between that and Euclidean distance.
+The Mahalanobis distance between two points p; and p2 is
+presented as (4), where S is the covariance of multivariate
+data X.
+
+D? = (Xp, _ Xp) so! (Xp, _ Xpy) (4)
+
+The Mahalanobis distance is an effective way to find out-
+liers for multivariate data [20]. The idea is to calculate the
+Mahalanobis distance between each point and centre that can
+be chosen as a mean value of multivariate data as (5). where
+
+xj = [2.1 1,25 Les Xip] x = [%1,%2,.... Xp]!
+
+Di = (aj —3)" SS! i- 3) 5)
+When n is relatively large and X is a k-dimensional
+
+Gaussian random vector with mean vector and rank k
+covariance matrix C, D? follows Xp , proved in [21]. Based on
+
+97593
+
+--- Page 4 ---
+IEEE Access’
+
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+[em
+
+Icavol lweight age pgg45 Ipsa
+0.3
+0.24 Corr: Corr: Corr: Corr: Corr: Corr: 3
+014 0.281%** 0.225* 0.027 0.434*** N1675%*% 0.734*** By
+0.0 ~_____
+Corr: Corr: =
+0.165 0.433%** |S
+Corr: Corr: ©
+Q
+0.128 0.170. CO
+Corr: Si
+mo]
+0.180. =
+Corrs Corrs e4
+0.632**% 0.422 *** 4
+Corr: a
+0.549eee |?
+y
+a
+9
+
+T T T T
+
+T
+1031 2 3 0 2 #4
+
+T T T T
+25 50 75 100
+
+u
+0
+
+FIGURE 2. The density correlation plots and pearson correlation for numerical variables of Icavol, lweight, age, Ibph, pgg45, Icp, and Ipsa.
+
+e@
+
+a
+
+lpsa
+
+N
+
+; *, " i
+Ipsa
+
+N
+
+a *
+
+0.0 Os 1.0 6 7 8
+seminal vesicle invasion Gleason score
+
+©
+
+FIGURE 3. The box plots of variables of svi, gleason, and capsular
+penetration.
+
+a chosen critical p-value awith its critical value, it is
+1 — q@ confident that the i-th observation is an outlier if
+D; = xg —@).
+
+3) OLS REGRESSION
+
+The loss function of ordinary least squares regression is find-
+ing the plane that minimizes the sum of squared errors (SSE)
+between the observed and predicted response (6).
+
+minimize {sse = > (vi - sy (6)
+i=1
+
+97594
+
+The OLS performance depends on the key assumptions of
+OLS regression:
+
+e No or little multicollinearity
+
+e There are more observations (n) than features (p)
+e Homoscedastic (constant variance in residuals)
+
+e No autocorrelation
+
+e Multivariate normality
+
+e Linear relationship
+
+However, the number of features (p) is large for many real-
+life data sets. The OLS assumptions are easy to be violated for
+large p; there are three classical methods (shrinkage, dimen-
+sion reduction, subset selection) to solve the large features.
+
+4) SUBSET SELECTION METHOD
+
+The first step of best subset selection is to fit a separate
+least squares regression for each possible combination of
+the p predictors, and then identifying the best subset of each
+number of predictors from 1, ..., p. The last step is to find
+the optimal number of predictors among the best subset using
+adjusted R2, BIC, Cp, or cross-validation prediction error. The
+detail is shown in Algorithm 1.
+
+As Algorithm 2, stepwise forward selection starts with an
+empty set of attributes as the minimal set. The most relevant
+attribute is chosen (having minimum p-value or maximum
+SSR) and added to the minimal set. As Algorithm 3, stepwise
+backward elimination is initial with all the attributes; in each
+
+VOLUME 9, 2021
+
+--- Page 5 ---
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+IEEE Access:
+
+Prostate
+
+Dataset
+
+Preprocessing
+
+parameters
+
+Training |
+
+loocv prediction error
+Hyper-parameters
+
+Eliminated variables
+(not all methods)
+
+Testing
+
+a set of loocv
+prediction error
+
+lowest one
+
+FIGURE 4. The proposed block diagram of PSA prediction by LOOCV prediction error.
+
+iteration, one attribute is eliminated from the set of attributes
+whose p-value is highest or SSR is lowest.
+
+Best subset selection and stepwise selection, each of which
+contains a subset of the p-predictors, are used to create a
+set of models. Adjusted R’, BIC, Cp, and cross-validation
+prediction error are ways to determine which of these models
+is best. Choosing minimum test error estimation using the
+validation set or cross-validation is a direct method. Adjusted
+R*, BIC, and Cp indirectly estimate test error methods by
+adjusting to the training error to avoid overfitting. For a fitted
+least-squares model containing d predictors, the Cp [22],
+invented by C.L. Mallows, estimates test MSE (7).
+
+Cp = “(RSS + 2467) (7)
+
+The penalty of 2dG7 increases as the number of predictors
+d in the model increases, where G2 estimates the variance
+of the error € using the full model containing all predictors.
+The technique compares the full model with a smaller model
+with “‘d” parameters and determines how much error is left
+unexplained by the partial model. Various suggestions have
+been made about exactly how the statistic should be inter-
+preted, but the general consensus is that smaller Cp values
+are better as they indicate smaller amounts of unexplained
+error. BIC [23] is derived from a Bayesian perspective, but
+the resulting formula, as (8), is similar to Cp, where n is a
+number of observations.
+
+1
+BIC = —~(RSS + log (n) dé”) (8)
+no2
+
+The R* is defined as 1 — RSS/TSS, whee TSS =
++ O- y)*. The R? increases when more variables are added
+because RSS always decreases as more variables including in
+the model. Adjusted R? [24] statistic (9), adds penalty on R2
+when increasing number of variables.
+
+RSS/(n — d — 1)
+
+Adjusted R* = 1 (9)
+TSS /(n — 1)
+
+5) SHRINKAGE (REGULARIZATION) METHOD
+Regularized regression methods’ loss function is very sim-
+ilar to OLS regression; however, a penalty parameter (P) is
+
+VOLUME 9, 2021
+
+0.10
+i
+
+0.06
+1
+
+7£(= 0.05)(df = 9) = 16.919
+1
+
+0.02
+i
+
+0.00
+L
+
+ZOBOEK IOOEIBOMIOON HIOOOOOKK KOK XK KK
+4
+T T T T T T T
+
+0 5 10 15 20 25 30
+
+mahalanobis distance
+
+FIGURE 5. Mahalanobis distance method to identify outliers.
+
+added (10).
+minimize {SSE + P} (10)
+
+Regularized regression puts constraints on the magnitude
+of the coefficients and will progressively shrink the coeffi-
+cients towards zero. This constraint reduces the magnitude
+and fluctuations of the coefficients and will reduce the vari-
+ance of our model.
+
+Ridge regression [25] constraints the coefficients by
+adding 2 a 1B Fs to the loss function (11).
+
+P
+minimize } SSE +.) ~ Br (11)
+j=l
+
+The penalty parameter is called Ly because it means a
+second-order penalty is used on the coefficients. Tuning
+parameter 4 controls the penalty parameter that can take on a
+wide range of values.
+
+The full name of the Lasso model [26] is called as
+least absolute shrinkage and selection operator. L; penalty
+Xr ae |B;| in the loss function is used as (12).
+
+P
+minimize } SSE + 2.) ~\Bj| (12)
+j=l
+
+97595
+
+--- Page 6 ---
+IEEE Access’
+
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+Rather than ridge regression pushing variables to approx-
+imately but not equal to zero, the lasso penalty will actually
+shrinkage coefficients to zero, so the lasso model can improve
+the model with regularization and conduct automated variable
+selection.
+
+The elastic net [27], which combines the L; and Lz penal-
+ties, is a generalized ridge and lasso model (13).
+
+P P
+minimize 1 SSE + 4 > |Bj| + A2 > B (13)
+j=l j=l
+
+The elastic net model is proposed for effective regular-
+ization via the ridge penalty and the lasso penalty’s feature
+selection characteristics.
+
+6) DIMENSION REDUCTION METHOD
+
+Both subset selection and shrinkage methods are defined
+using the original predictors X;,...,X,. The dimension
+reduction method [28] transforms the predictors and then
+fit a least-squares model using the transformed variables.
+Let Z|, ..., Zm represent linear combinations of the original
+p predictors, where M < p, Zn = a jmX; for some con-
+stants @im,..-,pm(m = 1,...,M). Therefore, the linear
+regression model is fitted using the least-squares as (14) for
+i=1l,...,n.
+
+M
+Yi = 0+ Y- Omzim + €i (14)
+
+m=1
+
+Principal component analysis [29] is a popular unsuper-
+vised learning method for deriving a low-dimensional set of
+features from a large set of variables. The principal com-
+ponent regression (PCR) [30] involves constructing the first
+M principle components Z),...Zjy using PCA to reduce
+dimension from p to M, and then using these M components
+as the predictors in a linear regression model to fit optimal
+least square.
+
+Partial least square regression (PLSR) [31] is a dimension
+reduction method like PCR. However, PLSR identifies the
+new features Z;, ..., Zjy in a supervised way. It uses response
+Y to identify new features that approximate the old features
+well and related to the response. In PLSR computing the
+first direction Z; = a $j1X;, PLSR places the highest
+weight on the variables that are most strongly related to the
+response. The residuals from regressing each variable on Z
+are the remaining information that has not been explained
+by the first PLSR direction. And then, Z, was computed
+using the orthogonalized data in the same fashion of Z; based
+on the original data. Z;,...,Zj can be computed after MW
+times repeating. The last step is to use optimal least squares
+to fit a linear model to predict Y using the new features
+Z1,...,ZM-
+
+7) LEAVE-ONE-OUT CROSS VALIDATION
+Leave-one-out cross-validation [32] is K-fold  cross-
+validation taken to its logical extreme, with K equal to N
+
+97596
+
+MSE ¢ one standard error
+
+Loocv
+
+0.00 0.28 050 075 1.00
+a
+
+FIGURE 6. LOOCV prediction error + one standard error of elastic net «
+from 0 to 1 by 0.01.
+
+(the number of observations). It means that N separate times,
+the function approximator is trained on all the data except for
+one point, and a prediction is made for that point. Then the
+average error is computed and used to evaluate the model.
+The evaluation given by leave-one-out cross-validation error
+is great for a small sample dataset. Still, it is not friendly for
+a large sample dataset because it seems very expensive to
+compute.
+
+lll. RESULTS AND DISCUSSION
+
+This section illustrated the results of Fig. 4. Mahalanobis dis-
+tance result identifies outlier. The results of three linear model
+selection and regularization methods are detail explained with
+plots. In the end, we compare ten candidate models (OLS
+regression, Ridge regression, Lasso regression, Elastic net,
+best subset selection, forward subset selection, backward
+subset selection, PCR, PLS) and choose the best one based
+on leave-one-out-cross-validation (LOOCV) prediction
+error.
+
+A. OUTLIER DETECTION BY MAHALANOBIS
+
+DISTANCE RESULT
+
+For all 97 observations, the Mahalanobis distance D?, i from
+1 to 97, can be calculated as (5) by inputting mean x and
+covariance matrix S. As the S is rank 9 covariance matrix,
+D? follows Xap=o- Set critical p-value wequals to 0.05 such as
+Xap—9 (1 — a) © 16.919, the outlier regions are [16.919, oo).
+Fig. 5 shows all the 97 observations’ Mahalanobis distance
+on x-lab. The outlier region is filled in light red on the right
+tail area. The Ds4> Dz,,D3,, and Deg Mahalanobis distance
+are greater than 16.989, so it is 95% confident that the obser-
+vations (index: 94, 57, 47, 69) are outliers.
+
+B. SHRINKAGE (REGULARIZATION) METHOD RESULT
+
+Fig. 7 shows ridge, lasso, and elastic net with a equals
+0.47 coefficient paths and their leave one out cross-validation
+mean squared error across the 4 values. From the coeffi-
+cient path plots, the penalty parameters are controlled by the
+tuning parameter A. The coefficients equal OLS regression
+
+VOLUME 9, 2021
+
+--- Page 7 ---
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+IEEE Access:
+
+ridge coefficients path
+
+8888888888888 FFF FF FFE 88888 8 8 8 8 8B 8B BB
+
+— keavol
+—— tweight
+"> age
+—* Ibph
+—- svi
+-— lep
+— gleason
+pgg4S
+
+0.6
+L
+
+Mean-Squared Error
+
+04 06 08 10 12 14 16
+
+beoet?’
+{ 29899
+PepPeOPPPOO RECT iT taaaaael
+
+°4
+Jasssgantett
+Thad
+
+aessasoesosooononooee?
+
+T
+2
+
+8 8 8 8 8 8 8 8 8 8 7
+
+7 7 6 6 6 6 6 43 2 1 «1
+
+elastic net a=0.47 coefficients path
+
+Mean-Squared Error
+
+04 06 08 10 12 14 16
+
+: so
+i ont
+SOOO eee eeeeereeeeenenereeeereneeeeeerreeeeerenl |
+
+Log(2.)
+
+‘ :
+°
+$eett
+
+8 8 8 8 8 8 8 8 8 8 7 7 7 6 6 6 6 6 5 5 42 1 1
+
+0.2 00 02 04 06 08 10
+
+Mean-Squared Error
+
+04 06 08 10 12 14 16
+
+FIGURE 7. Coefficients path and grid LOOCV prediction error plot of lasso, ridge, and elastic net where a = 0.47.
+
+coefficients when 4 = O for the coefficient paths plots
+because there is no effect and the objective functions equals
+the normal OLS regression objective function of simply min-
+imizing SSE. As A — o, the penalty parameter becomes
+large and force coefficients of lasso and elastic net to exact
+zero but coefficients of the ridge to approximately but not
+equal to zero. The coefficients path plots illustrate the detail
+of how the largest 4 values have pushed these coefficients to
+nearly 0.
+
+In LOOCV MSE plots across the 4 values for ridge and
+lasso, the plots show the MSE rise considerably when A cross
+over the second vertical dashed lines for ridge and lasso.
+At the top of each LOOCV MSE plot, the numbers represent
+the number of variables in the model. As ridge regression
+does not force any variables to exact zero, all variables will
+remain in the model, and the top numbers are 8 across all the
+4 values. The upper and lower bar around the MSE results for
+each A denote the MSE plus/minus its standard error. The first
+and second vertical dashed lines refer to the 1 value with the
+minimum MSE and largest Avalue within one standard error
+minimum MSE. Adding one standard error to the minimum
+MSE value can get a more regularized model, a largest A value
+
+VOLUME 9, 2021
+
+t :
+} oot
+See eee eeereerererrrrererererereronrerereseeeerernl |
+
+Log(2)
+
+: +
+sont
+
+TABLE 2. LOOCV prediction error for lasso, ridge, and elastic net where
+
+a = 0.47.
+a PMSE SE Nonzero
+Rid Min | 0.0857 | 0.4826 | 0.07328 8
+f° | ise | 0.8773 | 0.5522 | 0.08996 8
+L Min | 0.00153 | 0.4860 | 0.07375 8
+A880 | ise | 0.14634 | 0.5478 | 0.08347 6
+Elastic | Min | 0.00271 | 0.4858 | 0.07374 8
+neta =
+0.47 Ise | 0.28370 | 0.5467 | 0.08671 6
+
+within one standard error minimum MSE is used to evaluate
+
+model performance.
+
+The elastic net penalty has two tuning parameters: 4 for
+the complexity and a for the compromise between LASSO
+and ridge. Fig. 6 is LOOCV prediction error + one standard
+error of Elastic net a from 0 to | by 0.01. To find the best
+tuning parameter a, a tuning grid that searches across a range
+from 0 to 1 by 0.01 is created. Then, iterate over each a value
+and extract the minimum and one standard error MSE values
+and their respective A. The blue label point shows that the
+
+97597
+
+--- Page 8 ---
+IEEE Access’ G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+PCR standardized coeficient estimates PCR different components LOOCV MSE
+
+— Ieavol
+
+——  Iweight
+con Bee —  Loocv
+— eh | --- adj LOOCV
+
+1.2
+
+aaa) leyy
+—— gleason
+
+LOOCV Mean-Squared Error
+
+2 4 6 8 0 2 4 6 8
+number of components number of components
+PLS standardized coeficient estimates PLS different components LOOCV MSE
+
+— Icavol
+—-— weight
+age
+° --> Ibph N _|
+> —= svi oJ aad
+“=> Iep £
+—— gleason Ww
+a me}
+2
+6 C4
+27
+é 8
+Cc
+8
+—-—- + = 2 |
+Gane fT Ee So > 3
+poe §
+3 S
+RES SS ERES aE ees semccacens © |
+o
+@
+T T T T T T T T T
+2 4 6 8 0) 2 4 6 8
+number of components number of components
+FIGURE 8. Standardized coefficients path and LOOCV and adjusted LOOCV prediction error for different components using PLS and PCR methods.
+exhaustive selected subset forward selected subset backward selected subset
+0.62 0.62
+0.65
+0.58 0.58
+> > > 0.60
+oO oO [O)
+S 0.54 8 0.54 8
+4 = 0.55
+0.50 0.50
+0.50
+2 4 6 8 2 4 6 8 2 4 6 8
+number of predictors number of predictors number of predictors
+
+FIGURE 9. LOOCV prediction error with a different number of predictors for exhaustive, forward, and backward selection.
+
+largest Avalue within one standard error minimum MSE for of the minimum MSE, LOOCV-MSE, standard error, and
+
+all a from 0 to 1 by 0.01 has minimum MSE when @ equals some variables shrinkage toward zero. Elastic net with a
+to 0.47. equals 0.47 > Lasso > Ridge based on minimum Ilse PMSE
+Table 2 shows the detail of 4 values with the mini- compare. Besides, Lasso and Elastic net with @ equals
+
+mum MSE and largest 4 value within one standard error 0.47 models eliminated Icp and age variables.
+
+97598 VOLUME 9, 2021
+
+--- Page 9 ---
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+IEEE Access
+
+0.7
+0.7
+0.69
+
+0.67
+
+0.67
+
+0.67
+
+0.69 ~ 0.67
+N i,
+Es)
+
+© 0.66
+
+0.65
+
+~ 0.68
+0.66
+0.61
+
+0.56 0.55
+
+Icavol
+lweight
+age
+Ibph
+svi
+
+Icp
+gleason
+pgg4s
+Icavol
+lweight
+age
+Ibph
+
+svi
+
+Icp
+gleason
+pgg45
+
+a
+o
+2
+2
+=
+
+FIGURE 10. Exhaustive subset selection plots for methods of R2 adjusted R2, BIC, and Cp-
+
+a
+o
+2
+2
+£
+
+TABLE 3. Exhaustive subset selection result for 94 data points excluded
+four outliers.
+
+-83
+-82
+-81
+-78
+
+bic
+
+-75
+-74
+71
+-67
+
+Icavol
+lweight
+age
+Ibph
+svi
+
+Icp
+gleason
+pgg45
+Icavol
+lweight
+age
+Ibph
+svi
+
+Icp
+gleason
+pgg45
+
+a
+o
+2
+2
+£
+
+(Intercept)
+
+TABLE 4. Forward subset selection result for 94 data points excluded
+four outliers.
+
+One Icavol One Icavol
+
+Two Icavol, lweight Two Icavol, lweight
+
+Three Icavol, lbph, svi Three Icavol, lweight, svi
+
+Four Icavol, lweight, svi, lbph Four Icavol, lweight, svi, lbph
+
+Five Icavol, lweight, lbph, svi, pgg45 Five Icavol, lweight, svi, lbph, pgg45
+
+Six Icavol, lweight, age, lbph, svi, pgg45 Six Icavol, lweight, svi, lboph, pgg45, age
+
+Seven Icavol, lweight, svi, age, lbph, pgg45, lcp Seven Icavol, lweight, svi, lbph, pgg45, age, Icp
+
+Eight Icavol, lweight, svi, gleason, age, Ibph, Eight Icavol, weight, svi, lbph, pgg45, age, Icp,
+pgg4s, lep gleason
+
+C. DIMENSION REDUCTION METHOD RESULT
+
+Fig. 8 shows standardized coefficient estimates for different
+components and leave-one-out cross-validation MSE on pre-
+process Prostate data set using PCR and PLSR. The dimen-
+sion reduction method (PCR and PLSR) can make feature
+selection but cannot select the variables out; the coefficients
+are toward zero but not equal to zero when the number of
+components decreases to one.
+
+To find the optimal tuning parameter M (number of
+components), ordinary CV estimate, and adjusted CV
+(bias-corrected CV estimate) are applied to find the minimum
+MSE. From the figures, it shows there is virtually no differ-
+ence for LOOCV and adjusted LOOCV. The blue dots are
+the location of the minimum LOOCV MSE for PLSR and
+PCR models. Eight components minimize LOOCV MSE for
+PCR and PLSR methods to predict log of prostate-specific
+antigen. LOOCV MSE of PCR model with eight components
+(0.4859) is larger than that of seven components (0.5155)
+and six components (0.5094), and the second lowest LOOCV
+MSE is PCR model with five components (0.50197). LOOCV
+MSE of PLSR model with eight components (0.4859) is
+almost equal to that of seven (0.4860), six (0.4897), five
+(0.4904), four (0.4914), and three (0.4940). As mentioned
+in the dimension reduction methods introduction, the main
+practical difference between PCR and PLSR is that PCR
+often needs more components than PLSR to achieve the same
+prediction error. In this literature, LOOCV MSE of PLSR
+model with two variables (0.5061) is smaller than LOOCV
+MSE of PCR model with the variables that is less than eight.
+
+VOLUME 9, 2021
+
+TABLE 5. Backward subset selection result for 94 data points excluded
+four outliers.
+
+One Icavol
+
+Two Icavol, svi
+
+Three Icavol, svi, lbph
+
+Four Icavol, svi, lbph, lweight
+
+Five Icavol, svi, lbph, lweight, pgg45
+
+Six Icavol, svi, loph, lweight, pgg45, age
+
+Seven Icavol, svi, lbph, lweight, pgg45, age, Icp
+
+Eight Leavol, svi, lbph, lweight, pgg45, age, lcp,
+gleason
+
+Therefore, an optimal tuning parameter for PCR linear is
+eight-components that did not reduce the dimension. It is the
+same as OLS regression, but the independent variables did
+orthogonal transformation. It is hard to determine an optimal
+tuning parameter (number of components) for PLSR model.
+PLSR model with eight-components has minimum LOOCV
+MSE. However, choosing seven, six, or five components are
+reasonable as well.
+
+D. SUBSET SELECTION METHOD RESULT
+
+Use all 94 excluded 4 outlier data to build the regression
+subset model; the selected subsets are not the same for
+exhaustive, backward, and forward subset selection methods
+shown in Table 3, 4, and 5, but the selected four variables
+are the same in these three subset selection methods. They
+contain Icavol, lweight, svi, and Ibph variables.
+
+97599
+
+--- Page 10 ---
+IEEE Access
+
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+0.7
+0.7
+0.69
+
+0.67
+0.67
+0.67
+
+~ 0.67
+
+=
+
+® 0.66
+
+0.69
+
+2
+
+0.68
+0.66 0.65
+
+0.61
+
+0.6
+0.56 0.55
+
+(Intercept)
+Icavol
+Iweight
+age
+
+Ibph
+
+svi
+
+Icp
+gleason
+pgg45
+(Intercept)
+Icavol
+lweight
+age
+
+Ibph
+
+svi
+
+Icp
+gleason
+pgg45
+
+Ssoerteesp ae wf Soezrteoesp ae ww
+a a> a oot a a> a Sot
+sse*2°" 38 ssg*e"" 38
+=] 7 eg =
+
+se 2a 5°38 2a
+sg” 2 > sg” 2 3
+= =
+
+FIGURE 11. Forward subset selection plots for methods of R?, adjusted R2, BIC, and Cp.
+
+0.7 0.67
+0.7 0.67
+0.69 0.67
+0.69 ~ 0.67
+© >
+0.68 © 0.66
+0.66 0.65
+0.6 0.6
+0.56 0.55
+sz ge gs" 2 ge 5° 2 ge g° 2 ge
+FIGURE 12. Backward subset selection plots for methods of R2, adjusted R2, BIC, and Cp.
+TABLE 6. Excluded variables result for 8 variable selection methods.
+Subset selection method
+Shrinkage method
+min LOOCV MSE
+_ Elastic net Lasso Ist
+adj R Bie cP exhaustive | forward backward Ist error error
+Exclude LOOCV LOOCV
+variables MSE MSE
+age
+45, age, Ic >
+gleason PEE Ioan P, Iep, pgg4s, age, Icp, gleason Icp, age Icp, age
+e gleason
+
+Fig. 9 shows the LOOCV MSE for different predic-
+tors among the exhaustive, forward, and backward selected
+subset. If the selected variables in Table 3, 4, and 5 are not
+same, they will have different LOOCV MSE. The number
+of predictors with the lowest LOOCV MSE (0.47656) is
+equal to four among these three subset selection methods. The
+selected variables are Icavol, lweight, svi, and lbph.
+
+Fig. 10, 11, and 12 show the R?, adjusted R?, BIC, and Cp
+statistics of regression subset model for a different number
+of predictors among exhaustive, forward, and backward sub-
+set selection methods.R? statistic increases from 0.56 when
+only one variable is included in the model to 0.70 when all
+variables are included. As expected, the R? statistic increases
+monotonically as more variables are included, so R? statistic
+
+97600
+
+cannot evaluate the machine learning model’s performance.
+The number of predictors in subsets is a tuning parameter.
+The best selected model for these three selection methods
+by BIC, Cp and adjusted R* are the same. The best per-
+former using BIC method is four variables including in the
+linear regression model that are Icavol, lweight, lbph, and
+svi. Adjusted R* method suggests seven variables that only
+exclude gleason variable. Cp method selects five variables out
+that are Icavol,lweight, lbph, svi, and pgg45.
+
+E. DISCUSSION
+
+Table 6 shows eight feature selection results by directly or
+indirectly calculating prediction error to eliminate variables
+
+VOLUME 9, 2021
+
+--- Page 11 ---
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+IEEE Access
+
+Icavol
+
+lweight pgg45
+
+age gleason
+
+lbph Icp
+Svi
+
+FIGURE 13. Radar plot of variable selection results of by subset selection
+methods (adjusted R2, Cp, BIC, LOOCV prediction error) and shrinkage
+methods (elastic net, and lasso LOOCV prediction error).
+
+based on the above experimental results, and Fig. 13 visual-
+izes the variable selection results. The variables of lweight,
+Icaval, Ibph, and svi are included all the times, and the
+variable of Icp and age are included only once by adjusted R?
+method. Therefore, prostate weight, cancer volume, amount
+of benign prostatic hyperplasia, and whether seminal vesicle
+invasion are necessary variables for prostate-specific antigen
+prediction. Age and capsular penetration are not important
+variables.
+
+IV. CONCLUSION
+
+Although the sample size is small in this experimental study,
+the data is collected precious and accurate. The Prostate
+specimens were subjected to detailed histological and mor-
+phometric analysis [15], and all 97 observations are effec-
+tive without obvious outliers and extreme points. Besides,
+leave-one-out cross-validation is only efficient using a small
+sample size of data by standard computers, which can help
+reviewers and readers with different versions and R-language
+environments to reproduce the same figure and table
+results.
+
+The paper discusses some important considerations for
+feature selection with a detailed R code. Besides, it proves
+prostate weight, cancer volume, amount of benign prostatic
+hyperplasia, and whether seminal vesicle invasion are nec-
+essary variables that must include predicting PSA. Age and
+capsular penetration are least important variables. The vari-
+ables of Gleason score, a percent of Gleason scores 4 or 5 are
+important sometimes. Lastly, the less developed and poor
+areas are hard to apply PSA testing, so PSA prediction by
+statistical models is meaningful for them to detect prostate
+cancer early.
+
+VOLUME 9, 2021
+
+APPENDIX
+ALGORITHMS FOR SUBSET SELECTION
+A. EXHAUSTIVE
+
+Algorithm 1 Best Subset Selection
+1) Let Mpo represents the null model, which contains no
+predictors. The model predicts the sample mean for
+each observation.
+2) Fork =1,...,p
+
+(a) For all (7) models that contain k predictors
+
+P
+k
+
+M,.,based on the smallest RSS or largest R?.
+
+3) Select the best model among Mo, ..., Mp by Adjusted
+R2,C p» BIC or cross-validation prediction error.
+
+(b) Pick the best among these ( models as
+
+B. FORWARD
+
+Algorithm 2 Forward Stepwise Selection
+
+1) Let Mo represents the null model, which contains no
+predictors.
+2) Fork =0,...,p—1:
+(a) Consider all p — k models that augment the pre-
+dictors in M; with one additional predictor.
+(b) Choose the best among these p — k models and
+call it My41.
+3) Select the best model among Mo, ..., Mp by Adjusted
+R?, Cp, BIC or cross-validation prediction error.
+
+C. BACKWARD
+
+Algorithm 3 Backward Stepwise Selection
+1) Let M, represents the full model, which contains all p
+predictors.
+2) Fork =p,p—1,...,1:
+(a) Consider all k models that contain all but one of
+the predictors in Mx, for a total of k —1 predictors.
+(b) Choose the best among these k models, and call
+it My_}.
+3) Select the best model among Mo, ..., Mp by Adjusted
+R?, Cp, BIC or cross-validation prediction error.
+
+REFERENCES
+
+[1] J. Mohler, R. R. Bahnson, B. Boston, J. E. Busby, A. D’Amico,
+J. A. Eastham, C. A. Enke, D. George, E. M. Horwitz, R. P. Huben, and
+P. Kantoff, “Prostate cancer,” J. Nat. Comprehensive Cancer Netw., vol. 8,
+no. 2, pp. 162-200, 2010.
+
+[2] P. D. Baade, D. R. Youlden, S. M. Cramb, J. Dunn, and R. A. Gardiner,
+“Epidemiology of prostate cancer in the Asia—Pacific region,” Prostate
+Int., vol. 1, no. 2, pp. 47-58, Jun. 2013.
+
+97601
+
+--- Page 12 ---
+IEEE Access’
+
+G. Li, H. Li: Linear Model Selection and Regularization for Serum PSA Prediction of Patients
+
+[3]
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+[9]
+
+[10]
+
+(11)
+
+[12]
+
+[13]
+
+[14]
+
+{15]
+
+[16]
+
+[17]
+
+[18]
+
+[19]
+
+[20]
+
+F Bray, J. Ferlay, I. Soerjomataram, R. L. Siegel, L. A. Torre, and A. Jemal,
+“Global cancer statistics 2018: GLOBOCAN estimates of incidence and
+mortality worldwide for 36 cancers in 185 countries,’ CA Cancer J.
+Clinicians, vol. 68, no. 6, pp. 394-424, Nov. 2018.
+
+J. Constantinou and M. R. Feneley, ‘“PSA testing: An evolving relation-
+ship with prostate cancer screening,” Prostate Cancer Prostatic Diseases,
+vol. 9, no. 1, pp. 6-13, Mar. 2006.
+
+I. M. Thompson and D. P. Ankerst, ‘‘Prostate-specific antigen in the early
+detection of prostate cancer,” CMAJ, vol. 176, no. 13, pp. 1853-1858,
+2007.
+
+H. Lilja, D. Ulmert, and A. J. Vickers, “Prostate-specific antigen and
+prostate cancer: Prediction, detection and monitoring,” Nature Rev. Can-
+cer, vol. 8, no. 4, pp. 268-278, Apr. 2008.
+
+K. Lyzun and A. McMullen, ‘Prostate man’ the ageing superhero:
+A unique approach to encouraging prostate health awareness among men
+over 50,” J. Commun. Healthcare, vol. 2, no. 1, pp. 7-19, 2009.
+
+A. Cassels, “Health sector reform: Key issues in less developed countries,”
+J. Int. Develop., vol. 7, no. 3, pp. 329-347, May 1995.
+
+C.-H. Wu, K. Fang, and T.-C. Chen, “Applying data mining for prostate
+cancer,” in Proc. Int. Conf: New Trends Inf. Service Sci., Jun. 2009,
+pp. 1063-1065.
+
+N. A. R. Perez, E. G. Vargas, and O. M. F. Cuellar, “Supervised classifiers
+of prostate cancer from magnetic resonance images in T2 sequences,” in
+Proc. 14th Iberian Conf. Inf. Syst. Technol. (CISTI), Jun. 2019, pp. 1+4.
+J. Jung, H. Hong, H. Lee, S. I. Hwang, and H. J. Lee, “Uni- and multi-
+modal radiomic features for the predicting prostate cancer aggressiveness,”
+in Proc. IEEE 17th Int. Symp. Biomed. Imag. (ISBI), Apr. 2020, pp. 1-4.
+Y. Wang, B. Zheng, D. Gao, and J. Wang, “Fully convolutional neural
+networks for prostate cancer detection using multi-parametric magnetic
+resonance images: An initial investigation,” in Proc. 24th Int. Conf. Pattern
+Recognit. (ICPR), Aug. 2018, pp. 3814-3819.
+
+R. Sammouda, H. Aboalsamh, and F. Saeed, “Comparison between
+K mean and fuzzy C-mean methods for segmentation of near infrared
+fluorescent image for diagnosing prostate cancer,’ in Proc. Int. Conf.
+Comput. Vis. Image Anal. Appl., Jan. 2015, pp. 1-6.
+
+J. B. Janney, J. J. Christilda, S.S. Mary, and D. Haritha, “Early diagnosis
+of prostate cancer using image processing techniques,” in Proc. IEEE
+Int. Conf. Power, Control, Signals Instrum. Eng. (ICPCSI), Sep. 2017,
+pp. 2868-2871.
+
+T. A. Stamey, J. N. Kabalin, J. E. Mcneal, I. M. Johnstone, F. Freiha,
+E. A. Redwine, and N. Yang, “Prostate specific antigen in the diagnosis
+and treatment of adenocarcinoma of the prostate. IT. Radical prostatectomy
+treated patients,” J. Urol., vol. 141, no. 5, pp. 1076-1083, May 1989.
+
+W. J. Catalona, A. W. Partin, J. A. Finlay, D. W. Chan, H. G. Rittenhouse,
+R. L. Wolfert, and D. L. Woodrum, “Use of percentage of free prostate-
+specific antigen to identify men at high risk of prostate cancer when psa
+levels are 2.51 to 4 ng/mL and digital rectal examination is not suspi-
+cious for prostate cancer: An alternative model,” Urology, vol. 54, no. 2,
+pp. 220-224, Aug. 1999.
+
+J. H. Fowke, L. B. Signorello, S. S. Chang, C. E. Matthews,
+M. S. Buchowski, M. S. Cookson, F. M. Ukoli, and W. J. Blot, “Effects
+of obesity and height on prostate-specific antigen (PSA) and percentage of
+free PSA levels among African-American and Caucasian men,” Cancer,
+vol. 107, no. 10, pp. 2361-2367, Nov. 2006.
+
+R. B. Nadler, P. A. Humphrey, D. S. Smith, W. J. Catalona, and T. L. Ratliff,
+“Effect of inflammation and benign prostatic hyperplasia on elevated
+serum prostate specific antigen levels,” J. Urol., pp. 407-413, Aug. 1995.
+R. De Maesschalck, D. Jouan-Rimbaud, and D. L. Massart, ‘““The Maha-
+lanobis distance,’ Chemometrics Intell. Lab. Syst., vol. 50, no. 1, pp. 1-18,
+2000.
+
+K. I. Penny, “Appropriate critical values when testing for a single multi-
+variate outlier by using the Mahalanobis distance,” J. Roy. Stat. Soc. Ser.
+C, Appl. Statist., vol. 45, no. 1, pp. 73-81, 1996.
+
+97602
+
+[21]
+
+[22]
+
+[23]
+
+[24]
+
+[25]
+
+[26]
+
+[27]
+
+[28]
+
+[29]
+[30]
+
+[31]
+
+[32]
+
+C. Park, “A note on the chi-square test for multivariate normality based
+on the sample Mahalanobis distances,” J. Korean Stat. Soc., vol. 28, no. 4,
+pp. 479-488, 1999.
+
+C. L. Mallows, ““Some comments on CP,” Technometrics, vol. 42, no. 1,
+pp. 87-94, 2000.
+
+K. P. Burnham and D. R. Anderson, ‘‘Multimodel inference: Understand-
+ing AIC and BIC in model selection,” Sociol. Methods Res., vol. 33, no. 2,
+pp. 261-304, Nov. 2004.
+
+J. Miles, “R squared, adjusted R squared,” inWiley StatsRef: Statistics
+Reference Online. Hoboken, NJ, USA: Wiley, 2014.
+
+A. E. Hoerl and R. W. Kennard, “Ridge regression: Biased estimation
+for nonorthogonal problems,” Technometrics, vol. 12, no. 1, pp. 55-67,
+Feb. 1970.
+
+R. Tibshirani, “Regression shrinkage and selection via the lasso,” J. Roy.
+Stat. Soc. B, Methodol., vol. 58, no. 1, pp. 267-288, Jan. 1996.
+
+H. Zou and T. Hastie, “Regularization and variable selection via the elastic
+net,” J. Roy. Stat. Soc. B, Stat. Methodol., vol. 67, no. 2, pp. 301-320,
+Apr. 2005.
+
+M. Yuan, A. Ekici, Z. Lu, and R. Monteiro, ‘‘Dimension reduction and
+coefficient estimation in multivariate linear regression,” J. Roy. Stat. Soc.
+B, Stat. Methodol., vol. 69, no. 3, pp. 329-346, Jun. 2007.
+
+S. Wold, K. Esbensen, and P. Geladi, ‘“‘Principal component analysis,”
+Chemometrics Intell. Lab. Syst., vol. 2, nos. 1-3, pp. 37-52, 1987.
+
+I. T. Jolliffe, “A note on the use of principal components in regression,”
+J. Roy. Stat. Soc. C, Appl. Statist., vol. 31, no. 3, pp. 300-303, 1982.
+
+P. Geladi and B. R. Kowalski, “Partial least-squares regression: A tutorial,”
+Analytica Chim. Acta, vol. 185, pp. 1-17, Jun. 1986.
+
+N. K. Chlis, “Comparison of statistical methods for genomic signature
+extraction,” Tech. Univ. Crete, Chania, Greece, Tech. Rep., 2013.
+
+GONGLI LI was born in Zhengzhou, Henan,
+China, in 1997. He received the bachelor’s degree
+in statistics (data analysis major and mathematics
+minor) from The Australian National University,
+in June 2021, where he is currently pursuing the
+master’s degree in statistics.
+
+HAN LI was born in Gongyi, Zhengzhou, Henan,
+China, in 1998. She received the bachelor’s degree
+(Hons.) in accounting from Victoria University
+and Henan University, in 2020. She is currently
+pursuing the master’s degree in management
+finance with the University of Melbourne.
+
+Since 2020, she has been a Research Assis-
+tant with the Board of Directors Office, Strategic
+Research Department, Lian Chu Securities Com-
+pany Ltd. Her research interests include asset pric-
+
+ing, business analysis, corporate finance, financial engineering, and data
+analysis.
+
+Mrs. Li was a recipient of the Golden Key International Honor Society
+from Victoria University, in 2020.
+
+VOLUME 9, 2021

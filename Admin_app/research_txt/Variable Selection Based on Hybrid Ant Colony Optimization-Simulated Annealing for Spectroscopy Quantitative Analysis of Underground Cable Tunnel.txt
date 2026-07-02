@@ -1,0 +1,948 @@
+--- Page 1 ---
+Proceedings of the 37th Chinese Control Conference
+July 25-27, 2018, Wuhan, China
+
+Variable selection based on hybrid ant colony
+optimization-simulated annealing for spectroscopy quantitative
+analysis of underground cable tunnel
+
+Xuejian Shao, Gangjin Ye, Rongjie Han*
+
+State Grid Hangzhou Xiaoshan Power Supply Company, Beiganshan road 12, Xiaoshan,Hangzhou, Zhejiang, P. R. China
+E-mail: hanrongjiesg @ 163.com
+
+Abstract: Cable tunnel is widely used in urban electric power construction but environment of cable tunnel may contain toxic
+and harmful gas. To analysis the densities of different components in mixture gases, near-infrared(NIR) spectroscopy is adopted.
+However, full spectrum prediction model may be inaccurate and redundant. This paper proposes a hybrid ant colony optimization-
+simulated annealing variable selection method for spectroscopy quantitative analysis. The proposed method has two parts: the SA
+part calculate the fitness of new candidate solutions and determine whether to accept the new solution, the ACO part generates
+new candidate solutions based on the pheromone deposited on each variable and uses new solution to update the pheromone
+after the SA part has finished. To demonstrate the effectiveness of the proposed method, PLS with full spectrum, uninformative
+variable elimination by PLS, elastic net, genetic algorithm with PLS, ant colony optimization with PLS and the proposed method
+are used to build components quantitative analysis models based on real gas data and the results are compared and discussed.
+The experimental results verify the prediction precision of the proposed method is higher.
+
+Key Words: Variable Selection, Partial Least Square, Ant Colony Optimization
+
+1 Introduction
+
+Cable tunnel is an effective solution to the problem that
+the urban power load is increasing rapidly while the ur-
+ban space is very tense[1]. However, as the ventilation
+system in cable tunnel is not perfect and the environmen-
+t is closed, it is easy to accumulate toxic and harmful gas
+and a serious threat to the life safety of inspection staff[2].
+Near-Infrared(NIR) spectroscopy is a nondestructive and
+swift technique and has been used to analysis the densi-
+ties of different components in mixture gases[3]. Partial
+least square(PLS) can solve the multi-collinearity problem
+among the variables and is the most extensive used regres-
+sion method for spectroscopy[4, 5]. Nevertheless, spectral
+data commonly contains a large number of wavelengths and
+not all wavelengths are equally important for the regression
+model, even many wavelengths are useless, the PLS model
+with full wavelengths generally has low precision[6]. There-
+fore, wavelength selection is a vital step of NIR spectroscopy
+as it can filter the irrelevant wavelengths and simplify the
+calibration model.
+
+Some statistical method have been adopted to select the
+subset of the spectral wavelengths. A collapsed Gibbs sam-
+per was used to accomplish selection tasks[7]. A shotgun
+stochastic search algorithm was adopted to explores the vast
+space of causal configurations by concentrating efforts on
+the configurations with non-negligible probability[8]. An
+é,—penalized maximum likelihood estimator was employed
+to select relevant variables[9]. Based on convex optimiza-
+tion, a sorted L-one penalized estimation was proposed and
+implemented easily[10]. An improved PMI-based approach
+was proposed to select the input variables[11]. Mixed in-
+teger second-order cone programming formulations were p-
+resented for selecting the best subset of variables[12]. Re-
+current relative variable importance measure was used as
+a criterion for variable selection[13]. The minimum re-
+dundance maximum relevance procedure made trade-off be-
+
+tween relevance and redundancy while performing variable
+selection[14]. An exponentially decreasing function was
+employed in the variable combination population analysis
+method, this method calculated the frequency of each vari-
+able appearing in the best sub-models and took the variables
+with higher frequency[15]. Random forests were adopted
+to estimate the importance of variables and rank variables,
+then, variables are picked based on the ranking results[16].
+These statistic-based wavelength selection method estimate
+the importance of each variable directly according to the s-
+tatistical features of the prediction model. Uninformative
+variable elimination by PLS(UVE-PLS) is a classical wave-
+length selection method and it evaluates the importance of
+each wavelength by the regression coefficients[17]._ UVE-
+PLS has been widely applied in spectroscopy analysis and
+it shows good robustness and predictive accuracy compared
+with other statistic-based variable selection methods [18—
+20]. However, UVE-PLS would be affected by generat-
+ed random noise variables and the selection results are dis-
+persed in the spectrum[21]. Elastic net is a regularized re-
+gression method and it belongs to the penalized least square
+and employs the linear combination of the £; and @ penal-
+ties as penalty function[22]. Elastic net can select groups
+of variables but the quality of selection result depends on
+the parameters elastic net needs. Besides, elastic net may
+be sensitive to the outliers[23]. Because the variable selec-
+tion scheme can be represented as a vector consisting of 0
+and 1 which is just like the gene encoding used in genet-
+ic algorithm(GA), GA-PLS is the mostly used method for
+spectral data where PLS plays as the fitness function[24—
+26]. Ant colony optimization(ACO) is a stochastic opti-
+mization approach which imitates the ant colony systems.
+The choices ants make are influenced by the rule that the
+larger the amount of pheromone deposited on a particular
+path, the larger probability an ant selects this path[27]. Al-
+though ACO is a population-based approach and has been
+successfully applied to several combinational optimization
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Libra Bownloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+problems[28-—30], there are still some limitations such as low
+convergence speed and the tendency to fall into local min-
+ima. Simulated annealing(SA) algorithm is a local search
+algorithm, which starts with some initial solutions and im-
+proves the current solution by local adjustment, and accepts
+the worse solution with a certain probability to avoid falling
+into the local optimum.
+
+In this paper, we proposed a hybrid ant colony
+optimization-simulated annealing variable — selection
+method(HACOSA). The proposed method has two parts:
+the SA part calculate the fitness of new candidate solutions
+and determine whether to accept the new solution, the
+ACO part generates new candidate solutions based on
+the pheromone deposited on each variable and uses new
+solution to update the pheromone after the SA part has
+finished. Because the proposed method can accept worse
+solutions and produce new solutions more reasonable, the
+search ability will be improved and the premature con-
+vergence can be lightened. The root-mean-square error of
+cross-validation(RMSECYV) is taken as the fitness function
+for the proposed method, the prediction model of spectral
+data is built by PLS with the selected wavelengths. To
+demonstrate the effectiveness and precision of the model,
+the results of the proposed method were compared with PLS
+with full wavelengths, UVE-PLS, elastic net, GA-PLS and
+ACO-PLS.
+
+The structure of the rest of this paper is as follows: Section
+2 gives a review of the relevant wavelength selection meth-
+ods and elaborate the proposed method. Section 3 discussed
+the experimental results and section 4 concludes the paper.
+
+2 Relevant methods
+
+2.1 Partial least squares(PLS)
+
+Partial least squares maps the independent variables X
+and the dependent variables Y into the low-dimensional fea-
+ture space respectively. The regression equations of PLS can
+be expressed as :
+
+Y =UQ™+ By =) wal + Ey (1)
+i=l
+
+X=TP"+Ex = 5° tip! + Ex (2)
+i=1
+
+where T = (t1, to, ...,t-) € R"*%” and U = uy, ua, ..., Ur €
+R”"*" are the latent variables of X and Y, respectively;P =
+(pi, p2, Pr) € R™*"and Q = (q1, 425+ dr) € R'*" are
+the loading matrices of X and Y, respectively; ris the number
+of latent vectors; Ex € R"*™ and Ey € R"*' are the error
+matrices of X and Y, respectively.
+
+The linear relation between T and U can be presented as:
+
+U=TBt+e (3)
+
+where 3 = diag[G1, G2,...,6,] € R”*" is the regression
+coefficient matrix and ( can be obtained by:
+
+B=(T'T) 'T'U (4)
+
+When we use the obtained model for prediction. For a new
+input independent variable matrix Xy-ew, its latent variable
+
+Trew is calculated first. Then, the predictions are computed
+by:
+
+2.2 UVE-PLS
+
+Uninformative variable elimination method is developed
+to eliminate uninformative variables for calibration of NIR
+data. In this method, artificial noise variables are combined
+with the original variables as a reference to pick up those
+variables which play a less important role in the model than
+the noise variables. Then, PLS is performed on the extended
+matrix and a regression coefficient vector b = [by, ba, ..., bn]
+is calculated through a leave-one-out procedure. The criteri-
+on value of each variable are assessed by their stability which
+is defined as:
+
+_ mean(b;) 6)
+*5 ~~ std(b;) (
+where mean(b;) and std(b;) are the mean and standard de-
+viation of the regression coefficients of variable 7. Finally,
+the variables whose stability value is less than the maximum
+stability of the noise variables are treated as uninformative
+and will be eliminated.
+
+2.3 Elastic net
+
+The penalized regression with variable selection method
+almost not considers the correlation between variables. E-
+lastic net is the variable selection method for groups of pre-
+dictors, and it is still a member of penalized least squares.
+The penalty function is a linear combination of the L, and
+the Lz penalties. Because the Lz penalty is strict convexi-
+ty, elastic net could determine the correlated variables to be
+in or out of the model at the same time; namely, it realizes
+the group selection for variables. The elastic net penalty is a
+convex combination of the LASSO with correlated data, and
+specially, elastic net overcomes the limitations of LASSO
+with the number of predictors being bigger than the number
+of observations. Elastic net is a variant of the LASSO. For
+the parameter a of the elastic net being 0 or 1, elastic net
+would become LASSO or the ridge regression, respectively.
+
+2.4 GA-PLS
+
+GA is a famous and popular heuristic optimization algo-
+rithm. It imitates the natural selection and genetic mechanis-
+m. GA-PLS, which combines GA and PLS, is the frequently
+used method for NIR data because wavelength selection is
+a combinatorial issue. This method generates a population
+of chromosomes randomly. Each chromosome is coded by a
+binary vector and each bit in this vector indicates the wave-
+length is selected or discarded, respectively. The length of
+the vector equals the number of all the wavelengths. PLS
+plays as an evaluation method to calculate the fitness of the
+initial chromosome. Then, GA would creates new genera-
+tions by selecting, crossovering and mutating. Thus an e-
+volving mechanism is established and repeated until a ter-
+mination condition is reached. Finally, an optimal subset of
+spectral wavelengths is found which is the chromosome with
+the lowest global fitness.
+
+2.5 ACO-PLS
+
+ACO is a stochastic optimization approach and is inspired
+by the behavior of real ant colonies. The conventional A-
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Libra Bownloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+CO algorithm was designed for solving ordering problems
+such as traveling salesman problem. Here, the variable se-
+lection problem can be expressed as an ant moves in a N-
+dimensional search space where N represents the number of
+variables, the motion of ant is restricted to 0 or 1 on each
+variable which means the variable is discarded or selected.
+The pheromone is left on each variable and are divided into
+two kinds, 7;9 and 7;; which represent the pheromone of a
+variable 7 taking O or 1, respectively. The variable selection
+
+strategy of ACO is shown as follows:
+arg max(Tjg, Ti1) t < to
+a (7)
+
+{ Div = Tiv/(Ti0 + Ti1) VU € (0,1) t > to
+
+where tg is threshold set by priori knowledge, ¢ is a random
+number between 0 and 1, if ¢ is smaller than to, then ant
+takes the state with bigger pheromone directly, otherwise,
+ant chooses state by roulette selection.
+
+The pheromone on each variable update according to the
+following formulas:
+
+Tiv(k +1) = ptiv(k) + Ati, v € (0,1) (8)
+
+where Fi-54 represents optimal fitness of this iteration or
+global optimal fitness, Q is a constant. The pheromone is
+updated with the solution of each iteration by default and is
+updated with global optimum solution every c times. The pa-
+rameter p and Q affect the algorithm as follows: When the p
+is small, the pheromone on the node decays rapidly, the con-
+vergence of the algorithm is improved, but the algorithm is
+easy to fall into the local optimum. The higher the Q is, the
+higher the convergence of the algorithm is, but it will lead to
+the decrease of search space and the local optimization. The
+range for parameter p and Q is defined in table1[31]. The
+best parameters for different target can be obtained by grid
+search.
+
+Table 1: The variable parameters
+
+Parameter Value Range
+p O0<p<l
+Q 100 < Q < 500
+
+In the ACO-PLS method, m™ ants select variables for-
+m all N variables according to the formulas7. Then, the
+pheromone is updated based on equations8,9. This process
+is iterated until the minimum error criterion is attained or the
+number of iteration reaches a user defined limit.
+
+2.6 HACOSA-PLS
+3 Proposed method
+
+In the ACO-PLS method, the solution of each iteration is
+the solution with lowest fitness in this iteration, this will lead
+to fall into local minima. To overcome this limit, this paper
+proposed a hybrid ant colony optimization-simulated anneal-
+ing variable selection method and this method has two parts:
+SA part and ACO part. The SA part calculate the fitness of
+new candidate solutions and determine whether to accept the
+new best solution, the ACO part generates new candidate so-
+lutions based on the pheromone deposited on each variable
+and uses new solution to update the pheromone after the SA
+
+So
+©
+
+Absorbance
+o
+for)
+
+0.2 L L L L L L
+500 1000 1500 2000 2500 3000 3500 4000 4500
+
+Wave number [om]
+
+Fig. 1: The spectra of the gas data
+
+part finished. The process of this method can be described
+as follows:
+Step 1: set initial temperature To and initial candidate so-
+lutions, calculate the fitness of each candidate solutions and
+take the minimum fitness as the current best fitness fo,,,.
+Step 2: generate new candidate solutions based on the ACO
+algorithm, calculate the fitness of new solutions and find new
+best fitness few and the solution corresponding fnew, Snews
+compute the difference between new best fitness and current
+best fitness Af = frew — feur-
+Step 3: Use simulated annealing strategy to accept new so-
+lution: if Af < 0, take sy as the solution of this iteration,
+otherwise, accept $e. with probability P = exp(—Af/T).
+Step 4: lower the temperature T according to the following
+equations:
+
+T=Thea (10)
+
+where t is the current number of iterations, a is a constant
+which is smaller than 1.
+
+Step 5: repeat step 2 step 4 NC times, NC is the maximum
+number of iterations, then output the final selection solution
+and its fitness.
+
+4 Experimental results
+
+Real cable tunnel gas samples were used in the experi-
+ments. These samples consist of 189 mixtures of carbon
+monoxide(CO), carbon dioxide(CO2) and methane(CH,) at
+different concentrations. The densities were 0-0.4083ppm,
+0-0.3818ppm and 0-0.4598ppm, respectively. The ab-
+sorbance was measured by a USB2000+fiber optic spec-
+trometer. The wavelength range was form 549.44 to
+4238.28cm~! with a resolution of 7.72cm~!. Each spec-
+trum contains 473 wavelengths. One of the spectra of the
+cable tunnel gas data is shown in figurel.
+
+For the experiments, the data set was divided into calibra-
+tion set and validation set with respect to the shutter group-
+ing strategy which lets the concentrations of each component
+vary in a roughly same range. One sample in chosen into the
+validation set in every four samples while the other four sam-
+ples are into the calibration set. The calibration set was used
+for building the prediction model and the validation set was
+used for evaluating the effectiveness of the model.
+
+To ensure the fairness of the experiment, the size of pop-
+ulations of GA-PLS, ACP-PLS and HACOSA-PLS were al-
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Libra Bownloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+Table 2: Experiment Results for CO
+
+RMSECV  RMSEP — R” R2, RZ CR(%)
+Carbon monoxide
+PLS 178.0842 143.4193 0.9963 0.9595 0.9677 0
+
+UVE-PLS 83.0577 91.422 0.9904 0.9843. 0.987 92.39
+
+Elastic net 224.9543 223.6879 0.9566 0.9225 0.9300
+GA-PLS 101.2388 86.1281 0.9994 0.9825 0.9911 52.01
+ACO-PLS 90.9424 79.6182 0.9988 0.9835 0.9900 51.11
+HACOSA-PLS — 66.6172 59.5474 0.9992 0.9916 0.9941 50.95
+
+(a)
+
+(b) (c)
+
+3500 C 3500
+3000 3000
+@
+2 2500 2500
+
+® 2000 2000
+
+dict
+predicted value
+
+2 1500 1500
+5
+1000 aa 1000
+
+500 YW 500
+
+3500
+
+3000
+
+2500
+
+2000
+
+predicted value
+
+1500
+1000
+
+Fo
+
+oF
+0 500 1000 1500 2000 2500 3000 3500
+measured value
+
+(d)
+
+ok
+0 500 1000 1500 2000 2500 3000 3500 0
+measured value
+
+500 1000 1500 2000 2500 3000 3500
+measured value
+
+(e) (fy
+
+3500 é 3500
+3000 7 3000
+2500
+
+2000
+
+e
+%
+8
+8
+8
+predicted value
+
+1500
+1000 3 1000
+
+500 a 500
+
+3500
+
+3000
+
+2500
+
+2000
+
+predicted value
+
+1500
+
+1000
+
+500
+
+of
+© 500 1000 1500 2000 2500 3000 3500
+measured value
+
+0
+0 500 1000 1500 2000 2500 3000 3500
+measured value
+
+0
+0 500 1000 1500 2000 2500 3000 3500
+measured value
+
+Fig. 2: Predicted value vs. measured value scatter diagram of different methods for CO.(a)PLS (b)UVE-PLS (c)elastic net
+
+(d)GA-PLS (e)ACO-PLS (f)HACOSA-PLS
+
+1 set to be 10 and the maximum iterations is 100. For
+GA-PLS, the probability of crossover and mutation were
+set to 0.6 and 0.1, respectively. For the ACO and HA-
+COSA, p and @ are determined by grid search, the best
+value of p and Q are not the same for different gas, to
+is set to 0.1. All these methods are based on PLS, the
+number of latent variables depend on the minimum of the
+root mean-square error of cross-validation(RMSECV) and
+the latent variables for each individual in population are re-
+determined at every iteration for GA-PLS, ACO-PLS and
+HACOSA-PLS. For elastic net, the SpaSM toolbox of MAT-
+LAB(www2.imm.dtu.dk/projects/spasm/) is used in the ex-
+periments. The parameter of a of elastic net is set to 0.1.
+
+In this experiment, the root meat-square of pre-
+diction(RMSEP), squared correlation coefficient of
+calibration(R2), squared correlation coefficient of
+prediction(R>), and squared correlation coefficient of
+cross validation(R2,,) are adopted as indicators to compare
+the predictive ability of the six methods.
+
+For the experiments of the paper, PLS, UVE-PLS, elastic
+net, GA-PLS, ACO-PLS and HACOSA-PLS are implement-
+ed in MATLAB 8.6. The running environment is a person-
+al computer with a AMD FX(tm)-8350 CPU and 16 GB of
+RAM. The operation system is Microsoft Windows 7 Ulti-
+mate.
+
+Table2 shows a comparison of predictive ability if the six
+methods for CO and figure5 shows the selection of p and
+
+@. The best p and Q for C'O2 is 0.94 and 500, respective-
+ly. The most accurate prediction was realized via HACOSA-
+PLS method with a RMSEP value of 66.6382, the most i-
+naccurate method was produced by elastic net. The CR of
+HACOSA-PLS was lowest which means all the other meth-
+ods eliminate some useful variables. Therefore, the effec-
+tiveness of HACOSA-PLS was the highest. The prediction
+value and measured value scatters of the six methods are
+shown in fig2. The points in PLS and elastic net are very far
+away from the diagonal line and the points are distributed on
+a large area on the diagram. The performance of UVE-PLS
+is better than PLS and elastic net but the points in UVE-PLS
+are still not as close as GA-PLS, ACO-PLS and HACOSA-
+PLS. The points in HACOSA-PLS are closest to the line on
+both side. The prediction ability of HACOSA-PLS is the
+best for CO.
+
+Table3 shows a comparsion of predictive ability of the six
+methods for CO and figure6 shows the selection of p and
+Q. The best p and Q for COz is 0.92 and 500, respectively.
+The most accurate prediction was done via HACOSA-PLS
+method with the lowest RMSEP value of 121.7408. By con-
+trary, the most inaccurate prediction was produced by PLS.
+The R. of HACOSA-PLS was also the highest. So, the
+effectiveness of the HACOSA-PLS was also the highest in
+COz case. The scatters of prediction value vs measure value
+was given in fig3. The PLS failed to hold the points close to
+the diagonal line. UVE-PLS ,GA-PLS and ACO-PLS per-
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Libra Béwnloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+Table 3: Experiment Results for CO2
+
+RMSECV = RMSEP
+
+R2
+
+y}
+Rey
+
+R2
+
+P
+
+CR(%)
+
+Carbon dioxide
+PLS
+UVE-PLS
+Elastic net
+GA-PLS
+ACO-PLS
+HACOSA-PLS
+
+44.0522
+34.7112
+189.9251
+47.587
+38.0563
+37.1295
+
+145.2504
+140.9341
+173.6985
+127.4033
+143.2892
+79.3963
+
+0.9998
+0.9995
+0.9978
+0.9995
+0.9997
+0.9996
+
+0.9983
+0.9989
+0.9952
+0.9980
+0.9989
+0.9989
+
+0.9836
+0.9843
+0.9955
+0.9968
+0.9837
+0.9949
+
+92.81
+
+52.01
+50.11
+50.95
+
+(a)
+
+(b)
+
+(c)
+
+5000 5000 5000
+4000 4000 4000
+2 2g g
+3 3 2
+$ $ $
+5 3000 = 3000 5 3000
+2 2 g
+S a} S
+8 3B 8
+2000 £ 2000 $ 2000
+1000 1000 1000
+0 0 0
+0 1000 2000 3000 4000 5000 0 1000 2000 3000 4000 5000 0 1000 2000 3000 4000 +5000
+measured value measured value measured value
+(d) (e) (f
+5000 5000 5000
+4000 4000 4000
+© ° ®
+2 2 3
+gs g s
+= 3000 = 3000 = 3000
+8 8 8
+as] 3 as)
+3 3 8
+£ 2000 2 2000 2 2000
+1000 1000 1000
+0 0 0
+0 1000 2000 3000 4000 5000 0 1000 2000 3000 4000 5000 0 1000 2000 3000 4000 +5000
+
+measured value
+
+Fig. 3: Predicted value vs. measured value scatter diagram of different methods for CO2.(a)PLS (b)UVE-PLS (c)elastic net
+
+(d)GA-PLS (e)ACO-PLS (f)HACOSA-PLS
+
+(a)
+
+measured value
+
+(b)
+
+measured value
+
+(c)
+
+5000 5000 5000
+4000 4000 4000
+® @ ®
+2 2 2
+$ $s $
+5 3000 5 3000 % 3000
+2 2 g
+S a} S
+8 B 8
+§ 2000 5 2000 § 2000
+1000 1000 1000
+0 0 ol4
+0 1000 ©2000 ©3000 ©4000-5000 0 1000 2000 ©3000 ©4000 +5000 0 1000 ©2000 +3000 4000-5000
+measured value measured value measured value
+(a) (e) ()
+5000 5000 5000
+4000 4000 4000
+® ° °
+S S S
+3 cc 3
+$ $ s
+5 3000 3000 % 3000
+3 3 3
+as] 3 as)
+3 3 8
+§ 2000 § 2000 § 2000
+1000 1000 1000
+0 0 0
+0 1000 ©2000 ©3000 ©4000 +5000 0 1000 2000 ©3000 ©4000 +5000 0 1000 ©2000 ©3000 4000-5000
+
+measured value
+
+measured value
+
+measured value
+
+Fig. 4: Predicted value vs. measured value scatter diagram of different methods for CH4.(a)PLS (b)UVE-PLS (c)elastic net
+(d)GA-PLS (e)ACO-PLS (fy) HACOSA-PLS
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Libra Bownloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+Table 4: Experiment Results for CH4
+
+RMSECV  RMSEP — R” R2, RZ CR(%)
+Methane
+PLS 55.5837 55.4243 0.9997 0.9990 ~—-0.9990 0
+UVE-PLS 44.5515 50.0313 0.9997 0.9993 0.9991 53.49
+Elastic net 275.7399 292.5431 0.9985 0.9972 0.9975
+GA-PLS 45.8029 50.2348 0.9995 0.9992 0.9992 49.05
+ACO-PLS 42.2764 50.0283 0.9996 0.9993 0.9991 49.05
+HACOSA-PLS — 35.2435 45.0309 0.9998 0.9996 0.9993 48.41
+4-7
+90
+40 4
+85 4
+39 4
+>
+S o i 38 4
+2 =
+zw 7-4 a
+37 4
+70 4
+36 4
+0.4
+65 >
+100 35 ts
+“ Q ” soo p “ a“ 300 Q 400 5000.95 *
+Fig. 5: Grid search of p and Q for CO Fig. 7: Grid search of p and Q for CH,
+nearside the diagonal line and some points are even directly
+aa - on the line in HACOSA-PLS and points are slightly off the
+diagonal when the value is above 2700.
+37 4
+a6 5 Conclusions
+> 84 In this paper, a variable selection based on HACOSA
+Hl 4 | is proposed and is combined with PLS for predicting the
+z concentrations of various components of real NIR spectral
+
+wo
+@
+1
+
+wo
+i)
+1
+
+8
+!
+
+datasets. The proposed method has some advantages as fol-
+lows. First, the prediction model built based on the wave-
+lengths selected by the proposed method is more precise.
+
+30 a an os Second, the proposed method uses Meropolis criterion to ac-
+T 0.92 . . . .
+500 400 300 300 Tag 0-9 cept a new solution which can avoid the premature conver-
+1000.86 .
+Q p
+
+Fig. 6: Grid search of p and Q for CO
+
+formed better than PLS but the points in HACOSA-PLS are
+much closer than points in these three methods. However,
+the points near 4000 is far away from the line obviously in
+PLS, UVE-PLS, GA-PLS, ACO-PLS and HACOSA-PLS. It
+can be inferred that this point may be a outlier point.
+
+Table4 presents a comparison of prediction ability of the
+six methods for CH, and figure7 shows the selection of p and
+Q. The best p and @ for C'H, is 0.88 and 400, respectively.
+HACOSA-PLS gave the lowest RMSECV which consistent
+with the goals of optimization and the most accurate predic-
+tion was also achieved by HACOSA-PLS with the RMSEP
+value of 46.6555. The effectiveness of the HACOSA-PLS
+method was also the highest in CH, case. The prediction val-
+ue and measured value scatters of the six methods are shown
+in fig4. For the points below 2700, most of the points are
+
+gence under a certain extent. The experiments results ver-
+ify that the proposed method has higher predicative ability.
+Therefore, the HACOSA-PLS is an efficient variable selec-
+tion method and can help to achieve more accurate predic-
+tions and can be applied on various types of spectra.
+
+References
+
+[1] M. Luo, Z. Zhou, H. Li and Y. Luo, Research and development
+of the smart telemonitor system for power cable tunnel, Trans-
+mission and distribution conference and exposition(IEEE PES
+T&D2010), New Orleans, LA, USA, 19-22 April 2010: 1-5.
+
+[2] W. Song, L. Liu, X. L. Zhou and C. J.Wang, Design of a micro
+cable tunnel inspection robot, Second International Conference
+on Mechanical Engineering and Automation Science(ICMEAS
+2016), Singapore, 13-15 October, 2016: 12-32.
+
+[3] X. F. Mao, X. L. Zhou, L. Zhai and Q. X. Yu, Dissolved gas-
+in-Oil analysis in transformers based on near-infrared photoa-
+coustic spectroscopy, International Journal of Thermophysics,
+Vol.36, No.5: 940-946, 2015.
+
+[4] A. J. Fernndez-Espinosa, Combining PLS regression with
+portable NIR spectroscopy to on-line monitor quality param-
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Libra BGwnloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+eters in intact olives for determining optimal harvesting time,
+Talanta, Vol.148:216-228, 2016.
+
+[5] Y. X. Wang, H. Cao, Y. Zhou and Y. B. Zhang, Nonlin-
+ear partial least squares regressions for spectral quantitative
+analysis, Chemometrics and Intelligent Laboratory Systems,
+Vol.148:32-50, 2015.
+
+[6] Deng B C, Yun Y H, Ma P, et al. A new method for wave-
+length interval selection that intelligently optimizes the loca-
+tions, widths and combinations of the intervals, Analyst, 2015,
+140(6):1876-85.
+
+[7] A. White, J. Wyse and T. B. Murphy, Bayesian variable selec-
+tion for latent class analysis using a collapsed Gibbs sampler,
+Statistics and Computing, Vol.26, No.1: 511-527, 2016.
+
+[8] C. Benner, C. C. Spencer, et.al, FINEMAP: efficient variable
+selection using summary data from genome-wide association
+studies, Bioinformatics, Vol.32, No.10: 1493-1501, 2016.
+
+[9] S. Royo and P. C. Manuel, Finite mixture regression: A sparse
+variable selection by model selection for clustering, Electronic
+Journal of Statistics, Vol.9, No.2:1—30, 2015.
+
+[10] M. Bogdan, et.al, SLOPE-Adaptive variable selection vi-
+a convex optimization, Annals of Applied Statistics, Vol.9,
+No.3:1103-1140, 2015.
+
+[11] X. Li, H. R. Maier and A. C. Zecchin, Improved PMI-based
+input variable selection approach for artificial neural network
+and other data driven environmental and water resource mod-
+els, Environmental Modelling and Software, Vol.65:15-29,
+2015.
+
+[12] R. Miyashiro and Y. Takano, Mixed integer second-order
+cone programming formulations for variable selection in lin-
+ear regression, European Journal of Operational Research,
+Vol.247:721-731, 2015.
+
+[13] S. Szymezak, et.al, r2VIM: A new variable selection method
+for random forests in genome-wide association studies, BioDa-
+ta Mining, Vol.9:1—7, 2016.
+
+[14] J. R. Berrendero, A. Cuevas and J. L. Torrecilla, The mRM-
+R variable selection method: a comparative study for func-
+tional data, Journal of Statistical Computation and Simulation,
+Vol.86, No.5: 891-907, 2016.
+
+[15] Y. H. Yun, et.al, Using variable combination population anal-
+ysis for variable selection in multivariate calibration, Analytica
+Chimica Acta, Vol.862: 14-23, 2015.
+
+[16] R. Genuer, J. M. Poggi and C. Tuleau-Malot, Variable selec-
+tion using random forests, Pattern Recognition Letters, Vol.31,
+No.14: 2225-2236, 2016.
+
+[17] W. Cai, Y. Li and X. Shao, A variable selection method based
+on uninformative variable elimination for multivariate calibra-
+tion of near-infrared spectra, Chemometrics & Intelligent Lab-
+oratory Systems, Vol.90, No.2: 188-194, 2008.
+
+[18] G. Tong, et.al, Characterization of a pesticide formulation by
+medium wave near-infrared spectroscopy with uninformative
+variable elimination and successive projections algorithm, An-
+
+alytical Letters, Vol.47, No.15: 2570-2579, 2014.
+
+[19] C. Tan, et.al, A simple ensemble strategy of uninformative
+variable elimination and partial least-squares for near-infrared
+spectroscopic calibration of pharmaceutical products, Vibra-
+tional Spectroscopy, Vol.58, No.1: 44-49, 2012.
+
+[20] N. Omidikia and M. Kompany-Zareh, Uninformative vari-
+able elimination assisted by GramCSchmidt Orthogonaliza-
+tion/successive projection algorithm for descriptor selection
+in QSAR, Chemometrics & Intelligent Laboratory Systems,
+Vol.128, No.5: 56-65, 2013.
+
+[21] M. Goodarzi and W. Saeys, Selection of the most informative
+near infrared spectroscopy wavebands for continuous glucose
+monitoring in human serum, Talanta, Vol.146: 155-165, 2016.
+
+[22] N. Xiao and Q. S. Xu, Multi-step adaptive elastic-net: reduc-
+
+ing false positives in high-dimensional variable selection, Jour-
+nal of Statistical Computation & Simulation, Vol.85, No.18:
+
+3755-3765, 2015.
+
+[23] M. H. R. Khan and J. E. H.Shaw, Variable selection for sur-
+vival data with a class of adaptive elastic net techniques, Statis-
+tics and Computing, Vol.26, No.3:725-741, 2016.
+
+[24] Z. Li, Wavelength Selection for Quantitative Analysis in Tera-
+hertz Spectroscopy Using a Genetic Algorithm, IEEE Transac-
+tions on Terahertz Science and Technology, Vol.6, No.5: 658—
+663, 2016.
+
+[25] M. Arakawa, Y. Yamashita and K. Funatsu, Genetic
+algorithm-based wavelength selection method for spectral cal-
+ibration, Journal of Chemometrics, Vol.25, No.1:10—19,2011.
+
+[26] H. Khajehsharifi, E. Pourbasheer, Genetic-Algorithm-Based
+Wavelength Selection in Multicomponent Spectrophotomet-
+ric Determination by PLS: Application on Ascorbic Acid and
+Uric Acid Mixture, Journal of the Chinese Chemical Society,
+Vol.55, No.1:163-170, 2013.
+
+[27] M. Dorigo, M. Birattari and T. Stutzle, Ant colony optimiza-
+tion, IEEE Computational Intelligence Society, Vol.1, No.4:
+28-39, 2006.
+
+[28] M. Kefayat, A. L. Ara and S. A. N. Niaki, A hybrid of an-
+t colony optimization and artificial bee colony algorithm for
+probabilistic optimal placement and sizing of distributed en-
+ergy resources, Energy Conversion & Management, Vol.92,
+No.3:149-161, 2015.
+
+[29] J. Eaton, S. Yang and M. Mavrovouniotis, Ant colony op-
+timization with immigrants schemes for the dynamic railway
+junction rescheduling problem with multiple delays, Soft Com-
+puting, Vol.20, NO.8: 2951-2966, 2016.
+
+[30] W. Gu, et.al, Parallel Performance of an Ant Colony Opti-
+mization Algorithm for TSP, 8th International Conference on
+Intelligent Computation Technology and Automation (ICICTA
+2015), Nanchang, China, 14-15 June 2015: 625-629.
+
+(31] D. Gaetner and K. Clark, On Optimal Parameters for An-
+t Colony Optimization algorithms, International Conference on
+Artificial Intelligence, Icai 2005, Las Vegas, Nevada, Usa, June
+27-30. DBLP, 2005:83-89.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Libra Bownloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.

@@ -1,0 +1,150 @@
+--- Page 1 ---
+2024 36th International Conference on Software Engineering Education and Training (CSEE&amp;T) | 979-8-3503-7897-9/24/$31.00 ©2024 IEEE | DOI: 10.1109/CSEET62301.2024.10663042
+
+Using Generative Artificial Intelligence Tools in
+Software Engineering Courses
+
+Soma Datta
+Department of Engineering
+University of Houston- Clear Lake
+Houston, USA
+0000-0003-3701-6957
+
+This pilot study focuses on allowing students to use
+generative Artificial intelligence (AJ) tools for their learning
+and assignments. Therefore, the study looks to improve the
+assignments to assess their learning. Students in their course
+have both formative and summative assessments. Both these
+assessments consist of writing, quizzes, and presentations.
+These students are both from the undergraduate and graduate
+levels. The study seeks to make the assessments sustainable
+for all teaching levels. The change in writing assessment
+would help to assess students better. The assignments are
+tested on ChatGPT and Bard to check if a student gets a
+passing grade using an AI tool.
+
+The research question for this study is: do instructors need
+to redesign their assessments with the dawn of widely
+available AI tools?
+
+The data set used in this study was 39 undergraduate
+students and 30 graduate students. These students were from
+both the Fall and Spring semesters. The maximum class size
+was 19 students. The pilot study was done on software
+engineering in the course requirements engineering, into
+software engineering, and agile software development
+courses.
+
+As evaluated in [1], this study focuses on software
+engineering courses. The formative assignments are typical
+questions from the textbook that are peer-reviewed. These
+assessments help them to read their peer’s viewpoints. It is a
+requirement for course completion. They also get graded by
+their peers. Assignments graded by their peers are not added
+to their final grade. Since these are directly from textbooks,
+the AI tools [2] do not affect them.
+
+In the past, the summative assignments [3] were writing
+and projects. In this study, these writing assessments are
+reviewed to be tested for learning. Students are allowed to use
+any AI tool for their writing assessments. Hence, it is difficult
+to identify if the student has learned the given topic. However,
+they cite any AI material used as they did earlier for other
+references. These assessments need to be modified.
+
+They have several writing assessments; students present
+some assignments in in-person classes. The challenge the
+instructor faces is the extra time needed to have them present.
+Class presentation activity would be challenging to implement
+in a large class.
+
+Before the dawn of these AI tools that are freely available,
+such as ChatGPT/Bard, one of the writing assessments still
+works well. That is the lighting talk assessment. In this
+assessment, students are given a topic ahead of time, and they
+prepare 15 slides along with a five-minute presentation. They
+present this in class while having the slides automatically
+scroll. This has proved to be a helpful learning assessment
+because they have to practice well before their presentation.
+This assessment has still proved to work well in these two
+
+XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE
+
+semesters for in-person classes. Hence, no changes were
+required.
+
+For another assignment, as a pilot study, students prepare
+lectures for the given slides. The feedback from students was
+as follows. They wanted the instructor to lecture instead of
+listen to their peers. They said it was too much work and
+would instead prepare for the class and do a voice-over of the
+given slides. While discussing with students, they would be
+ready to take quizzes or knowledge check questions in class
+during lecture time.
+
+A short answer type assessment with multiple choices,
+true/false, and fill-in-the-blanks for each chapter helped better
+for assessment. Students were asked to be prepared to take the
+quiz during class time. This assessment worked well in
+assessing if the student came prepared to class and understood
+the topic discussed. Various writing assignments were
+converted to short-type, quick class assessments.
+
+In a different in-class writing assessment, students had to
+be creative when asked to present their writing assessment in
+five minutes or shorter. These assessments also had a
+question-answer session. Hence, students had to understand
+the concept. This assignment still works well. Thus, it can
+safely be concluded that in-class assessment can continue with
+little supervision.
+
+Another writing assessment was a two-page writing on a
+given topic. Most students did well. Most students in these
+semesters have used AI tools. After checking the topic using
+Al tools, it was found that it gives students a good grade.
+Hence, this assessment needs to be revised to evaluate student
+learning better. A writing assessment integrated with a
+presentation or Q&A in class could still be safe for assessing
+students' learning.
+
+In another course in which project-based learning [4] was
+the fundamental pedagogy; students use various open sources
+to develop their projects. Students create their project
+component-based and use APIs to build the project. They have
+added machine learning to their software product. Some of the
+tools they have started using are ChatDev IDE and Devika.
+Project-based learning still works well with the availability of
+AI tools.
+
+In the future, the study will test the assessments for online
+students. Online students might not be available at any time
+convenient to the instructor. Hence, in the future, this study
+will find ways to add online students.
+
+Keywords— Generative Artificial Intelligence, Software
+Engineering, Assessment, AI tools
+
+Reference
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+1. Nikolic S, Daniel S, Haque R, et al (2023) ChatGPT versus 3. Burke K (2014) Balanced Assessment: From Formative to
+
+engineering education assessment: a multidisciplinary and multi- Summative. Solution Tree, Bloomington, UNITED STATES
+institutional benchmarking and analysis of this generative artificial
+intelligence tool to investigate assessment integrity. European Journal 4. Helle L, Tynjala P, Olkinuora E (2006) Project-based learning in
+
+of Engineering Education 48:559-614.
+
+: post-secondary education--theory, practice and rubber sling shots.
+https://doi.org/10.1080/03043797.2023.2213169
+
+Higher Education 51:287-315
+
+2. Bull C, Kharrufa A (2023) Generative AI Assistants in Software [1]
+Development Education: A vision for integrating Generative AI into
+educational practice, not instinctively defending against it. arXiv.org.
+https://doi.org/10.48550/arxiv.2303.13936
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.

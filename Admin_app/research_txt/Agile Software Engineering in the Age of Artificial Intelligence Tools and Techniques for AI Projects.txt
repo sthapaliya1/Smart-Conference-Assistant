@@ -1,0 +1,603 @@
+--- Page 1 ---
+2025 World Skills Conference on Universal Data Analytics and Sciences (WorldSUAS) | 979-8-3315-3925-2/25/$31.00 ©2025 IEEE | DOI: 10.1109/WorldSUAS668 15.2025.11199145
+
+Agile Software Engineering in the Age of Artificial
+Intelligence: Tools and Techniques for AI Projects
+
+Radhakrishnan P
+School of CS & AI, SR University,
+Warangal, Telangana, India.
+rksival3@gmail.com
+
+Margi Patel
+Associate Professor Department of
+Computer Science and Engineering,
+Indore Institute of Science and
+
+Stalin David
+Associate Professor, Department of
+Computer Science and Engineering
+Vel Tech Multi Tech Dr. Rangarajan
+
+Technology, Dr. Sakunthala Engineering College
+Indore, Madhya Pradesh Chennai - 600 062, Tamilnadu, India
+margi.patel22@gmail.com stalindavid@veltechmultitech.org
+Dr. Mrutyunjay Padhiary* Ch. Mamatha Mukesh Soni
+
+Assistant Professor, Department of
+Agricultural Engineering, Triguna
+Sen School of Technology, Assam
+
+Assistant Professor, Department of
+Electronics and Communication
+Engineering, St. Martin's Engineering
+
+Assistant Professor, Department of
+CSE, University Centre for Research &
+Development, Chandigarh University,
+
+University, Silchar, Assam-788011, College, Mohali, Punjab-140413, India
+mrutyu@gmail.com Dhullapally Soni.mukesh15@gmail.com
+ORCID ID: 0000-0002-2236-568X mamatha0392@gmail.com
+
+Abstract— Traditional construction techniques have been
+altered by the incorporation of artificial intelligence (AI)
+within the software engineering process, necessitating the use
+of cutting-edge tools and methods to handle the particular
+difficulties presented by projects utilizing AI. Agile
+methodologies, known for their adaptability and iterative
+nature, have emerged as an ideal framework for managing the
+complexity and uncertainty inherent in AI systems. This paper
+explores the intersection of Agile software engineering and AI,
+highlighting strategies for effective collaboration between
+cross-functional teams, managing data-driven workflows, and
+integrating Al-specific tools into the development lifecycle. Key
+topics include iterative model training, AI networks for
+continuous development and installation, ethical
+considerations, and leveraging automation to enhance
+productivity. Case studies and_ real-world examples
+demonstrate the successful application of Agile practices in AI
+projects, offering actionable insights for practitioners. By
+bridging Agile principles with AI development needs, this
+paper provides a comprehensive guide for dealing with the
+quickly changing field of software design powered by AI.
+
+Keywords— Agile development, Artificial intelligence,
+Software engineering
+
+I. INTRODUCTION
+
+Numerous techniques support effective, reliable, and
+flexible software development. The most widely used of
+these is the agile development approach [10], which may be
+used in practically any field where it is necessary to be able
+to produce or handle a solution in a timely, effective,
+reliable, and continuous manner. Since an _ agile
+methodology method's main objective is developing
+software, it's critical to keep in mind that all machine
+learning strategies are technology, as is any system made up
+of multiple software elements. When it comes to agile as a
+process, the most common requirements in medical systems
+are speed, agility, and adaptability [11]. A unique
+opportunity to include expert knowledge into the final
+models is presented by applying this well-known software
+development paradigm to the field of white-box
+ML algorithms and enabling medical specialists to make ad
+hoc improvements to the final model.
+
+979-8-33 15-3925-2/25/$31.00 ©2025 IEEE
+
+Generative artificial intelligence is one revolutionary
+innovation that is revolutionizing the software development
+field. By simplifying routine duties and streamlining
+workflows, generative artificial intelligence (AI)
+significantly boosts effectiveness in the software
+manufacturing sector.
+
+In along with cutting drastically the quantity of time
+required for building complicated codebases, this game-
+changing technology enhances software quality by reducing
+errors and guaranteeing accurate system integration. KPMG
+claims that generative AI can save development time by as
+much as 90%, which would speed up product introductions
+and maximise resource use.
+
+Additionally, using generative AI into software
+development creates new opportunities for highly
+customised user experiences. Developers can customise
+software products to match specific user needs by utilising
+individual user data, which raises user satisfaction and
+engagement. A major change in the way software is
+developed and implemented could result from _ this
+individualised strategy, which is made possible by
+generative AI. It ensures to create software products that are
+exactly customized to satisfy a variety of consumer
+requirements and tastes.
+
+Il. LITERATURE REVIEW
+
+Studies on artificial intelligence, tool growth, and
+practical implementation have increased dramatically in the
+last decade. Numerous software companies are focusing on
+developing artificially intelligent devices, while numerous
+others are integrating AI principles into their existing
+processes. The scientific investigation industry is
+concurrently proposing AI techniques to address
+conventional construction difficulties [1]. Similarly, it is
+evident that AI has helped SE. It is clear from the demands,
+planning, creation, evaluation, release, and upkeep phases of
+SE that a range of AI structures, such as neural network
+programming, machine learning, information systems, and
+natural language processing, might be utilized to improve
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+the process and eliminate many of the major problems that
+the SE area has been facing. The study chapter reviews the
+most popular AI methods for SE.
+
+Intelligent procedures in SE are referred to as intelligent
+(ISE). In the context of understanding discovering, logic,
+education, organizing, natural language processing,
+awareness, or decision support, we define a "intelligent
+technique" as a method that explores data (from
+professionals in the field or digital artifacts) [2]. The
+purpose of this study is to gather and assess the most up-to-
+date studies on the use of clever techniques in agile software
+advancement. Additionally, we assess its advanced stage
+and identify uptake risks. Although the subject is still
+evolving, the problem domain is still in the early stages for
+numerous areas of applicability. This suggests that
+additional evidence is needed in addition to there are
+definitely a lot of fresh directions that scholars might go.
+Needs leadership, specifications choosing, distribution of
+resources, effort estimating, and standards prioritization are
+the most frequently stated objectives. We also observed that
+the primary goal of using clever approaches is to assist
+making decisions. Consequently, there are little adoption
+risks with regard to the security of the existing systems.
+Lastly, we draw attention to the growing popularity of
+explainable intelligent strategies.
+
+SE is the primary approach used in the software creation
+procedure. The Software Development Life Cycle, or
+SDLC, is the cornerstone of SE. The SDLC is developing in
+a number of forms to support developing software at
+different phases. For engineers working on anything from
+typical desktop application development to highly popular
+development, the SDLC serves as a guide [3]. New and
+developing technologies speed up the SE process, saving
+time and money while improving the calibre of software
+systems. The methods utilised to speed up the SE process in
+order to solve issues related to its phases are the main topic
+of this article. This paper's first portion provides an
+overview of Aland SE. The features of emerging
+technologies in SE are covered in the next section. The
+discussion of AI's involvement in SE follows, and the final
+section concludes.
+
+Expert agile enables the sector to respond to internal and
+external changes in a sustainable manner. By giving
+navigation users quick data about the condition of a firm,
+simulation of intelligence further improves agility.
+Readiness begins and recognises changes to business
+processes. Fully autonomous encoding tests are enabled by
+AI [4]. ML's role in programming testing is becoming more
+and more fundamental to the process of confirming quality.
+In order to improve its categorisation methods, differential
+testing also considers group comparisons, application
+renditions, and critique. The foundational phases of the
+software development life cycle (SDLC) play a major role
+in the very intricate system for creating effective software.
+This portion will attempt to organize and develop a
+specialized construction with several kinds of space
+researchers, involving telecom, finances, collaboration,
+healthcare facilities, satellite, and multiple additional
+acquisition professionals, in order to support an item
+designer during the whole designing progress life cycle.
+
+garnering a thorough understanding of the difficulties
+associated with hiring a great deal of space specialists,
+organizing and creating a model acquire system for coding
+improvement, and garnering support for the agile approach
+are the particular objectives of this investigation.
+
+By integrating the concepts of Flexible to teams that are
+spread out worldwide, Decentralized Agile Programming
+combines the cost and quality benefits of Agile Application
+Growth [5]. Because networked software creation and agile
+software building are based on distinct principles,
+decentralized agile software growth carries significant risks.
+When the hazards are quickly recognized and controlled, the
+total creation cost is reduced and the standard of the
+software solution is improved. In this research, a novel AI-
+based approach to risk leadership at decentralized agile
+software building is presented. The suggested methodology
+will save money and development time by assisting
+practitioners in promptly identifying and addressing related
+concerns.
+
+Within the SE community, Al is a hot topic since it has
+become a fundamental component of today's real-world
+applications. The growing range of AI methods, such as the
+capacity to make important, robotic, and fast decisions and
+forecasts, has led to the acceptance of AI methods in SE. In
+the setting of the age of Industry 4.0, SE is now crucial to
+producing programs that are top-notch, reliable, and
+effective [6]. AI approaches must thus be used to improve
+and optimize the critical jobs that are an aspect of computer
+programming processes. Applications are developed using
+the ISE stages. Through comprehensive charting efforts, this
+research aimed to characterize the published ecosystem of
+AI techniques in SE. Gaps are identified and investigated by
+contrasting these AI techniques with the SE stages they
+supported. For a particular AI technique, SE stage, or
+activity, a large number of structured mapping research
+papers have been prepared specifically for that method.
+Therefore, as far as we are aware, no extensive mapping
+assessment has looked at the broad trends in AI techniques
+and how they have been applied to all SE stages over the
+last 10 years.
+
+III. RESEARCH METHODOLOGY
+
+The white-box ML method and manipulation user
+interface are the two primary components of the architecture
+that is being presented. The ML algorithm receives the data
+from the domain expert. The algorithm operates with all
+parameters and the base parameters in the first example.
+Using the parameters and data supplied, the method
+independently builds a canyon for every class. The model
+and the saved metadata are sent to the user interface for
+manipulation and visualisation. The interactive 3D charts
+for each canyon allow the expert to visually assess the
+canyons. It is simple to rotate and widen the canyons. To see
+how they correlate to each canyon, individual examples can
+be seen in the canyons. Through examination, instance
+testing, and standard metrics, the expert can assess the
+findings. After that, they can modify the ML algorithm's
+settings and add more attributes, initiating a new phase.
+
+We will only simply establish Data Canyons to grasp the
+fundamental logic and the visualisation concept because the
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+goal of the paper is to demonstrate the symbiotic
+cooperation among an agile method for manipulation and
+enhancement of output ML method. A new machine
+learning technique with an output model that is
+understandable by humans is called "data canyons.
+
+It fits very nicely with the ideas of XAI since it is
+interpretable by nature. The notion of incorporating ideas
+from nature into ML is not new; in fact, many ML and AI
+concepts and algorithms have their roots in nature.
+
+The river stream, and time were the fundamental
+components of the natural phenomenon—a river canyon—
+
+Table.4.6. Training vs. Validation Accuracy
+
+Epoch Training Validation
+1 72.4 70.3
+5 85.1 83.5
+10 90.0 88.4
+15 92.3 90.1
+
+Table.4.7. Hyperparameter Tuning Results
+
+; Max depth Num trees Accuracy
+that were used in the ML method. Throughout the [5 50 85.6
+procedure, the test data are known to as the data stream, and [76 100 88.4
+they represent the river stream. The landscape of the canyon 15 150 90.2
+is depicted using a 3D surface representation of the land 20 200 91. 5
+mass. What's left is the temporal component, which in the -
+case of data canyons is depicted by processing each data :
+instance iteratively as a distinct data stream within the Table.4.7, Model Comparison
+specified time frame. Model Training Accuracy | ROC-
+IV. RESULTS time AUC
+Table.4.1. Models Evaluated —
+eels valu Logistic Regression 5.6 89.2 0.912
+— Random Forest 15.8 91.5 0.928
+Couistic Reewssion Training fime XGBoost 12.3 93.8 0.946
+Random Forest 15.8 Neural network 32.4 95.2 0.963
+XGBoost 12.3
+Neural network 32.4 Table.4.8. Model Comparison
+Table.4.2. Performance Metrics Fold Logistic Random | XGBoost | Neural
+regression | Forest network
+Model Accuracy | Precision | Recall
+Logistic Regression 89.2 90.1 88.0 ; 89.0 70.9 92.3 94.8
+Random Forest 91.5 92.0 91.0 2 88.7 91.2 93.1 95.0
+XGBoost 93.8 94.2 93.5
+Neural network 95.2 95.5 94.9 3 89.5 918 93.5 95.2
+4 89.3 91.4 93.0 94.9
+Table.4.3. Performance Metrics 5 80.2 o17 934 951
+Model Accuracy | Precision | Recall
+Logistic Regression 78.5 79.0 77.5
+Random Forest 82.3 83.0 81.5
+XGBoost 87.6 88.1 87.0 confusion Mati
+Neural network 90.1 90.6 89.8
+Table.4.4. ROC-AUC Scores
+Model Dataset A | Dataset B | Dataset C
+Logistic Regression | 0.912 0.815 0.745 3
+Random Forest 0.928 0.847 0.776 ‘
+XGBoost 0.946 0.883 0.805 E
+Neural network 0.973 0.901 0.824
+1 18 16
+Table.4.5. Confusion Matrix
+Predicted Predicted
+positive negative 0 1
+True positive 4500 500 Predicted label
+True negative 4600 400
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+Fig.4.1. Confusion Matrix
+
+
+--- Page 4 ---
+ROC Curve Learning Curve
+—_ —®-— Training Loss
+1.0; ROC curs q 0.97 —e— Validation Loss
+0.8F
+0.8}
+0.77
+£ 0.6}
+$ Sos}
+a7)
+&
+ov 0.44 0.47
+a
+=
+0.3F
+0.2 r 0.2+
+0.1
+25 50 7.5 10.0 12.5 15.0 17.5 20.0
+0.07 Epochs
+0.0 0.2 0.4 0.6 0.8 1.0
+False Positive Rate Fig.4.4. Learning Curve
+Fig.4.2. ROC Curve
+Residual Plot
+30} x
+. . x
+Precision-Recall Curve 20
+1.0+ —— Precision-Recall Curve x x
+x x x xe
+10} XH x HWE
+7) x | xx ~ x x x
+0.8} 3 me Xe KX
+. Ao) Xi x xx ~ x x
+FA OF----- iataetvn boats ——— pee eee Ko eee eee:
+a x _ x ex Xx ~ %* x
+x
+x xi x * yx xi %
+c 0.6 r —10} 5 x ~-X x
+3 x
+a x & x
+3 . x x
+a —20F
+0.4}
+x*
+x
+0 20 40 60 80 100
+0.2+ Predicted Values
+Fig.4.5. Residual Plot
+0.0}
+0.0 0.2 0.4 0.6 0.8 1.0
+Recall
+
+Fig.4.3. Precision-Recall Curve
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+Feature Importance
+
+0.30
+
+0.257
+
+°
+N
+i)
+
+Importance
+9
+A
+ul
+
+0.10;
+
+0.05
+
+Feature A Feature B Feature C Feature D Feature E
+Features
+
+Fig.4.6. Feature Importance
+
+V. CHALLENGES
+
+Although there are many advantages, there are
+drawbacks to using AI/ML into Agile development. These
+difficulties include the intricacy of handling AI/ML models
+within Agile structures, the requirement for specialised
+skills, and team reluctance to change.
+
+The requirement for specialised skills in data science and
+ML is one of the main obstacles. Agile teams might need
+more training or the addition of new employees with AI/ML
+experience in order to successfully incorporate these
+technologies into their workflows, claims Leffingwell [7].
+
+Opposition to Changes: Members of the workforce who
+are used to traditional development techniques could
+likewise be against the usage of AI/ML technologies.
+Effectively handling this transition is essential. According to
+Kniberg and Skarin [8], overcoming opposition can be
+facilitated by showcasing the concrete advantages of AI/ML
+and offering sufficient assistance throughout the shift.
+
+Complexity of Managing AI/ML Models: Using Agile
+approaches to manage AI/ML models makes _ the
+development process even more complicated. It can be
+difficult to incorporate these models into the quick-paced
+Agile cycles since they require constant training,
+observation, and upgrading to stay effective. The
+complexities of sustaining AI/ML systems and the necessity
+of strong procedures to guarantee their dependability and
+effectiveness are covered by Booch [9].
+
+The Agile approach is distinguished by its ongoing
+adjustment to evolving needs. Conversely, AlI-based
+systems are characterised as distributed, parallel, non-
+sequential, asynchronous, centerless, and fault-tolerant. The
+underlying concern is whether AI systems can accurately
+determine whether a project is headed in the wrong direction
+or forecast its success rate, even when they are not affected
+by changing needs. Investigating the most effective method
+
+of integrating AI into the decision-making process is also
+crucial.
+
+Because human decision-making is characterised by
+logical discrepancies and the continuous appearance of
+alternative strategies to problem-solving, rule-based expert
+systems find it difficult to replicate the intricate nature of
+demand modifications and decision inference. Nevertheless,
+AI systems would be a huge help in project outcome
+prediction if they could properly address these issues. The
+product's introduction to the market is referred to as the
+delivery phase. Curiously, while AI systems are mostly
+concerned with product creation, they have not yet
+thoroughly investigated this stage.
+
+Nevertheless, by maximising resource allocation and
+guaranteeing constraint satisfaction, AI has the ability to
+support project management. This would assist in figuring
+out the best plan of action for launching a product with little
+funding. It's important to remember, nevertheless, that in the
+worst situations, the algorithm might potentially postpone
+the product's release by taking into account the necessity of
+going back and reviewing the requirements stage to account
+for any new modifications. Project management outsourcing
+is possible during the maintenance and closing phases.
+
+Outsourcing still presents obstacles to success, though.
+Using AI systems to delegate work to other AI systems or
+even replace the agent with AI could be one possible option.
+In order to replicate a project run by two distinct teams, this
+method would entail exchanging and tracking project data
+across the two platforms. More investigation into the
+efficacy of this approach would be necessary, as would
+plans to lessen any possible setbacks.
+
+VI. CONCLUSION
+
+According to our research, AI may be used to further
+improve the present software development life cycle for
+agile procedures. Businesses may benefit from time savings,
+lower manufacturing costs, risk mitigation, and decision-
+making support from this. Our study found that current agile
+applications are ineffective and listed a variety of methods
+for incorporating AI into an agile development life cycle. As
+previously mentioned, these methods provide improved
+decision-making, routine task automation, and risk analysis,
+all of which have a direct influence on the project's overall
+success.
+
+In summary, while incorporating AI methods into Agile
+software development presents many difficulties, it also
+presents previously unheard-of chances for businesses to
+expand, adjust, and prosper in a setting that is becoming
+more complicated and dynamic by the day. Organisations
+can fully utilise Al-driven Agile development to propel
+digital transformation, provide outstanding user experiences,
+and influence the direction of SEby tackling the
+implications and difficulties covered in this paper with
+diligence, foresight, and a dedication to moral and
+responsible AI practices. Development teams may optimise
+resource allocation, expedite development processes, and
+produce more intelligent, context-aware software solutions
+that satisfy end users' changing needs by utilising Al-driven
+insights and automation.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+Combining AI with software development might
+significantly reduce resource requirements, improve
+performance, and improve customer satisfaction in higher-
+performing consumer-centric apps. However, it may
+improve for the benefit of software designers and engineers
+by simplifying recurring tasks, decreasing burden,
+enhancing prediction, and accelerating the production cycle.
+Finally, by warning software administrators when a team
+employee requires additional tasks, is stressed out, or is
+about to burn out, it may help them monitor the general
+efficacy, status, and condition of the team.
+
+REFERENCES
+
+1] Batarseh, F. A., Mohod, R., Kumar, A., & Bui, J. (2020). The
+application of artificial intelligence in software engineering: a review
+challenging conventional wisdom. Data democracy, 179-232.
+
+2] Perkusich, M., e Silva, L. C., Costa, A., Ramos, F., Saraiva, R.,
+Freire, A., ... & Perkusich, A. (2020). Intelligent software engineering
+in the context of agile software development: A systematic literature
+review. Information and Software Technology, 119, 106241.
+
+3] Gupta, D. (2020). The aspects of artificial intelligence in software
+engineering. Journal of | Computational and Theoretical
+Nanoscience, 17(9-10), 4635-4642.
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+[8]
+
+[9]
+
+[10]
+
+[11]
+
+Das, S., Balmiki, A. K., & Giri, N. C. (2023). Artificial Intelligence
+Enables Agile Software Development Life Cycle. Agile Software
+Development: Trends, Challenges and Applications, 325-343.
+Khanna, E., Popli, R., & Chauhan, N. (2021, August). Artificial
+intelligence based risk management framework for distributed agile
+software development. In 2021 8th International Conference on
+Signal Processing and Integrated Networks (SPIN) (pp. 657-660).
+IEEE.
+
+Sofian, H., Yunus, N. A. M., & Ahmad, R. (2022). Systematic
+mapping: Artificial intelligence techniques in software
+engineering. EEE Access, 10, 51021-51040.
+
+Leffingwell, D. (2007). Scaling software agility: best practices for
+large enterprises. Pearson Education.
+
+Kniberg, H., & Skarin, M. (2010). Kanban and Scrum-making the
+most of both. Lulu. com.
+
+Grady Booch, G., Engle, M., Young, B., & JimConallen, K. H.
+(2007). Object-oriented analysis and design with
+applications. Chemistry & biodiversity.
+
+Abrahamsson, P., Salo, O., Ronkainen, J., & Warsta, J. (2017). Agile
+software development methods: Review and analysis. arXiv preprint
+arXiv:1709.08439.
+
+Kokol, P., Blazun VoSner, H., Kokol, M., & Zavr8nik, J. (2022). Role
+of agile in digital public health transformation. Frontiers in public
+health, 10, 899874.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.

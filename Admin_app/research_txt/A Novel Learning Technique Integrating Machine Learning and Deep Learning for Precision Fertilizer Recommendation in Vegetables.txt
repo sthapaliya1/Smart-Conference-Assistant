@@ -1,0 +1,836 @@
+--- Page 1 ---
+2025 International Conference on Artificial Intelligence and Quantum Computation-Based Sensor Application (ICAIQSA) | 979-8-33 15-6749-1/25/$3 1.00 ©2025 IEEE | DOI: 10.1109/ICAIQSA67794.2025.11440655
+
+2025 IEEE International Conference on Artificial Intelligence and Quantum Computation-Based Sensor Applications
+
+Nagpur, India, December 19-20, 2025
+
+A Novel Learning Technique Integrating Machine
+Learning and Deep Learning for Precision Fertilizer
+Recommendation in Vegetables
+
+Sandip B. Chavan
+Department of Computer Engineering
+Bharati Vidyapeeth College of
+Engineering,Navi Mumbai
+
+Dr. D. R. Ingle Department
+of Computer Engineering
+Bharati vidyapeeth college of
+Engineering, Navi Mumbai
+dringleus@gmail.com
+
+Dr. Atul Khumbar
+Department of Soil Science and
+Agricultural Chemistry
+Government College of Agriculture,
+Karad, Mahatma Phule Krishi
+Vidyapeeth, Rahuri
+
+sandip.chavan1706@gmail.com
+
+Abstract— the efficient application of fertilizers is the key to
+increasing crop yields and at the same time helping the nature
+through sustainable farming practices. Even though machine
+learning and precision agriculture are maturing, still a lot of
+fertilizer recommendation systems face difficulties like
+managing noisy input, outlier records, and being firmer in their
+abilities to customize to the specific conditions of the area. To
+solve these issues, the hybrid method combining deep learning
+and statistical analysis that is called robust has been developed
+in this paper. The system is based on agricultural datasets taken
+from trustworthy repositories and follows a structured three-
+stage pre-processing pipeline. First, Gaussian Mixture Models
+(GMM) are used to find hidden data clusters in the first stage
+and thus reveal important connections between soil
+characteristics and eco-factors. Next, the Interquartile Range
+(QR) method is applied to find and take out outlying values in
+the second stage to hence upgrade the dataset reliability. Also in
+the third stage, ElasticNet regression is used for variable
+selection, so that only the most important parameters that affect
+fertilizer needs are kept. After that, in a multi-layer deep
+learning model, the current data set gets classified, providing
+precise miulti-class fertilizer recommendations. Moreover,
+hybrid Independent Supervised Deep Belief Network (S-DBN)
+is employed to attain higher precision, which delivers superior
+feature extraction and powerful classification performance. The
+method is developed for important vegetable crops like tomato,
+brinjal, chili, garlic, onion, potato etc. The findings from the
+experiments confirm that the new system has the ability to work
+with real-time smart farming applications due to its superior
+performance over the conventional recommender systems in
+terms of accuracy, adaptability to the changing field conditions,
+and the ability to generalization.
+
+Keywords—ElasticNet regularization, Gaussian Mixture Model
+(GMM), Interquartile Range (IQR), Supervised Deep Belief
+Network (S-DBN).
+
+I. INTRODUCTION
+
+The agricultural industry is undergoing a significant
+transformation and the leading change is the incorporation of
+digital technologies, smart sensors, and analytics-based
+decision-support systems. Fertilizer prediction, one of the
+many implementations this change includes, is a main worry,
+mainly because the right handling of nutrients is a
+precondition for the continuous production of crops that are
+
+979-8-3315-6749-1/25/$31.00 ©2025 IEEE
+
+atulkumbhar1902@gmail.co
+
+environmentally friendly. Fertilizers, when applied according
+to the right type, quantity, and timing, can provide a
+tremendous boost to crop production, however, the opposite
+is true in the case of incorrect application which leads to
+economic losses and damage to the environment. The old
+methods of fertilizer application are based on standard
+guidelines laid down by extension workers or past trends, and
+they do not take into consideration the different soil
+characteristics, micro-climatic conditions, and specific crop
+nutrient needs. Therefore, farmers have to deal with two
+continuous problems: (i) under-application which may lead
+to nutrient deficiencies, weak plants, and lower yields and (11)
+over-application which increases the input cost and, in
+addition, causes environmental degradation through nutrient
+runoff and leaching [1], [2]. Nutrients management properly
+is one of the main requirements of sustainable vegetable
+production since improper fertilizers usage can result in a
+drop in yields and an ecological impact. Conventional
+methods are very often ignoring the variations in soil,
+climate, and crop needs from one field to another which
+might result in either excessive or insufficient application of
+fertilizers. State-of-the-art methods applying machine
+learning and deep learning are capable of analyzing soil,
+weather, and yield data for giving precise, field-specific
+fertilizer recommendations. This method corresponds to
+structured decision-making frameworks, like the ones
+proposed by Hurlimann et al. [3]. In this case, the models
+developed on location-specific datasets can interactively
+modify the nutrient prescriptions depending on the changing
+environmental factors and the various stages of crop growth,
+facilitating the data-based decision-making process which is
+very productive and also consuming fewer resources [4].
+Nevertheless, there are still some obstacles that the intelligent
+fertilizer prediction systems have to overcome before being
+widely accepted. Generally, agricultural datasets are plagued
+by a variety of problems such as inconsistencies, missing
+records, irregular sampling intervals, and also the noise
+coming from measurements due to _ environmental
+fluctuations or sensor errors, etc. [5]. The failure to address
+these problems can result in forecasting being less reliable.
+Moreover, high-dimensional data can contain features that
+are either non-informative or redundant, which do not
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+contribute to the accuracy of the prediction and, instead,
+increase the computational complexity [6]. This scenario
+points to the necessity of very powerful preprocessing
+workflows that will be capable of cleaning and refining the
+raw agricultural data before the actual model building
+process. Recent research has shown that hybrid systems
+combining statistical preprocessing with the most advanced
+neural architectures can achieve nothing less than excellent
+fertilizer prediction accuracy.Among the statistical clustering
+methods, the most common one and also the most effective is
+the Gaussian Mixture Model (GMM), which enables one to
+spot certain patterns in the location data and hence train the
+model in a more regionally and contextually aware manner.
+Also, the IQR method is one of the most widely used outlier
+detection techniques that effectively removes unusual values
+that have the potential of compromising the training process.
+Besides, the use of ElasticNet regularization as a feature
+selection technique is a necessity in the sense that it helps
+separate the most informative variables from the rest while at
+the same time cutting down the overfitting risk. Now, when
+all these preprocessing techniques are employed in
+combination with the best-performing deep learning
+classifiers, the outcome is a system with increased
+generalization capability, greater robustness towards noisy
+data, and also very good predictive performance [7]. A hybrid
+machine learning and deep learning approach is put forward
+in this research paper which is completely devoted to the
+fertilizer prediction of staple vegetable crops. The pipeline
+includes the usage of GMM-based clustering for pattern
+recognition, implementing IQR-based anomaly removal,
+performing feature selection with the help of ElasticNet, and
+finally employing a dedicated S DBN classifier. It is the
+unique design of S-DBN’s architecture, with its layers, which
+gradually uncovers the data structure, both local and global,
+thereby making it especially appropriate for the intricate
+interrelations present in agricultural databases. The system is
+prototyped for six vegetables that are of high economic value,
+namely, tomatoes, eggplants, chilies, garlic, onions, and
+potatoes, each having its own specific nutrient demands. The
+conducted empirical tests confirm the superiority of the
+proposed system over the standard machine learning and deep
+learning baselines with respect to accuracy of prediction,
+efficiency of computation, and robustness against noisy,
+imbalanced datasets. The hybrid system is proven to be
+capable of guiding farmers to the application of precise,
+localized fertilizer treatments which, in the end, will lead to
+waste reduction, lower environmental impacts, and increased
+farm profitability.
+
+Il. LITERATURE REVIEW
+
+The creation of precise fertilizer recommendations is a
+complex task in today's agriculture, they affect not only yield
+but also the quality of the land and the balance of the
+ecosystem. The last studies have more and more applied the
+machine learning (ML) and deep learning (DL) methods to the
+advancement of precision farming and the betterment of the
+decision-making process concerning nutrient management.
+The researchers in [8] presented a machine learning-based
+framework that, by analyzing the soil test parameters and
+historical yield data, would eventually produce fertilization
+recommendations specific to the site. The method used
+Random Forest (RF) and Support Vector Machine (SVM)
+
+classifiers for figuring out the nutrients required, surpassing in
+accuracy the conventional rule-based methods. Nevertheless,
+the system has difficulties with noisy datasets and outliers,
+which could render it less efficient in real-life agriculture. A
+new hybrid deep learning framework composed of
+Convolutional Neural Networks (CNN) and Long Short-Term
+Memory (LSTM) models was proposed in [9] to analyze
+climate data in the form of time series for fertilizer prediction.
+The combination has enabled the model to a. The combination
+has enabled the model to identify temporal patterns b. The
+combination has enabled the model to extract complex
+relationships within the dataset. However, the approach even
+though it was found to be very effective still required a large
+amount of computing resources limiting its practicality in real-
+time applications, especially for small-scale or poorly funded
+agricultural systems where resources are scarce. In paper [10],
+a segmentation approach based on K-Means and Gaussian
+Mixture Models (GMM) clustering was investigated to
+classify farmland into different zones according to soil
+nutrient profiles. Clustering was one of the methods used to
+improve spatial variability understanding; however, the study
+did not incorporate a feature selection process that would filter
+out irrelevant or redundant variables, which is an integrated
+process. In [11], an ElasticNet-based feature selection method
+was proposed for agricultural data analysis, which displayed
+robustness against multicollinearity and predicted accuracy
+improvement in the crop yield forecasting. Nevertheless, the
+hybrid deep learning for classification integration was still not
+a factor in the study. The authors of [12] examined an outlier
+detection method based on the Interquartile Range (IQR) that
+had filtered the unusual soil parameter readings before the
+model training with full efficiency. This led to stable models,
+but only on small datasets their testing was done. The
+detection of outliers in the analytic process can lead to high
+distortion and thus will the models be considered unreliable.
+To help with this, Dash et al. [13] come up with a framework
+that applies the Inter-Quartile Range (IQR) technique to
+discover the extreme values, and also utilizes Winsorizing to
+diminish their impact without the elimination of data. After
+this, the dataset is then used to train a radial basis function
+(RBF) network which is enhanced with the learning-based
+strategy. The classification performance is improved and the
+framework is found to be a viable solution for data mining
+tasks where the preprocessing of irregular data points is a
+necessity as per the evaluations done on UCI benchmark
+datasets. Khan et al. [14] introduced an JoT-based soil fertility
+mapping machine learning approach for fertilizer
+recommendation that consisted of SVM, GNB, and KNN as
+conventional models. The system that was proposed by them
+monitored the soil fertility in real time and made it available
+together with the corresponding detail of the nutrient
+requirement. The authors aimed to make the transition to the
+proposed model easier by evaluating it against the chemical
+soil analysis for determining the quantity of N (nitrogen), P
+(phosphorus), K (potassium) the soil needs in a number of
+ways. The classifiers employed for the recommendation
+process were Logistic Regression, SVM, GNB, and KNN. Out
+of these, the Gaussian Naive Bayes (GNB) model was the one
+with the most accurate predictions, scoring 96% correct on the
+training dataset and 94% correct on the testing dataset.
+Nevertheless, partial fulfillment of the diverse demands of
+context-aware fertilizer recommendation is still a serious
+problem in the real-world agricultural scene.The features that
+were extracted are the n utilized for the classification stage,
+where data samples are divided into groups depending on their
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+common attributes. In the proposed methodology,
+classification is done using optimized Physics-Informed
+Neural Networks (PINN) together with a hybrid Independent
+Shearlet-based Deep Belief Network (IS-DBN). These models
+are employed to increase the accuracy and dependability of
+sorting the chosen features [15]. Crop yield forecast is crucial
+for food safety, economic growth, and efficient use of non-
+renewable resources. Farmers' methods of estimating yield
+have been an often inaccurate and inconsistent source of
+estimation, especially in scattered data areas, thus making it
+more difficult to rely on them. By the application of remote
+sensing and deep learning technologies, the prediction
+accuracy has been magnified to a great extent. The fusion of
+Sentinel-2 imagery and NDVI indices facilitates the exact
+detection of crop health and soil condition. When this
+technique is combined with Convolutional Neural Networks,
+it gives a very accurate yield and rainfall-runoff forecasting of
+about 98.7% as opposed to the traditional methods which yield
+about 85-90%. Al-based models like this one help in irrigation
+planning, resource allocation, and the use of data-driven
+agronomic decisions [16]. Federated Learning is a method in
+which multiple farms can work together to train their models
+without the need to share the raw data, thus keeping the
+agricultural analytics private. The technology is already being
+used in the domains of crop yield estimation, pest and disease
+monitoring, and resource management. Still, issues such as
+mixing of different data types, lack of powerful computers in
+tural areas, and ethical problems like fairness and stakeholder
+trust are among the factors that hinder its use. Solutions to
+these problems could open up the way for the application of
+this technology in environmentally friendly, privacy-
+preserving agricultural activities [17]. Agriculture is the
+backbone of the economy, and it provides the livelihood of
+most people. Machine learning has proved to be a powerful
+technique for forecasting crop yields and suggesting
+fertilizers. By considering soil properties such as NPK levels,
+pH, electrical conductivity, and temperature, ensemble-based
+models can recommend the best crops, improve yield
+predictions, assist with crop rotation planning, and provide
+highly precise decision-making [18].The literature review
+shows that there is no single approach that solves all the
+challenges together such as noise handling, outlier removal,
+relevant feature extraction, and deep  learning-based
+classification for different types of crops under different agro-
+climatic conditions. Although there have been significant
+developments in ML and DL agricultural systems, current
+fertilizer recommendation models still lack consistency in
+terms of accuracy when applied to different environmental
+and soil conditions. The main challenges are noisy and
+incomplete datasets, outlier detection and removal, feature
+selection from high-dimensional data, and multi-crop
+classification with robust performance. A hybrid data-driven
+framework is proposed that combines advanced statistical
+preprocessing, efficient feature selection, and deep learning-
+based classification to provide accurate, adaptable, and real-
+time fertilizer recommendations for main vegetable crops like
+tomato, brinjal, chili, garlic, onion, and potato, etc.
+
+III. PROPOSED METHODOLOGY
+
+This research gives a recommendation system on fertilizers that is
+not only accurate and flexible but also environmentally friendly for
+the main vegetable crops like tomato, eggplant, pepper, garlic,
+onion, and potato. Besides a systematic multi-phase approach, the
+framework also resorts to the combined power of advanced statistics
+and deep learning for developing the models. The complete process,
+
+showing data collection, preprocessing, model training, and output
+generation, is illustrated in Fig. 1.
+
+A. Data Collection:
+
+The study aims to recognize the proper circumstances for growing
+vegetable crops like eggplant, chili, tomato, potato, onion, and garlic
+in the Satara area. The soil dataset was downloaded from the Soil
+Health Card portal [19] and it consists of the most important
+parameters including nitrogen, phosphorus, potassium, organic
+matter, and micro-nutrients such as boron, zinc, and sulfur. NASA
+POWER platform [20] provided the weather data, which included
+temperature, humidity, and rainfall. The soil nutrient dataset, a
+crucial aspect of this study, was sourced from the Soil Health Card
+(SHC) Scheme portal of the Department of Agriculture and Farmers
+Welfare, Government of India. The data was obtained through the
+Nutrient Dashboard (https://soilhealth.dac. gov.in/nutrient-
+dashboard), which compiles the laboratory test outcomes of the soil
+samples collected from different parts of India. The dashboard
+classifies the nutrient levels into three qualitative categories—High,
+Medium, and Low—according to the soil fertility classification
+standards.
+
+In this study, we focused on several essential soil characteristics:
+Nitrogen (N), Phosphorus (P), Potassium (K), and Organic Carbon
+(OC). Since some parameters in the Soil Health Card (SHC) dataset
+were originally provided as categorical entries, they were converted
+into numerical values for analysis. Nutrient levels for N, P, and K
+were expressed in kg/ha, while OC was represented as a percentage.
+Crop type and the temperature, humidity Rainfall were also encoded
+into suitable numerical formats to ensure consistent processing
+within the model. The transformation was accomplished through
+standard agronomic conversion factors recommended in Indian soil
+fertility guidelines.
+
+Data Collection Data Preprocessing
+
+Soll Data
+
+Clustering
+Nitvogern
+P
+
+GMM
+
+Potewssiurn Outlier Detection
+Organic carbon iar
+Grop tyne
+Foature Selection
+| VileatioNet
+
+A
+
+Weather Data
+Termpereture
+
+up ha bg Model Training RecommenditienOurpu
+Teiriteal
+Supervined Dea } Poortilier type
+Blalief Network j ‘ Optimal dosage
+(DBN)
+Fig 7 Pertiticar Setaotion Mecet
+
+B. Data Preprocessing
+
+Raw agricultural data is usually affected by noise, missing
+entries, and inconsistencies which can lead to poor
+performance of models. To avoid this, a well-established
+preprocessing pipeline is applied in a triple-phase manner:
+Clustering with Gaussian Mixture Models (GMM): This
+probabilistic clustering method partitions the data into groups
+that have meaning by calculating the probability of the data
+points belonging to different clusters. GMM is different from
+hard clustering since it allows soft assignments, which is a
+plus in the aspect of modeling the natural variability and
+overlaps of soil and environmental conditions. So, this step
+brings forth hidden patterns and relationships that traditional
+clustering algorithms might not uncover. Interquartile Range
+(IQR) based Outlier Detection and Removal: Outliers are
+capable of influencing the training of the model and bringing
+down the accuracy of the predictions. The IQR method uses
+a statistical approach to determine outliers by considering
+how wide the middle 50% of the data is and signaling points
+outside an acceptable range. This removal of anomalies leads
+to having a clearer dataset, thus fortifying the subsequent
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+learning stages. Feature Selection through ElasticNet
+Regularization: Agricultural datasets are often very large and
+contain a lot of co-related variables. ElasticNet, which
+combines Ll and L2 regularization penalties, aids in
+choosing the most appropriate features by reducing the less
+important coefficients to zero while keeping the group effect
+of correlated features. This in turn lessens overfitting and
+boosts the clarity of the model by spotlighting key soil and
+environment parameters.
+
+C. Multi-layer Supervised Deep Belief Network (S-DBN)
+Classification
+
+The dataset that had undergone preprocessing and the most
+significant feature selection was then modeled with a multi-
+layer Supervised Deep Belief Network (S-DBN). The
+structure of the layers of this model allowed it to learn very
+complicated non-linear connections between soil properties,
+environmental factors, and different types of fertilizers. In
+contrast to a regular DBN, the supervised version uses class
+label information during the training process, thus reinforcing
+the connection between the input attributes and the output
+fertilizer classes. The S-DBN that was applied had two
+hidden layers with 128 and 64 neurons, respectively, which
+were to progressively extract useful patterns and at the same
+time lower the risk of overfitting. All input features were
+normalized with Min-Max scaling to a range of 0 to | before
+being trained, thus improving the stability of learning and
+lessening the impact of different value magnitudes. For the
+sake of reproducible results, random seeds were set in
+NumPy, Python's random library, and PyTorch alike.
+Hyperparameters were set at learning rates of 0.01 for RBM-
+based pretraining and 0.05 for supervised fine-tuning, thereby
+achieving a good mix of stable learning and fast convergence.
+A small batch size of 8 was used to support frequent updates
+of the network weights and a dropout probability of 0.25 was
+adopted for better generalization. Training was done for 150
+epochs in both the pretraining and fine-tuning stages—
+reaching beyond the baseline of 100 epochs—to make sure
+that deeper feature learning was happening with the
+agricultural dataset. The hidden layers used ReLU activation
+function to hasten convergence and successfully deal with the
+gradient vanishing problem.
+
+The evaluation process was made easier as the performance
+metrics were calculated directly from the model predictions,
+which made it unnecessary to depend on external result files.
+The S-DBN with these developments showed excellent
+multi-class classification accuracy and proved to be a reliable
+and flexible tool for providing accurate, region-aligned, and
+sustainable fertilizer recommendations in precision farming.
+The system that was proposed produces a final output that
+emphasizes the choice of the most suitable fertilizer type and
+the amount for a specific crop and soil profile while taking
+into account the current environmental conditions
+
+IV. RESULT
+
+The comparative performance of five models: Supervised
+Deep Belief Network (S-DBN), Generative Adversarial
+Network (GAN), GoogLeNet, Feedforward Neural Network
+(FNN), and Recurrent Neural Network (RNN), for fertilizer
+recommendations using comprehensive datasets containing
+soil nutrient profiles, weather conditions, and crop-specific
+needs is illustrated in Figure 2. Among these models, S-DBN
+
+presents the best performance, reaching almost 97% accuracy
+and thus, confirming itself as the most effective method in
+this testing. The layered architecture of the model uncovers
+deep and non-obvious relationships within the complex input
+data, allowing it to make very accurate recommendations for
+soil and environmental conditions. GAN is in the second
+position and its accuracy is around 90 %. The use of synthetic
+samples to improve the underrepresented or unbalanced data
+is the main reason why its performance is this high, but if the
+original data is noisy or inconsistent, its performance will
+suffer and hence it won’t be able to surpass S-DBN.
+GoogLeNet scores just over 83 % and is therefore considered
+to be respectable but not very strong. Initially designed for
+image analysis, this model does not deal with structured
+tabular data as well as it should, which is a limiting factor for
+its ability to completely understand the interaction between
+soil and weather. The FNN model yields approx. 75 %
+accuracy. Its more straightforward, shallow learning
+approach makes it less capable of mastering complex
+dependencies—so recommendations are still accepted but
+less reliable. The RNN lands close behind GoogLeNet at
+roughly 80 %. Its strength comes from modeling sequences
+and temporal patterns—useful for recognizing seasonal
+shifts—but it still falls short of S-DBN due to difficulties
+handling multiple input types and longer-term feature
+interactions. The FNN model yield around 75 percent
+accurate results. As a result of its easy, shallow learning way,
+it is unable to model complex dependencies to the same
+degree as more advanced methods, thus its recommendations
+are reliable but serviceable only. The RNN is just a little
+behind GoogleNet by almost 80 percent. The RNN strength
+lies in the area of modeling sequences and temporal patterns,
+which then can be applied in recognizing seasonal shifts, but
+still, it cannot match S-DBN due to the inability of handling
+different types of inputs and longer-term feature interaction.
+In sum, the S-DBN’s superior accuracy and robustness
+determine its rank as the most promising tool in this set — it
+is ideally suited for supporting data-driven, precise, and
+sustainable fertilizer management in modern agriculture.
+
+100 T
+
+954
+
+904
+R54
+804
+734
+a |
+04
+6s 4
+60+
+
+S-DBN GAN GoogLeNect FNN RNN
+
+Accuracy ("%)
+
+Fig. 2: Accuracy
+
+In terms of precision for fertilizer recommendations, the
+performance of different predictive models is shown in Figure
+3. Precision, in this case, is defined as the percentage of the
+suggested nutrient plans that were actually correct when
+applied; thereby, it becomes a significant indicator for
+avoiding fertilizer use and decreasing input costs. The
+Supervised Deep Belief Network (S-DBN) topped the list,
+with its precision slightly above 90 %, which indicates that
+more than nine out of ten of the recommendations it made
+were the same as the perfect nutrient requirements for the crop
+and soil profile in question. Bumping closely were the
+Generative Adversarial Network (GAN) and GoogLeNet,
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+both of which scored about 85 %. GAN's capability to enlarge
+data sets with high-quality synthetic examples is one of the
+factors behind its development, whereas GoogLeNet's
+structure is able to recognize a variety of data patterns even
+though its inception was for processing images. The
+Feedforward Neural Network and Recurrent Neural Network
+got lower points, at close to 80 %. FNN's simpler structure
+limits its ability to deal with complex agricultural interactions,
+while RNN, even though it is good at spotting trends related
+to time, such as seasonal climate change, was less consistent
+in getting rid of false positive recommendations.
+
+‘in
+
+S-DBN GAN GoogleNet FNN — RNN
+
+Fig. §. Precesen performance comparnee af diffevent models for fertilarer
+recemmendapes
+
+Precision (%)
+
+Different predictive models, as seen in Figure 4, show the
+different recall scores related to fertilizer recommendation.
+Recall in this particular case is the fraction of all correct
+nutrient plans that the model managed to identify thus far.
+High recall values are very important in agriculture as the
+failure to recommend the right fertilizer could result in the
+plants getting less nutrients, crop yield loss, and financial
+losses. The Supervised Deep Belief Network (S-DBN) was
+the top model regarding performance, having a recall score of
+more than 85 %. This indicates that the model was able to
+recognise and respond to a very large range of soil and crop
+nutrient needs even in changing environmental conditions by
+reflecting its capability of capturing the majority of the valid
+recommendations. Both the Generative Adversarial Network
+(GAN) and GoogLeNet came next in line, both getting more
+than 80 % recall each. The strength of GAN comes from
+considering multiple data sources, including synthetic data
+augmentation, which increases its chances of detecting the
+relevant cases effectively. On the other hand, although
+GoogLeNet was initially designed for image recognition, it
+proved its power by getting through agricultural datasets with
+ease and finding the right fertilizer matches through one of the
+most difficult soil-climate-crop relationships.
+
+Recall (%)
+
+S-DBN
+
+GAN GoogLeNet FNN _RNN
+Fig 4. Recall performance comparison of different models for fertilcrer
+recommendation
+The RNN was capable of reasonable recall as it was able
+to manage seasonal patterns fairly well. Nevertheless, its
+concentration on sequences led to the overlooking of certain
+non-time-based nutrient requirements. The FNN, however,
+
+had the least recall (slightly more than 70%) as a result of its
+basic architecture.
+
+A table (Table 1) presents the results of a comparative
+study where five machine learning models—S-DBN, GAN,
+GoogLeNet, FNN, and RNN—were evaluated using four
+indicators, namely, Sensitivity, False Positive Rate (FPR),
+False Negative Rate (FNR), and Error Rate. The metrics that
+were applied not only helped to evaluate the different
+approaches to the fertilizer recommendation systems but also
+provided insights into the accuracy and reliability of each one
+of them. 1. Sensitivity (%) Sensitivity, which is the same as
+the True Positive Rate, indicates the efficiency of the model
+in recognizing the actual positive cases. The power of
+detection is indicated by a high value. The S-DBN among the
+compared methods ranks highest regarding this performance
+with an 98.5% sensitivity which is an excellent detection
+strength. On the other hand, RNN has the lowest sensitivity
+among all with 80.0%, meaning that it is the most conservative
+in detecting positive cases compared to the other models.
+
+Model Sensitivity FPR Error
+(%) (%) (96)
+98.5 uF 3.0
+GAN 30.6 3.4 18.1 10.1
+RNN
+
+30.0 20.0 25.1 19.0
+
+Table 1: Comparative Sensitivity, Error Rates, and
+Classification Metrics of Different Models for Fertilizer
+Recommendation
+The False Positive Rate (FPR) shows the model's percentage
+of actual negatives that are incorrectly categorized as
+positives. The smaller the FPR, the better, indeed, as it results
+in fewer false alarms and better classification. The S-DBN
+classifier scores the minimum FPR of 1.7%, which indicates
+that it hardly ever classifies negative cases as positive, while,
+on the other hand, RNN has the highest FPR (20.0%), thus
+more often mistakenly predicting positives. 3. False Negative
+Rate (FNR %) The False Negative Rate (FNR) refers to the
+proportion of actual positives that the model does not detect.
+A low FNR is ideal since it means that important positive
+cases are less likely to be missed. Among the competitors, S-
+DBN is the one with the lowest FNR of 14.7%, and FNN, in
+turn, the one with the highest FNR of 28.2%, which means,
+consequently, that a higher likelihood of missing true
+positives is indicated. Error Rate (“%) The error rate mirrors
+the total percentage of wrong predicted cases. The higher the
+percentage of correct predictions, the more reliable the model
+is. S-DBN is the winner here with an error rate of merely
+3.0%, which reveals its predictive power. On the contrary,
+FNN shows the largest error rate of 24.6%, which,
+consequently, indicates relatively lower accuracy. The
+Receiver Operating Characteristic (ROC) curve, which is one
+of the widely used visualizations for evaluating model
+classification performance, is exhibited in Figure 5. In this
+graph, the True Positive Rate (TPR) is displayed on the
+vertical axis while the False Positive Rate (FPR) is depicted
+on the horizontal axis across different thresholds. The TPR
+also known as sensitivity and recall, illustrates the proportion
+of positive instances that the model has correctly identified.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+On the other hand, FPR represents the ratio of negative cases
+that are incorrectly classified as positive.
+
+The solid purple curve in the diagram is situated well over
+the blue dashed diagonal line, which indicates the
+performance of a random classifier (where TPR equals FPR at
+all thresholds). The bigger the distance of the ROC curve from
+the model to this baseline, the better the classifier is in
+separating classes. The high position of the purple curve
+indicates that the model has a high detection rate for positives
+with relatively low false alarms across all thresholds in the
+case of varying thresholds. Such a curve shape is typical of an
+effective classifier, as it indicates the model’s capacity to
+distinguish between classes with a higher accuracy than
+chance. The Area under the Curve (AUC)—though not
+directly depicted—would likely have a value much larger than
+0.5 for this model, thus further supporting its strength in
+detecting positives and at the same time controlling false
+alarms.
+
+True Positive Rate
+
+oo o2 0.4 uo Os oO
+False Positive Rate
+
+Pig. % ROC carte Dhectr ating the trade aff between true positive rate and Calor poctive
+rate for the propmed mundel
+
+CONCLUSION
+
+An efficient and trustworthy resolution is provided by the
+proposed hybrid model, which is particularly capable of
+rendering accurate fertilizer prescriptions for the major
+vegetable crops, including tomato, brinjal, chili, garlic, onion,
+potato etc. Through the joining of GMM clustering, IQR-
+based outlier removal, and ElasticNet feature selection, the
+system assures that the data utilized for prediction is free from
+noise, consistent, and indicative of different field conditions.
+The introduction of a Supervised Deep Belief Network
+enhances the model's capabilities in a big way by enabling it
+to extract the intricate relations among the soil characteristics,
+environmental conditions, and crop nutrient requirements,
+thus providing a final correctness of high quality with fewer
+errors. When put into practice, the framework matches the
+objectives of precision agriculture by directing growers to the
+right fertilizer application, whereby, along with the reduction
+of input wastage, the consequences of over-fertilization are
+minimized. Its adaptability to different areas and seasonal
+fluctuations is a major factor in its suitability for large-scale
+deployment. In a nutshell, the system not only facilitates eco-
+friendly farming but also increases yield and solidifies the
+agricultural sector's resilience in the long run.
+
+REFERENCES
+
+[1] M. Chlingaryan, S. Sukkarieh, and B. Whelan, “Machine learning
+approaches for crop yield prediction and nitrogen status estimation in
+precision agriculture: A review,” Computers and Electronics in
+Agriculture, vol. 151, pp. 61-69, Aug. 2018.:
+https://doi.org/10.1016/j.compag.2018.05.012
+
+[2] Ahmed, U., Lin, J.C.W., Srivastava, G., and Djenouri, Y., A nutrient
+recommendation system for soil fertilization based on evolutionary
+computation, Comput. Electron. Agr., 2021, vol. 189, 106407.
+https://doi.org/10.1016/j.compag.2021.106407
+
+[3] AnnaC. Hurlimann, Sareh Moosavi, Geoffrey R. Browne, Climate
+change transformation: A definition and typology to guide decision
+making in urban environments Volume 70, July 2021, 102890
+
+https://doi.org/10.1016/j.scs.2021.102890
+
+4] P. Kamilaris and F. X. Prenafeta-Boldu, “Deep learning in agriculture:
+A survey,” Computers and Electronics in Agriculture, vol. 147, pp. 70—
+90, Apr. 2018. https://doi.org/10.1016/j.compag.2018.02.016.
+
+5] Yuzhen Lu, Sierra Young, A survey of public datasets for computer
+vision tasks in precision agriculture, Volume 178, November 2020,
+105760. https://doi.org/10.1016/j.compag.2020.105760
+
+6] Kirtan Jha, Aalap Doshi, Poojan Patel, Manan Shah, A comprehensive
+review on automation in agriculture using artificial intelligence,
+Artificial Intelligence in Agriculture, Volume 2 ,June 2019,Pages 1-12,
+https://doi.org/10.1016/j.aiia.2019.05.004
+
+7] Chitradevi, A. and Tajunisha, N., Normalization and feature Selection
+using ensemble methods for CROP yield prediction, ICTACT J. Soft
+Comput., 2024, vol. 14, no. 3..
+
+8] Bondre, D.A. and Mahagaonkar, S., Prediction of crop yield and
+fertilizer recommendation using machine learning algorithms, Int. J.
+Eng. Appl. Sci. Technol., 2019, vol. 4, no. 5, pp. 371-376..
+
+9] Ahmed, U., Lin, J.C.W., Srivastava, G., and Djenouri, Y., A nutrient
+recommendation system for soil fertilization based on evolutionary
+computation, Comput. Electron. Agr., 2021, vol. 189, 106407.
+https://doi.org/10.1016/j.compag.2021.106407
+
+10] Abdellatif Moussaid, Yousra Gamoussi, Hamza Briak, Hybrid CNN-
+LSTM model for predicting nitrogen, phosphorus, and potassium
+(NPK) fertilization requirements: Integrating satellite spectral indices
+with field microclimate data, Volume 34, November 2025, 101746,
+https://doi.org/10.1016/j.iot.2025.101746
+
+11] Mohammad Arif Ali Usmani, Dr. Ausaf Ahmad, A Machine Learning-
+Based Framework for Detecting Crop Nutrients Deficiencies, Journal
+of Information Systems Engineering and Management, Vol. 10 No.
+42s (2025), Vol. 10 No. 42s (2025).
+
+12] Sonal Agarwal, Sandhya Tarar, A Hybrid Approach for Crop Yield
+Prediction Using Machine Learning and Deep Learning Algorithms,
+Journal of Physics: Conference Series, 1714 (1) (2021), Article 012012
+10.1088/1742-6596/1714/1/012012
+
+13] Ch. Sanjeev Kumar Dash, Ajit Kumar Behera, Satchidananda Dehuri,
+Ashish Ghosh, An outliers detection and elimination framework in
+classification task of data mining, Decision Analytics Journal, Volume
+6, March 2023, 100164, https://doi.org/10.1016/j.dajour.2023.100164
+14] Khan, A.A., Faheem, M., Bashir, R.N., Wechtaisong, C., and Abbas,
+M.Z., Internet of things (IoT) assisted context aware fertilizer
+recommendation, IEEE Access, 2022, vol. 10, pp. 129505—129519.
+
+15] Hossen, M.J., Ramanathan, T.T., and Al Mamun, A., An ensemble
+feature selection approach-based machine learning classifiers for
+prediction of COVID-19 disease, Int. J. Telemed. Appl., 2024, vol.
+2024, no. 1, 8188904.
+
+16] S. Mahalakshmi, A. Jose Anand, Pachaivannan Partheeban, Soil and
+
+crop interaction analysis for yield prediction with satellite imagery and
+
+deep learning techniques for the coastal regions, Volume 380, April
+
+2025, 125095, https://doi.org/10.1016/j.jenvman.2025.125095
+
+17] Rahool Dembani, Ioannis Karvelas, Nur Arifin Akbar, Stamatia Rizou,
+Domenico Tegolo, Spyros Fountas, Agricultural data privacy and
+federated learning: A review of challenges and opportunities,
+Computers and Electronics in Agriculture, Volume 232, May 2025,
+Archana, K. and Saranya, K.G., Crop yield prediction, forecasting and
+fertilizer recommendation using voting
+
+[18] K. Archana, Dr.K.G.Saranya, Crop Yield Prediction, Forecasting and
+
+Fertilizer Recommendation using Voting Based Ensemble Classifier,
+
+IJCSE Journal, Volume 7 Issue 5,10.14445/23488387/IJCSE-
+
+V7ISP101
+
+[19] https://soilhealth.dac.gov.in/home
+
+[20] _https://power.larc.nasa.gov/data-access-viewer/
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:03:04 UTC from IEEE Xplore. Restrictions apply.

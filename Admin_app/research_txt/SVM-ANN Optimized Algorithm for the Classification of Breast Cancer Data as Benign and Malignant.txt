@@ -1,0 +1,754 @@
+--- Page 1 ---
+2022 Smart Technologies, Communication and Robotics (STCR) | 978-1-6654-6047-7/22/$3 1.00 ©2022 IEEE | DOI: 10.1109/STCR55312.2022. 10009301
+
+2022 Smart Technologies, Communication & Robotics (STCR) |10— 11 December 2022 | Sathyamangalam
+
+SVM-ANN Optimized Algorithm for the
+Classification of Breast Cancer Data as Benign and
+Malignant
+
+Nathiya S
+Dr.SNS Rajalakshmi College of Arts
+and Science(Autonomous)
+Coimbatore, Tamil Nadu, India
+nathiyasri24@gmail.com
+
+Suganya S
+Dr.SNS Rajalakshmi College of Arts
+and Science (Autonomous),
+Coimbatore, Tamil Nadu, India
+suganyasivakumar1300@gmail.com
+
+Abstract- The second most widespread cancer in women, breast
+cancer, is the most lethal and is responsible for an increasing
+number of daily deaths in females. Breast cancer patients who
+receive an advanced diagnosis have a higher probability of dying
+and reduces the probability of surviving. Numerous research
+projects are being implemented in order to improve breast cancer
+rapid identification. Despite the existence of numerous medical
+diagnostic techniques for predicting breast cancer, it remains
+difficult to anticipate breast cancer at its earliest stages. The major
+objective of this research is to establish a predictive model that
+could really identify breast cancer earlier on and increase survival
+rates. The Wisconsin Breast Cancer (Original) Dataset is utilized
+in this research to forecast breast cancer utilizing techniques from
+data mining like K-Nearest Neighbor Algorithm(KNN), Support
+Vector Machine Algorithm(S VM), and Artificial Neural Network
+Algorithm(ANN), a new model SVM-ANN optimized algorithm is
+also proposed. A variety of parameters which including Accuracy,
+Precision, and Recall, have been employed to compare the results
+of these algorithms in order to fully evaluate their effectiveness.
+Finally, with a 97 percent accuracy rate, the proposed algorithm
+SVM-ANN optimized algorithm significantly outperformed other
+current algorithms.
+
+Keywords- Artificial Neural Network; Breast Cancer; K- Nearest
+Neighbor; Support Vector Machine, SVM-ANN.
+
+I. INTRODUCTION
+
+The enormous number of cells that constitute the human
+body were in fact essentially tiny particles that could live
+peacefully on their own and thus only served to compensate for
+the other living organisms and tissues that provided the body's
+natural defences. Cancer is a disease that develops inside of
+cells as a result of various changes occurring inside of one or
+small number of cells [1]. Since these cells generate impulses
+
+978-1-6654-6047-7/22/$3 1.00 ©2022 IEEE
+
+Sumitha J
+Dr.SNS Rajalakshmi College of Arts
+and Science(Autonomous)
+Coimbatore, Tamil Nadu, India
+sumuivenkat2006@gmail.com
+
+Varun M
+Dr.SNS Rajalakshmi College of Arts
+and Science (Autonomous)
+Coimbatore, Tamil Nadu, India
+varunreus5@gmail.com
+
+Sathana G
+Dr.SNS Rajalakshmi College of Arts
+and Science (Autonomous)
+Coimbatore, Tamil Nadu, India
+sathanagurubaranr@gmail.com
+
+that regulate how frequently or how quickly cells divide, the
+human body always has the adequate amount of cells. The cells
+begin to expand and replicate far too much, establishing a
+tumour which thus ultimately turned into cancer while these
+impulses are terrible or lacking. A population of aberrant breast
+cells also has an impact on breast cancer [2]. The World Health
+Organization estimates that every year there are increasing
+cases of breast cancer globally. With one woman being
+diagnosed with breast cancer every four minutes and one
+woman losing her life to the disease every thirteen, the
+prevalence of breast cancer in India is also highly alarming.
+Figure | shows the ageing of women in India who are being
+diagnosed with breast cancer. In the previous era, breast cancer
+risk was greatest among women in their 50s and 60s and those
+upwards of 60, although it is now known that even young girls
+are at risk. Breast cancer cases are growing substantially, and
+they begin to appear at age 20. Breast sensuality, weight loss, a
+glob in the breast, and nipple discharge are all indications of
+breast cancer [3]. The main heritable risk factor for breast
+cancer is familial history, which means that a woman is much
+more likely to develop the disease herself if there is a history of
+the condition in her family. A delayed first child as well as a
+woman's menopause are two additional breast cancer risk
+factors [4]. Breast cancer is more likely to develop in people
+who eat poorly and who are overweight or obese.
+
+Breast cancer is categorized into four stages [5] spanning
+from stage 0 to stage 4. The presumptive diagnosis for breast
+cancer patients is determined by these stages, which are shown
+in Figure 2. Breast cancer is known as lobular invasive
+carcinoma in stage zero which suggests that the aberrant cells
+that make up the true causes of the disease are still only found
+in the milk-producing secretions of the breast and have not yet
+migrated to the breast tissues.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+2022 Smart Technologies, Communication & Robotics (STCR) |10 — 11 December 2022 | Sathyamangalam
+
+@ 25 years back
+@ Presently
+
+36
+33
+30 28
+25 22 2
+20 16
+15
+10 7
+4
+'
+)
+
+201030 30t040 40t050 S0to60 60+
+
+BREAST CANCER IN INDIA
+Figure 1. Breast Cancer Statistics in India
+
+On the other hand, if breast cancer is detected at this stage, the
+patient has a 100 percentage chance of surviving. A tumor
+volume of one inch or less and a 98 percent life expectancy are
+the prerequisites for stage 1 breast cancer, which refers to a
+cancer of the glandular tissue. In stage 2 breast cancer, the
+longevity ratio declined to 88% after the cancer has progressed
+to the breast tissue, enlarged to a diameter of 2 inches, and
+penetrated the lymph nodes within the breast. With a tumor size
+of more than 2 inches and a possibility of an inflammatory
+reaction, stage 3 breast cancer seems to have a rate of survival
+with just 52%. Breast cancer in its terminal or advanced stages
+that has metastasized to other organs is alluded to as stage 4
+breast cancer. The survival rate for people with breast cancer
+that has spread to other bodily areas is extremely low—only
+16% of them survives. It is obvious that early detection and
+treatment are crucial given the varying stages of breast cancer
+and survival rates [6].
+
+Stages of Breast Cancer
+
+16%
+
+Figure 2 Stages of Breast Cancer
+
+Several number of diagnostic procedures employed in the
+medical field can be applied to discover early-stage breast
+cancer [8]. For each of these clinical presentations, there are still
+a number of constraints. In other words, these approaches
+occasionally produce erratic results, and sometimes they
+demand for the application of more costly and time-consuming
+diagnostic methods [9]. Consequently, a few fully automated
+computer-based techniques are necessary for the goal of early
+breast cancer prediction. Multiple researches are currently
+being undertaken with the purpose of breast cancer prediction
+and diagnosis. In other words, the methods take longer to
+compute and are less accurate. Data mining is a method that is
+becoming more significant across many industries, but
+especially in health care systems [10, 11]. The three techniques
+in this study—Artificial Neural Networks (ANN), Support
+Vector Machines (SVM), and K-Nearest Neighbor—are
+
+utilised to predict breast cancer. Additionally, a hybrid
+algorithm called SVM-ANN optimized algorithms is created
+and applied to forecast breast cancer using Wisconsin Breast
+Cancer (Original) Dataset from the UCI Machine Learning
+Repository. And finally, the study comes to the conclusion that,
+when deployed towards this dataset, the proposed methodology
+shows better performance in forecasting breast cancer.
+
+Il. MATERIALS AND METHODS
+
+A. Dataset Description
+
+The UCI machine learning repository, which houses all of
+the disease databases, is where the study's dataset was sourced
+from. In order to implement the Breast Cancer Wisconsin
+Original Dataset, this contains four different types of breast
+cancer data [12]. According to Figure 3, the dataset consists of
+699 records total, including 699 unique patient records. Of
+these, 458 benign patient records pertain to non-cancer cases
+and 241 malignant patient records pertain to cancer cases.
+
+count
+
+dass
+
+2 458
+4 241
+Name: class, dtype: int64
+
+Figure 3 Benign and Malignant Data Classification
+
+Each of the ten attributes in the dataset is stored as an
+integer value, with the notable exception of the attribute Bar
+Nuclei, which is retained as an object type of data. The final
+attribute is the target variable "class," which holds the value 2
+for benign (non-cancerous) and 4 for malignant (cancerous), as
+well as the dataset also contains some attribute values that are
+missing. This database needs to be pre-processed for missing
+attribute values and converted from its original object type to
+an integer type in order to make the algorithms easier to
+implement and produce accurate results. The information is
+now ready for use after a preliminary check for null values. The
+data is represented as a correlation matrix, or heat map, as seen
+in the figure 4. The correlation is a statistical measure that
+identifies the extent to which variables are related to one
+another in terms of their relationship. Correlations can be both
+positive and negative. When two variables are positively
+correlated, it means that when one variable increases, so does
+the other. If they are negatively correlated, they shift in the
+opposite direction. The Breast Cancer Wisconsin Original
+dataset's variables are represented by a graph that shows their
+relationships in Figure 4. This correlation matrix shows that the
+target variable class is strongly correlated with Uniformity cell
+size, Uniformity cell shape, and Bare Nuclie, with a correlation
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+2022 Smart Technologies, Communication & Robotics (STCR) |10 — 11 December 2022 | Sathyamangalam
+
+coefficient of 0. (0.82), after that, Single Epithelial Cell Size
+(correlation coefficient -0.69), Marginal Adhesion (correlation
+coefficient=0.70), and Mitosis (correlation coefficient=0.42)
+are the next characteristics that have a positive correlation with
+class variables.
+
+-10
+Correlation of Attributes with Class variable
+
+0 00 o91feal é
+Mert 0.91 100 20 8: 06
+
+-0.4
+
+02
+
+0.0
+
+2
+
+L
+mitoses
+dass -
+
+bare_nucleoli -
+
+dump thickness
+size_uniformity - @
+shape_uniformity -
+marginal_adhesion
+epithelial_size
+bland_chromatin -
+normal_nucleoli
+
+Figure 4 Heat map for the Breast Cancer Wisconsin Original Data
+
+B.K-Nearest Neighbor Algorithm
+
+The K-Nearest Neighbor approach in data mining is
+incredibly user-friendly and easy to implement. Neither
+assumptions concerning the distribution of the data should be
+required because this approach is non-parametric [4, 13]. The
+K-NN algorithm yields new value by comparing them to the
+values of adjacent neighbours, a procedure that is described to
+as a measure of similarity [15]. It is essential to determine the
+proximity or distance between the new data and the existing
+data in order to determine the nearest points. For computing
+this proximity in data mining, there are several diverse
+approaches. The distance between such points in this research
+is determined using the Euclidean distance. Euclidean distance
+is determined using the following formula (1):
+
+d= V [(X.— x1)? + (Yor ys)] (1)
+
+Here, y is a new data point value that needs to be predicted,
+while x is a data point from the dataset. This formula is
+employed to determine how far the new data is from the current
+data. The closest data points that are comparable to the new data
+are then used to classify the new value as benign or malignant.
+
+C. Support Vector Machine Algorithm
+
+The supervised machine learning algorithm known as
+the Support Vector Machine can be used to resolve both
+Statistical regression difficulties and categorical classification
+issues which is depicted in Figure 5. Using the linear Support
+Vector Machine approach, the dataset used in this study can be
+separated into two distinct linear classes: benign (non-
+cancerous) and malignant (cancerous). The margin value and
+the support vectors are essential in the support vector machine
+
+algorithm. With respect to the support vector machine learning
+algorithm, each record in the specific dataset which researchers
+utilize is plotted into the n-dimension space [16, 17], where n
+indicates the number of attributes or features that make up the
+data item. Then, the data is classified by the support vector
+machine algorithm using a line called a hyperplane to do so in
+a clearly defined way. The challenge in this predicament is
+selecting the optimal hyperplane for appropriately categorizing
+the information [18]. In order to accomplish that, researchers
+carefully chosen the hyperplane with the highest margin value
+or the hyperplane with the greatest splitting between both the
+support vectors, and perhaps the closest points, as well as the
+hyperplane.
+
+"I Support vectors
+we ——
+X ® 5
+
+. 1s
+a of \
+
+\ \ s
+
+s
+‘eo 4 \* a
+S \
+
+Margin ~
+lary \ on
+‘ \ a Malignant
+N
+
+Feature & «\*
+*
+\
+
+Support vectors \
+
+Feature a
+
+Figure 5 Working of Support Vector Machine Algorithm
+
+Figure 6 demonstrates how the support vector machine
+algorithm separates the data into groups for benign (non-
+cancerous) and malignant (cancerous) conditions. A triangle
+and the colour red are used to represent malignant data, while a
+circle and the colour black are used to represent benign data.
+Three support vectors are located on either side of the
+hyperplane, which is used to categorise the data. The
+hyperplane is selected based on the highest Margin value,
+which is the value that distinguishes it from the support vectors
+and the hyperplane. Using this hyperplane, every new item of
+data is categorised.
+
+D. Artificial Neural Network Algorithm
+
+Artificial neurons are employed within Artificial Neural
+Networks as a mechanism for prediction, classification, and
+decision-making [19].Because of its short execution time when
+compared to certain other algorithms, the Artificial Neural
+Network algorithm is commonly exploited for the prediction of
+breast cancer. The synthetic neurons in this architecture are
+derived from human neurons. Similarly towards how human
+brain neurons transform impulses in order for the person may
+act, this Artificial Neural Network connects artificial neurons
+to carry out the tasks. Three different layers—the input layer,
+hidden layer, and output layer—make up an Artificial Neural
+Network [20] which is depicted in Figure 6. The input layer, the
+top layer of this architecture, is the receiver and houses the
+input. The hidden layer, the subsequent layer in this design,
+performs all calculations on the input using weight, an
+activation function, and a cost function. By virtue of its name,
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+2022 Smart Technologies, Communication & Robotics (STCR) |10 — 11 December 2022 | Sathyamangalam
+
+the output layer is understood to be the component that
+generates the output from the hidden layer and produce a result.
+
+Use of the Artificial Neural Network method for breast
+prognosis is shown in Figure 7. The initial source of input for
+the input layer is the dataset, which consists of 9 distinct nodes
+and exhibits the traits or properties of the tumour that is the
+main contributor to breast cancer. There are 15 nodes in the
+hidden layer, and each one has a different activation function
+depending on the intended output and an error rating [20]. The
+output nodes finally have a benign or malignant value as a result
+of the processing of the data in the hidden node.
+
+\
+A
+S
+Z
+Y
+
+Vy
+
+Figure.6 Working of Artificial Neural Network
+Algorithm
+
+E. SVM- ANN Optimized Algorithm
+
+The algorithm is named as SVM-ANN optimized
+algorithm and the name itself implies that it combines the
+features of both the SVM that is Support Vector Machine
+algorithm and ANN that is the Artificial Neural Network
+Algorithm. This algorithm will executes the dataset with the
+SVM algorithm which is a good classifier. And the output
+which is predicted using this algorithm is given to Artificial
+Neural Network for the prediction of breast cancer. Hence
+combining the Support Vector Machine Algorithm with
+Artificial Neural Network the prediction accuracy is increased.
+The steps of SVM-ANN algorithm is explored in Figure 7. The
+SVM-ANN optimized algorithm will process the dataset and
+categorize the data as benign (non-cancerous) and the
+malignant (cancerous), which is more accurate when compared
+to the other current algorithms.
+
+II]. RESULT AND DISCUSSION
+
+The dataset named as Breast Cancer Wisconsin
+(Original) data set, which is one of the available breast cancer
+dataset from the UCI Machine Learning Repository is
+
+implemented with the algorithms in the research work for the
+early identification of breast cancer. The accessible in text
+format dataset is translated into CSV format for use with the
+Google Cola Python development environment. The dataset
+consists of 699 records, each with 10 distinct properties.
+Additionally, there is one attribute for a class variable, with
+values of 2 for records of patients with benign or non-cancer
+diseases and 4 for records of patients with malignant or
+cancerous diseases. The 699 total records include 458 benign
+and 241 malignant records. The dataset is pre-processed to add
+the attribute values that are missing. Following pre-processing,
+the dataset is run through the KNN, SVM, ANN, and the
+suggested model's SVM-ANN optimized algorithms. The
+output of the algorithms is analysed in order to establish their
+efficacy or accuracy, specifically how well each algorithm
+predicts breast cancer. This confusion matrix is used for
+evaluation purposes.
+
+A table that is used to evaluate how effectively an
+algorithm distinguishes a specific collection of data is described
+to as a "confusion matrix." The number of desired variables
+determines how many rows and columns there are in the table,
+where n is an integer. Only two classes—one malignant or
+cancerous and the other benign or non-cancerous—are
+considered and the 2*2 Confusion matrix is used which is
+exploited in Table 1.
+
+The terms Accuracy, Precision, and Recall are used to
+assess the algorithm's success in predicting breast cancer using
+these four values from the confusion matrix table. Accuracy is
+the proportion of overall predictions to those for malignant (TP)
+and non-cancerous (TN) that were accurate.
+
+Table I Confusion Matrix Table (2*2)
+
+Predicted class
+
+Positive Negative
+S ,, | Positive A(TP) B(FP)
+25 | Negative C(EN) D(TN)
+
+The proportion of all positive values that are correctly
+classified to all positive values is known as the precision ratio.
+Recall is defined as the proportion of overall right predictions
+to overall observations in the actual class, and it is yes. F-
+Measure (F1-score) is a harmonic mean of both precision and
+recall, unless it is a weighted average. Table 2 explores the
+formulas for various measurements.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+2022 Smart Technologies, Communication & Robotics (STCR) |10 — 11 December 2022 | Sathyamangalam
+
+Step 1: Load the Breast Cancer Wisconsin Original Dataset From the Repository
+Step 2: Pre-process the data for implementation
+Step 3: Apply the Support Vector Machine Algorithm for the classification of data as Benign and
+Malignant
+Step 4: For each weight w and the polar region b,
+Calculate training error and the loss function;
+Calculate the empirical risk;
+Repeat until the error and the risk gets minimized.
+End for
+Step 6: Find the activation rate of the hidden nodes in neural network using the w and b from the training
+data of the SVM Classifier.
+Step 7: Using the activation of the hidden nodes and the linkages to output, calculated the activation
+rate of the output nodes.
+Step 8: Find the error rate at the output node and recalibrate all the linkages between the hidden nodes
+And the output nodes.
+Step 9: Using the weights and the error found at the output node, cascade down the error to hidden
+nodes.
+Step 10: Recalibrate the weights between the hidden nodes and the input nodes. Repeat the process until
+the convergence criterion is met.
+Step 11: Using the final linkage weights, compute the activation rate of the output nodes.
+
+Figure 7. Steps of SVM-ANN optimized algorithm
+
+Table II. Formulas for Performance Metrics
+The Breast Cancer Wisconsin Original Dataset is
+
+utilized to implement the algorithms KNN, SVM, ANN, and S.No | Measure Formula
+SVM-ANN optimized algorithms for breast cancer prognosis. 1 Accurac A(TP) + D(TN)
+The outcome of the algorithm instead assessed using the metrics y A(TP) + B(FP) + C(FN) + D(TN)
+Accuracy, Precision, Recall and F-Measure. Table 1 explores a
+
+; ; ' . 2 Precisio ACTP)
+various algorithms’ expected output, revealing for the KNN n —_________
+algorithm with an accuracy value of 90, a precision value of 86, A(TP) + B(FP)
+a recall value of 90, and an F-Measure of 87, all of these 3 Recall A(TP)
+matrices clearly show the lowest value. The output of the A(TP) + C(FN)
+Support Vector Machine algorithm, which outperforms the 4 Fl - 2 * Precision * Recall
+KNN algorithm in terms of accuracy, precision, recall, and F- Score Precision + Recall
+
+measure, is displayed in the next column. Its values are 91
+accuracy, 89 precision, 91 recall, and 91 F- measure. The ANN
+algorithm is the next one to be used, and it yields accuracy
+values of 94, precision values of 91, recall values of 91, and F-
+measure values of 92. Finally, the proposed SVM-ANN
+optimised algorithm is then applied to the identical dataset to
+determine the presence of breast cancer, and it yields the highest
+values for all matrices, which include accuracy (97), precision
+
+Figure 8 depicts the efficacy of the algorithms for
+diagnosing breast cancer through using Breast
+Cancer Wisconsin (Original) Dataset. Each algorithm's
+performance is highlighted using a wide variety of colours.
+With greater values for Accuracy, Precision, Recall, and F-
+measure for the SVM-ANN optimised suggested algorithm,
+Accuracy is 97, Precision is 94, Recall is 95, and F-measure is
+
+(94), recall (95), and F-measure (94), exhibiting that it
+outperforms other existing algorithms.
+
+94, demonstrating the proposed model's superior performance
+over the current techniques.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+2022 Smart Technologies, Communication & Robotics (STCR) |10— 11 December 2022 | Sathyamangalam
+
+Table III. Comparison of Results from the Algorithms
+
+KNN SVM ANN SVM-
+ANN
+Parameters
+Accuracy 90 91 94 97
+Precision 86 89 91 94
+Recall 90 91 92 95
+F-Measure 87 89 91 94
+
+IV. CONCLUSION
+
+For the purpose of anticipating breast cancer, conventional
+data mining techniques like KNN (K-Nearest Neighbor
+Algorithm), SVM (Support Vector Machine Algorithm), and
+ANN (Artificial Neural Network Algorithm) are being used. A
+new model that incorporates the benefits of both the SVM and
+ANN algorithms is also brought proposed. The UCI Machine
+Learning Repository, a resource that provides a publicly
+accessible dataset, is used to evaluate the algorithms using the
+data set titled Breast Cancer Wisconsin (Original). Following
+the implementation of the algorithms with this breast cancer
+dataset for the classification of Benign (Non-cancerous) and
+Malignant (Cancerous), from the result the algorithms
+performance are evaluated using the confusion matrix and the
+various metrics (Accuracy, Precision, Recall, and F1-Score).
+The evaluation of the algorithm clearly illustrates that, when
+compared to the three
+
+Performance of Algorithms
+
+98 97
+96 95
+94 94 94
+94
+92
+92 91 91 91 91
+90 90
+90 89 89
+88 87
+86
+86
+84
+82
+80
+Accuracy Precision Recall F-Measure
+@KNN w@SVM ANN m&SVM-ANN
+
+Figure 8. Performance of Algorithms
+
+existing algorithms (KNN, SVM, and ANN) with this dataset,
+the new model, which is the SVM-ANN_ optimised
+methodology, which is proposed in this research work,
+performs well. As this study is carried out further, numerous
+
+models that are more capable of detecting breast cancer in its
+preliminary stages will be developed using the main dataset of
+real-time breast cancer patients. Additionally, the model has
+been reinforced with the use of cutting-edge methods, which is
+quite successful in terms of breast cancer prediction.
+
+REFERENCES
+
+[1] Zakie Salad, Yashik Singh (2019), Comparison of the
+performance of machine learning algorithms in breast
+cancer screening and detection: A protocol. Journal of
+Public Health Research, Vol.8, No.1677, pp.12-118.
+
+[2] Samiksha Marne, Shweta Churi, Maheshwari Marne
+(2020), Predicting Breast Cancer using effective
+Classification with Decision Tree and K Means Clustering
+Clustering technique. Proceedings of International
+Conference on Emerging Smart Computing and
+Informatics (ESCD, AISSMS Institute of Information
+Technology, Pune, India, pp.39-42.
+
+[3] Soumya Arach, & Halima Bouden, 2019,Performance
+Analysis on Three Breast Cancer Datasets using Ensemble
+Classifiers Techniques, International Journal of
+Mathematics and Computer Science, Vol. 14, no.4,pp. 935-
+952, 2019.
+
+[4] Abdur Rasool, Chayut Bunterngchit. Chayut
+Bunterngchit., et.al (2022), Improved Machine Learning-
+Based Predictive Models for Breast Cancer Diagnosis,
+International Journal of Mathematics and Computer
+Science, Vol 14, no.4, pp.935-952.
+
+[5] Muhammad Junaid Umer, Muhammad Sharif, et.al
+(2022), Multi-Class Classification of Breast Cancer Using
+6B-Net with Deep Feature Fusion and Selection Method,
+Journal of Personalized Medicine, Vol.12, no.683.
+
+[6] Mohammad Monirujjaman Khan, Tahia  Tazin,
+
+Mohammad Zunaid Hussain, et.al (2022), Breast Tumour
+
+Detection Using Robust and Efficient Machine Learning
+
+and Convolutional Neural Network Approaches.
+
+Computational Intelligence and Neuroscience, pp.1-11.
+
+Ajay kumar, Sushil.R., & Tiwari, AK (2019),
+
+Comparative study of Classification Techniques for Breast
+
+Cancer Diagnosis, International Journal of Computer
+
+Sciences and Engineering. Vol.7, no.1, pp.234-240.
+
+Tahmooresi.M. Bashari Rad. B., Nowshath.K.B., et.al
+
+(2019), Early Detection of Breast Cancer Using Machine
+
+Learning Techniques”, Journal of Telecommunication,
+
+Electronic and Computer Engineering, Vol.10, no.3-2,
+
+pp.21-27.
+
+[9] Saria Eltalht & Huda Kutrani (2019), Breast Cancer
+Diagnosis and Prediction Using Machine Learning and
+Data Mining Techniques: A Review, IOSR Journal of
+Dental and Medical Science, Vol.18, no.4, pp.85-94.
+
+[10] Gousbi.B. & Mohammad Shanavas .A.R (2019), A Study:
+Breast Cancer Prediction Using Data Mining Techniques,
+Asian Journal of Computer Science and Technology.
+Vol.8, no.S2, pp.52-56S.
+
+el
+—
+Ko
+
+a
+Co
+“4
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+2022 Smart Technologies, Communication & Robotics (STCR) |10— 11 December 2022 | Sathyamangalam
+
+[11] Wan Nor Liyana Wan Hassan Ibeni, Mohd Zaki Mohd
+Salikon, Aida Mustapha, et.al (2019), Comparative
+analysis on bayesian classification for breast cancer
+problem, Bulletin of Electrical Engineering and
+Informatics Vol.8, no.4, pp.1303-1311.
+
+[12] Farah Sardouk, Adil Deniz Duru, Oguz Bayat.(2019)
+Classification of Breast Cancer Using Data Mining,
+American Scientific Research Journal of Engineering
+Technology, and Sciences, Vol.51, no.1, pp.38-46.
+
+[13] Nandan Parmar,Bindu Garg, et.al (2020)., Breast Cancer
+Prediction Using Data Mining, International Journal of
+Scientific Research and Engineering Development,
+Vol.3,no.23,pp.978-980.
+
+[14] Madhumita Pal, Smita Parija, Ganapati Panda, et.al (2022),
+Machine learning for the classification of breast cancer
+tumour: a comparative analysis Journal of Experimental
+Biology and Agricultural Sciences, Vol.10, no.2, pp. 440-
+450,.
+
+[15] Nathiya.S., Sumitha.J,2021, A Comparative Study on
+Breast Cancer Prediction using Optimized Algorithms,
+proceedings of 2nd International Conference on Smart
+Electronics and Communications -IEEE, Kongu College
+of Engineering and Technology, Tamil Nadu, India,
+pp.1399-1403.
+
+[16] Rui Yan, Fa Zhang, Xiaosong Rao., et.al (2021), “Richer
+fusion network for breast cancer classification based
+on multimodal data”, BMC Medical Informatics and
+Decision Making, Vol.21, no.134, pp.1-14.
+
+[17][Moshood. A. Hambali, Yakub. K. Saheed, Tinuke O.
+Oladele, et.al (2019), Adaboost ensemble algorithms for
+breast cancer classification. Journal of Advances in
+Computer Research. Vol.10, no.2, pp.1-10
+
+[18] Sheela Soban Rani.K., & Anila.S (2019), Comparison of
+Feed Forward, Cascade Forward and Layer Recurrent
+Algorithm model for breast cancer prediction, IOP
+Conference series: Materials Science and Engineering,
+:705 01205.
+
+[19]Md Haris Uddin Sharif (2021), Breast Cancer Detection
+using Artificial Neural Networks, International Journal for
+Research in Applied Science & Engineering
+Technology, Vol.9, no. X, pp.1121-1126.
+
+[20] Tsehay Admassu Assegie (2020), An optimized K-Nearest
+Neighbor based breast cancer detection, Journal of
+Robotics and Control, Vol. 2, no.2, pp.115-118.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:56 UTC from IEEE Xplore. Restrictions apply.

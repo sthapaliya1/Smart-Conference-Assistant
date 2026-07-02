@@ -1,0 +1,639 @@
+--- Page 1 ---
+2021 3rd International Conference on Advances in Computing, Communication Control and Networking (ICAC3N) | 978-1-6654-38 1 1-7/21/$31.00 ©2021 IEEE | DOI: 10.1109/ICAC3N53548.2021.9725525
+
+2021 3rd International Conference on Advances in Computing, Communication Control and Networking (ICACCCN)
+
+Prediction of Benign or Malignant Human Cells
+using Artificial Intelligence
+
+Veena Mittal Chandra Kant Kartikey Pandey
+Galgotias College of Galgotias College of Engineering Galgotias College of
+Engineering and Technology, and Technology, Engineering and Technology,
+Greater Noida, India Greater Noida, India Greater Noida, India
+veena.mittal06@gmail.com ckant1245@gmail.com kartikey.pandey@hotmail.com
+
+Dinesh Pratap Singh
+Galgotias College of Engineering and Technology,
+Greater Noida, India
+dineshps8527@gmail.com
+
+Abstract:-Over the course of several years Cancer has proved
+to be one of the fatal diseases affecting a large proportion of
+human beings. Under this research paper we explored various
+options which could be used to deal with cancer. Computer
+Science is one of the fields that could be used to its maximum
+potential to take care of this at hand with utmost efficiency.
+Artificial Intelligence, a sub-field of computer science, is
+among the useful set of practices that could be used to deal
+with cancer. Moreover, Machine learning which is a more
+finegrained sub-branch of Artificial Intelligence have certain
+components i.e. Machine learning classifiers that facilitate
+careful handling of datasets acquired from various sources and
+from them deducing a more accurate projection as to whether
+the cancerous cell is in its malignancy or benignancy state. We
+secured data-sets which then were cleaned and followed by
+application of various algorithms of machine learning to give
+the distinguishing aspect of cancerous cells. After referring to
+various papers we found that classifier techniques, which are
+most commonly used in everyday practices that includes
+Support Vector Machine, Random Forest, Naive Bayes,
+Decision Tree, K-Nearest Neighbor, Artificial Neural Network
+sFuzzy Neural Network, Particle Swarm Optimization, Back
+Propagation Neural Network, SVM _ Recursive Feature
+Elimination etc. Experimental results of various classifiers on
+our data-sets haveshown KNN to be of highest efficiency
+amongst other classifiers.
+
+Keywords: Classifiers of machine learning, cancer detection,
+artificial intelligence
+
+I. INTRODUCTION
+
+Cancer is a disease in which body cells grow in uneven
+fashion with the possibility of spreading to other body parts.
+This could happen almost anywhere on the body which is
+just a one composition of numerous cells bound together.
+And to deal with such an entity we have utilized techniques
+like machine learning classifiers, best suited to detect its
+symptoms at much earlier stages so as to provide a
+transparent and clear understanding of its progression in the
+body.The cancerous cells are further subdivided into
+
+ISBN: 978-1-6654-381 1-7/21/$31.00 ©2021 IEEE
+
+categories of benign and malignant nature. Benign being the ones
+that don’t spread and are not recurring when removed. While
+malignant cells are more on the worse side, with much higher
+mitotic activity ( process of cell division but with faster pace or
+proliferating). Cancer is a unified term used to represent a set of
+cancerous types, for example:- lung cancer, breast cancer, blood
+cancer, skin cancer etc.
+
+These forms of cancer are influenced by many factors like
+family history of cancer, usage of tobacco, obesity, consumption
+of alcohol , some types of viral functions (HPV) , exposure to
+radiation etc.Among the types as mentioned above , breast cancer
+takes its place as being more prominent and common in the large
+population of humans with an average of | in 8 chance of women
+developing breast cancer. When such forms of cancer are on rise ,
+wouldn’t it be more amazing if we had a way to discover it in its
+early stages , that too with sharp accuracy. Well this is what
+Computer Aided Diagnosis , short for CAD, provides us with. It
+is a set of techniques which appoint the features the computer has
+to give that use them to increase the accuracy of deducing the
+factors of indication early and with ease. It not only helps to make
+the process a faster one, but also provides the scientist, doctors
+and radiologists, a second opinion, on demand, in case there is
+something amiss. This also ensures to maintain the errors made
+by humans in check. These techniques incorporate machine
+learning classifiers and the high end equipment that are used to
+assess the sample with fine attention to detail. The methods
+adopted in machine learning are among the reasons why this fast
+paced process has seen the light of day. There are four sections
+in this paper. First section is about introduction i.e. what is cancer
+and factors leading to it and various technologies that have been
+implemented in present to deal with them. Section 2 consists of a
+literature survey from various research papers based on
+techniques being used in the real world to predict as well as
+classify human cancer cells. Various elaborative definitions are
+given to refine on the classification and various techniques that
+have been implemented by us. In section 3, we provided a brief
+description of options and methods adopted by us for our model
+
+898
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+2021 3rd International Conference on Advances in Computing, Communication Control and Networking (ICACCCN)
+
+implementation which is then followed by the result analysis
+and conclusion.
+
+Il. LITERATURE REVIEW
+
+In Machine learning applications in cancer prognosis and
+prediction, (by Konstantina Kourou, Themis P. Exarchos,
+Konstantinos P. Exarchos, Michalis V. Karamouzis,
+Dimitrios I. Fotiadis) paper, they discussed the validity of
+machine learning classifiers which have been used for the
+past decade in the fields of cancer prediction, cancer
+recurrence and cancer survivability. On the basis of their
+inspection of trends being followed, they concluded how
+many of such techniques have penetrated into medical
+practices and what limitations have been posed by external
+factors. These factors include quality and size of data
+samples, time constraints and type of predictions made. This
+provided for a accurate selection of valid machine learning
+classifiers for the project in observation.[1]
+
+In Prediction of Breast Cancer, Comparative Review of
+Machine Learning Techniques, and Their Analysis ( by
+Noreen Fatima , Li Liu , Sha Hong, Haron Ahmed) research
+paper , methods that have been implemented to predict and
+classify breast cancer severity are discussed in depth. It
+mainly compares machine learning techniques , components
+of deep learning as well as different forms of data mining
+concepts used to reach the end goal of predicting the
+benignancy or malignancy state of cancer cells. It provided
+us with the necessary information on current real world
+scenarios of machine learning classifiers , and helped us to
+consolidate and incorporate the learnings into our research
+for a more accurate image of our end goal of classification
+and prediction of cancer cells. [2]
+
+In Breast Cancer Classification and Prediction (by Nikita
+Rane , Jean Sunny , Rucha Kanade , Prof Sulochana Devi)
+paper , research has been conducted to find the severity of
+breast cancer cells and delivering quality service to the client
+in the form of a website displaying the classification of
+mammograms for better assessment of their condition with
+near to no manual error. This project includes the application
+of algorithms like Naive Bayes , Random Forest, Artificial
+Neural Networks, Nearest Neighbour , Support Vector
+machine and Decision Tree for estimating the precision of
+classification done and then utilising them in their web
+application stack to provide quality assessment of their
+conditions. This project has given us insights and paved a
+
+way for us to make some more enhancements by3-
+
+incorporating more machine learning classifiers and then
+comparing them to discover more accurate findings.[3]
+
+MuhammetFatih Ak from Antalya Bilim University,
+Antalya, Turkey have probed over the possibilities of finding
+out a more refined way to visualize the data that is acquired
+after applying the machine learning and other data-mining
+techniques along with visualization tools at the end point. In
+his study , he applied various machine learning classifiers ,
+for instance : KNN , SVM, random forest , decision tree etc,
+and compared their visual representation. His approach
+towards today’s problem gave a new perspective to look
+
+upon the problem of the impact of cancer detection in the
+decision making process. With his approach. The max efficiency
+of 98.1% was reached using Logistic Regression.[4]
+
+Abien Fred M. Agarap, implemented various machine
+learning classifiers on Wisconsin Diagnostic Dataset for cancer
+detection. This research incorporated six algorithms namely
+linear regression, Multilayer perceptron (MLP) , support vector
+machine, GRU-SVM, softmax regression, nearest neighbor
+search. The values in the WDBC datasets were procured from
+the breast tissues which were kept in electronic format. The
+datasets were further divided into 70:30 ratio i.e. training dataset
+to test dataset. All the incorporated algorithms provided with
+above 90% accuracy. In this study, manual selection of hyper-
+parameters were done. Hence, a cross-validation technique like
+K-fold would be a better consideration for endorsement for these
+hyper-parameters selection.[7]
+
+Ill. MACHINE LEARNING TECHNIQUES
+
+ML is a sub-branch of Artificial Intelligence. It is a set of
+disciplines consisting of gathering , processing and analysing
+data to acquire a meaningful conclusion. Over the years , the
+boom in big data, data science and ML have established the fact
+that utilization of such techniques will surely result in more
+precise and accurate findings where the data sources are stored
+in electronic format.
+
+Number of fields are deriving their benefit by incorporating
+these practises , among which the medical field is one. In
+medical science, areas which are found to be more affected due
+to these developed modes of learning are the prognosis and
+outcome prediction.
+
+The types of ML classifiers are as follows:
+
+1. Supervised learning: This is the model in which the
+classifiers are fed labeled sets of data (training data-
+sets) and then the processing happens to detect the
+outcome. For eg: Sentiment Analysis, Weather
+prediction etc.
+
+2. Unsupervised learning: In this model of ML , the
+classifiers are fed unlabeled sets of data to train. This
+type of approach is more pronounced in pattern
+recognition , extracting generative features, clustering
+etc. For eg: Determination of customer segments,
+Feature selection etc.
+
+Semi-supervised learning: It takes on the middle ground from the
+above two models. In this approach, the model is given a mixture
+of smaller labeled and large unlabeled data-sets to increase its
+productivity. For eg: Internet content classification, Speech
+analysis etc
+
+Basic introduction to algorithm that are applied in this paper:
+
+1. K-NN :K Nearest Neighbor algorithm falls under the
+Supervised Learning category and is used for classification
+(most commonly) and regression. As the name (K Nearest
+Neighbor) suggests it considers K Nearest Neighbors (Data
+
+899
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+2021 3rd International Conference on Advances in Computing, Communication Control and Networking (ICACCCN)
+
+points) to predict the class or continuous value for the new
+Datapoint.
+
+2. SVM: The objective of the support vector machine
+algorithm is to find a hyperplane in an N-dimensional
+space(N — the number of features) that distinctly classifies
+the data points.
+
+3. Logistic Regression: Logistic regression is basically a
+supervised classification algorithm. In a classification
+problem, the target variable(or output), y, can take only
+discrete values for a given set of features(or inputs), X.
+
+4. Decision Tree: Decision Tree algorithm belongs to the
+family of supervised learning algorithms. The goal of using
+a Decision Tree is to create a training model that can use to
+predict the class or value of the target variable by learning
+simple decision rules inferred from prior data(training data).
+
+5. Random Forest: Random forest is a supervised learning
+algorithm and is majorly used in classification problems. It
+is based on an ensemble learning method in which multiple
+decision trees are drawn and voting will be done . The one
+which gets max votes will be the best classification.
+
+6. Naive Bayes: Naive Bayes classifiers are a collection of
+classification algorithms based on Bayes’ Theorem like
+Gaussian model , Multinomial and Bernoulli. Naive Bayes
+suppose that the presence/absence of a particular feature
+does not affect the presence/absence of another feature.
+
+7. Neural Network: Neural networks are a set of algorithms,
+modeled loosely after the human brain, that are designed to
+recognize patterns. They interpret sensory data through a
+kind of machine perception, labeling or clustering raw input.
+
+IV. DATA SETS AND TOOLS USED
+
+Cancer is spreading worldwide and its rate is continuously
+increasing per year . We can not stop it completely but we
+can reduce that surge in rate. Our machine learning model
+will help in early stage cancer detection and also conclude
+the severity by analyzing the previous records of some
+patients which includes the details regarding human cells ,
+which determines the current state of cancer. Therefore, Our
+objective is to determine whether the human cell sample is
+benign or malignant.
+
+There are several features of human cells but only few of
+them are responsible for determining cell conditions like
+what is the pace of mitotic activity , Cell Uniform shape
+,Cell uniform size etc.
+
+These features are selected by using feature selection
+technique i.e. Logistic Regression which provides the
+weight associated with each feature that helps in selecting
+the best feature.
+
+Our other objective is to compare the accuracy between different
+classification algorithms to check which algorithm is performing
+better . This will give us the option about which one to choose.
+
+Dataset consists of 10 attributes excluding the labels , where the
+value of each attribute lies between 1-10 where | represents the
+most likely to have Benign and 10 represents most likely to have
+Malignant.
+
+V. IMPLEMENTATION
+
+The implementation process involves five steps:
+
+1.Cleaning of the data:
+
+Initially the data that we collected from the UCI
+Machine learning library had a total of 699 records and 2 of
+them have some missing values . The data type of two features
+was also unknown i.e. having object data type. Therefore data
+cleaning plays a crucial role before heading to the data
+exploration part.
+
+2. Exploratory data Analysis (EDA):
+
+Data exploration has its own importance as it helps in
+finding the insights or the relation between different features of a
+cell. A count plot is drawn between Mitosis vs Class in below
+Fig. 1 which shows directly proportional relationship, where 2
+represents Benign cell and 4 represents Malignant cell.
+
+140 {
+Class
+
+=
+120
+
+2
+4
+
+100 +4
+
+80 4
+
+count
+
+20 4
+
+1 2 3 4 5 6 7 8 9 10
+Clump Thickness
+
+Fig. 1. Categorical Distribution of classes vs Clump Thickness
+3. Feature Selection:
+
+There are many algorithms or methodologies present
+for feature selection like Principle Component Analysis ,
+Logistic Regression etc.So Logistic regression is used to select
+the features. Logistic regression gives us the weights/coefficients
+for every feature which determine the dependency of each
+feature in classifying the cells. After applying this algorithm, the
+following data is received shown in the following Table. 1
+
+Tablel Selected Features with their weights/Coefficient
+
+Features
+
+Mitosis | Uniform Bare Clump
+cell shape Nuclei Thickness
+
+Weight /
+Coeff.
+
+0.4606 | 0.5028 0.3789 0.3745
+
+900
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+2021 3rd International Conference on Advances in Computing, Communication Control and Networking (ICACCCN)
+
+Unifor Marginal Bland
+m Size Adhesion Chromati
+n
+
+Weight / 0.2182 | 0.2547 0.2980
+Coeff.
+
+4. Model Selection
+
+After feature selection the next step is to utilize these
+features to build the model.To build model , seven
+classification algorithms are used including Neural
+Networks and others are Support Vector Machine, K-
+Nearest Neighbour, Logistic Regression, Decision Tree,
+Random Forest and Naive Bayes. The model selection is
+done on the basis of Accuracy of each model. Also the
+comparison of Accuracy , Recall and Precision of each
+model can be seen in the result and analysis section. In the
+training phase , the train test split is done in three ways L.e.
+80:20, 70:30 and 60:40 ratio and the model is trained on all
+these three types of train data and evaluated further. It is to
+be noted that in every algorithm we get the best result by
+using an 80:20 split ratio. Below table 2 shows the
+algorithm and their accuracy in each train - test split
+respectively.
+
+Table 2 Accuracy of model with different train-test data size
+
+80:20 70:30
+97.81% | 96.58%
+97.08% | 94.63%
+94.16% | 92.68
+
+Algorithm / 60:40
+
+Ratio
+K-NN 97.08%
+SVM 95.62%
+
+Naive Bayes 94.16%
+
+Decision Tree 94.89%
+
+94.89% | 95.12%
+97.08% | 94.63%
+97.08% | 95.12%
+
+95.62% | 96.09%
+
+Random Forest 95.97%
+
+Neural Network 95.62%
+
+Logistic 96.09%
+
+Regression
+
+5. Evaluation
+
+The classifier is evaluated against the test data
+obtained after the splitting i.e. in a ratio of 80:20, 70:30 and
+60:40 . The evaluation is done using the Confusion Matrix.
+
+VI. RESULT & DISCUSSION
+Dataset has 10 attributes of dimensionality reduction which
+
+has done a lot to reduce multidimensional data to a few
+dimensional data. We have applied some of the algorithms
+
+which are k-nearest neighbor, linear regression, SVM, Neural
+Network, Decision Tree, Random Forest and Naive Bayes.
+From seven of the following K-NN has given the highest
+Accuracy. Accuracy given by K-NN is 97.81 % for the K = 1
+and Table 6.1 shows accuracy for each K upto 9.
+
+Acc. | 0.978 | 0.963 | 0.978 | 0.978 | 0.978
+1 5 1 1 1
+
+eofe fis fp |
+
+Acc. | 0.978 | 0.978 | 0.978 | 0.970
+1 1 1 8
+
+Table 3
+
+So, At the end of the experiment , we find that out of the seven
+above algorithms K-NN is the best algorithm for the
+classification of cells as per our analysis by using the Breast
+Cancer Wisconsin (Original) Data Set. The table 3 shows the
+results obtained by different algorithms.
+
+Formulas used for calculation of Recall , Precision and Accuracy
+are given below:
+
+Recall = TP / TP+FN
+Precision = TP / TP+FP
+and
+Accuracy = TP + TN / TP +TN+FP+FN
+where, TP = True Positive
+TN = True Negative
+FP = False Positive
+
+FN = False Negative
+Table.4 Final obtained results
+
+z
+
+Algorithm
+
+Naive Bayes
+Decision Tree
+
+Random
+Forest
+
+97.08% 94.44 100%
+97.08% 95.55 100%
+95.62% 95.55% 100%
+
+Neural
+Network
+
+Logistic
+Regression
+
+901
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+2021 3rd International Conference on Advances in Computing, Communication Control and Networking (ICACCCN)
+
+Below figure 4 shows the best value of K when using the K 80
+Nearest neighbour algorithm. 70
+0.978 4
+2 82 60
+0.976 4
+Zs 50
+0.974 4 2
+ov 40
+> 0972 4 =
+£ 30
+8 09704
+* 4 20
+0.968 4
+10
+0.966 4
+0
+—— Accuracy
+2 4
+0.964 4 .
+. , . . , , . * asts Predicted label
+1 2 3 4 5 6 ? 8 9 Fig.4 Confusion Matrix for Naive Bayes Gaussian Model
+Number of Neighbours (K)
+Fig.1 Accuracy with different values of K
+— _ 80
+70
+60
+z 50
+&
+F 40
+5 e
+o 30
+e 20
+10
+0
+Predicted label
+Fig.5 Confusion Matrix for K-NN Algorithm
+Predicted label
+Fig.2 Confusion Matrix for SVM as well as for Neural Network Algorithm 80
+70
+60
+g 50
+&
+z 40
+30
+Fe
+8 20
+v
+= 10
+
+Predicted label
+Fig.6 Confusion Matrix for Decision Tree Algorithm
+
+2 4
+Predicted label
+
+Fig.3 Confusion Matrix for Logistic Regression Algorithm
+
+There are a total three variants of Naive Bayes algorithm
+from which we used the Gaussian Model and the result
+with accuracy is shown in Fig. 3
+
+902
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+2021 3rd International Conference on Advances in Computing, Communication Control and Networking (ICACCCN)
+
+7| On Breast Cancer Detection: An Application of Machine Learning
+Pp
+80 Algorithms on the Wisconsin Diagnostic Dataset, Abien Fred M. Agarap. 7
+Feb 2019.
+
+ra
+
+Tue label
+&
+
+Predicted label
+
+Fig.7 Confusion Matrix for Random Forest
+VIL CONCLUSION
+
+Our team mainly focuses on achieving good accuracy by
+predicting valid cell classification results. Our work
+mainly focused on the advancement of predictive models
+using supervised machine learning models. The whole
+study signifies that doing the feature selection,
+dimensionality reduction and _ integration of
+multidimensional dataset with different algorithms gives
+the best tools for getting the conclusion in this domain.
+Our team has also done the comparative study between
+the performance of the different classification techniques
+in order to predict the best results.
+
+REFERENCES
+
+[1] Machine learning applications in cancer prognosis and prediction, by
+Konstantina Kourou, Themis P. Exarchos, Konstantinos P. Exarchos,
+Michalis V. Karamouzis, Dimitrios I. Fotiadis, Computational and
+Structural Biotechnology Journal 13, 15 November 2014
+
+[2] Prediction of Breast Cancer, Comparative Review of Machine Learning
+Techniques, and Their Analysis, by Noreen Fatima, Li Liu, Sha Hong,
+Haron Ahmed, Digital Object Identifier
+10.1109/ACCESS.2020.3016715, August 26, 2020.
+
+[3] Breast Cancer Classification and Prediction, by Nikita Rane, Jean
+Sunny, Rucha Kanade , Prof Sulochana Devi , ISSN: 2278-0181, Vol.
+9 Issue 02, February-2020
+
+[4] Ak, M.F. A Comparative Analysis of Breast Cancer Detection and
+Diagnosis Using Data Visualization and Machine Learning
+Applications. Healthcare 2020, 8, 111.
+https://doi.org/10.3390/healthcare8020111
+
+[5] O. L. Mangasarian and W. H. Wolberg: "Cancer diagnosis via linear
+programming", SIAM News, Volume 23, Number 5, September 1990,
+pp 1 & 18.
+
+[6]. 4. K. P. Bennett & O. L. Mangasarian: "Robust linear programming
+discrimination of two linearly inseparable sets", Optimization Methods
+and Software 1, 1992, 23-34 (Gordon & Breach Science publishers).
+
+903
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:00:55 UTC from IEEE Xplore. Restrictions apply.

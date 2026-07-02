@@ -1,0 +1,657 @@
+--- Page 1 ---
+2026 International Conference on Communication Networks and Machine Learning (CNML) | 979-8-33 15-9047-5/26/$3 1.00 ©2026 IEEE | DOI: 10.1109/CNML68938.2026.1 1452538
+
+2026 International Conference on Communication Networks and Machine Learning (CNML)
+
+A Multi-Scale Adaptive Retrieval-Augmented
+
+Generation Framework with Semantic and Structural
+Knowledge Graphs
+
+Fuhan Ning
+School of Information Science and Engineering
+Hebei University of Science and Technology
+Shjjiazhuang, China
+1599968218@qq.com
+
+Abstract—The combination of large language models and
+retrieval augmented generation (RAG) demonstrates great
+potential in complex multi-hop reasoning and long document
+question answering tasks. However, the existing RAG methods still
+face two key challenges: Firstly, there is the issue of determining
+the appropriate context range in the retrieval stage. An overly long
+context may introduce redundant information and interfere with
+the modeling of key information, while an overly short context may
+miss important facts and affect the accuracy of the generated
+results. Secondly, the existing methods perform well in single-fact
+question answering tasks, but their performance is still limited in
+complex scenarios such as multi-hop reasoning and _ cross-
+paragraph evidence integration.
+
+This paper proposes a multi-scale adaptive retrieval-enhanced
+generation framework based on both semantic and structural
+knowledge graphs. In this framework, the structural knowledge
+graph is centered around different granularity levels such as
+chapters, paragraphs, and sentences, to support flexible and
+adjustable context slicing. The semantic knowledge graph models
+entities and their relationships in the form of triples, and uses
+entity cross-connections to achieve semantic associations across
+paragraphs, effectively enhancing the completeness of evidence
+retrieval. The experimental results on the HotpotQA dataset show
+that, compared with the existing mainstream RAG methods, our
+method has achieved stable improvements in both retrieval quality
+and answer generation quality, verifying the effectiveness of the
+proposed method in complex multi-hop question answering tasks.
+
+Keywords—Retrieval-Augmented Generation, Knowledge Graph,
+Multi-Scale Retrieval
+
+I. INTRODUCTION
+
+In recent years, large language models (LLMs) have
+demonstrated remarkable capabilities in tasks such as natural
+language understanding and generation, and have been widely
+applied in scenarios like intelligent question answering and
+information retrieval. However, LLMs still tend to have the
+problem of "hallucinations" that lack factual basis, and thus are
+unable to meet the high accuracy requirements of certain
+applications!"
+
+To address this issue, the Retrieval-Augmented Generation
+(RAG) framework effectively enhances the accuracy and
+reliability of the generated results by introducing external
+knowledge retrieval and inputting relevant documents as context
+into the model. The basic RAG process is shown in Figure 1. In
+
+979-8-33 15-9047-5/26/$3 1.00 ©2026 IEEE 1041
+
+Yu Bai*
+
+School of Information Science and Engineering
+Hebei University of Science and Technology
+Shjjiazhuang, China
+*50031045@qq.com
+
+recent years, with the continuous improvement of retrieval
+strategies and knowledge representation methods, RAG has
+demonstrated excellent performance in factual question-
+answering tasks.
+
+Documents Chunks
+
+@ Retrival
+
+Query te Embedding mode!
+a J 5
+
+}
+
+Prompt template
+
+© Avomented
+
+al
+(aU Ny
+
+l
+
+eto
+) | os
+
+Fig. 1. Basic RAG process.
+
+C3 ) Generation
+
+Nevertheless, the current RAG still faces two key challenges.
+(1) During the retrieval stage, how to reasonably determine the
+scope of the context content remains a challenge: Longer
+contexts cover more comprehensive information, but may result
+in information redundancy; shorter contexts, on the other hand,
+may miss key facts!!, (2) The existing RAG methods perform
+well in single-fact question answering tasks, but their
+performance is still unsatisfactory in complex scenarios such as
+multi-hop reasoning and cross-paragraph evidence integration.
+
+To systematically address the aforementioned issues, this
+paper proposes a multi-scale retrieval-enhanced generation
+framework based on dual knowledge graphs. The core idea of
+this framework is to establish an external knowledge
+representation system that combines a structural graph and a
+semantic graph in a dual-axis manner. In terms of design, the
+structural graph is centered around different hierarchical
+structures such as chapters, paragraphs, and sentences, to
+support adjustable granularity of context slicing. The semantic
+graph organizes entities and relationships in the form of triples,
+and achieves semantic correlation across paragraphs through
+cross-connection of entities. In this way, the model can
+dynamically construct a compact and complete context based on
+the problem requirements, thereby enhancing the cross-
+document multi-hop reasoning and evidence integration
+capabilities.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+II. RELATED WORK
+
+To address the issue of hallucinations in factual tasks caused
+by large language models, Retrieval-Augmented Generation
+(RAG) has been widely adopted. It retrieves relevant text
+segments from an external document collection to provide
+factual support for the model's generation. The typical RAG
+method usually follows a series of processes such as text
+segmentation, vector encoding, and similarity retrieval to
+achieve efficient semantic matching. However, these methods
+mainly rely on the vector similarity between text blocks, and the
+retrieval scope is often limited by the local context, making it
+difficult to effectively capture potential factual connections
+across paragraphs or documents. In multi-document reasoning
+tasks, they tend to miss key information.
+
+To enhance the retrieval accuracy, some studies have
+introduced a re-ranking mechanism in the RAG framework. By
+using a deep learning-based cross-encoder to conduct a refined
+relevance assessment of the candidate texts, the quality of
+retrieval and generation is further improved. Meanwhile, as the
+demand for complex question-answering tasks increases,
+researchers have begun to explore the use of structured
+
+knowledge to make up for the shortcomings of pure text retrieval.
+
+Core knowledge graphs centered on entities and relationships
+have been gradually introduced into RAG systems to enhance
+the ability of modeling cross-document semantic associations.
+
+Based on this, a series of efforts have been made to organize
+the document content through graph structures, in order to
+enhance the ability to locate and integrate evidence across
+paragraphs and documents. For instance, GraphRAG and related
+methods achieve broader evidence expansion and multi-hop
+reasoning support by constructing entity relationship graphs or
+semantic connection networks!1,
+
+II. METHODOLOGY
+
+A. Document Chunk Process
+
+Unlike the traditional RAG methods that adopt a
+segmentation strategy based on a fixed number of tokens and
+setting overlapping windows, this paper employs a hierarchical
+segmentation approach based on the document structure to better
+preserve the semantic organizational relationships in the original
+document. Specifically, the document is first divided based on
+explicit headings, resulting in content units at the chapter level!
+For the text content under each title, it is further divided into
+paragraph-level and clause-level units based on its length and
+semantic completeness, thereby constructing a multi-level
+content structure consisting of chapters, paragraphs and clauses.
+
+B. Structure Graph Construction
+
+To explicitly model the organizational relationships among
+contents of different granularities, this paper divides the obtained
+text units into structural knowledge graphs and stores them in
+the Neo4j graph database. This structural diagram is centered
+around the hierarchical organization of the document content,
+and is used to support subsequent information retrieval and
+context reconstruction based on different scales!!.
+
+Specifically, the structural graph includes various types of
+nodes such as Document, Chapter, Section and Sentence, which
+are used to represent different levels from the overall document
+
+to the fine-grained text units. The node attributes mainly include
+"title", "title_id" and the corresponding text content (Sentence),
+which are used to accurately locate the semantic source during
+the retrieval and backtracking processes. Nodes at different
+levels are connected through the unified "PART OF"
+relationship, thereby forming a clear hierarchical structure.
+
+After the structure graph has been constructed, this paper
+further performs vectorization processing on the most granular
+Sentence nodes.
+
+C. Triple Extraction
+
+The construction of the semantic graph is based on
+knowledge triples, which are used to explicitly represent the
+factual relationships contained in the text. In this paper, the
+triples are in the form of (Subject, Relation, Object),
+corresponding to the semantic connections between entities,
+providing support for cross-paragraph and cross-document
+knowledge associations.
+
+In the specific implementation, this paper takes the text
+content after the hierarchical division of titles in the structure
+graph as the semantic unit, and independently processes the text
+under each title, extracting the corresponding knowledge triples
+from it. In this way, the triplets can maintain the local semantic
+consistency while forming a natural correspondence with the
+chapters and paragraphs in the structural graph. The extracted
+triplets are connected through shared entities, enabling the
+scattered relevant knowledge located in different positions to be
+aggregated within the semantic graph.
+
+D. Semantic Graph Construction
+
+The construction of the semantic graph takes each title as the
+basic unit. For the text under each title, the core subject is
+determined, and corresponding subject semantic nodes are
+established based on this, serving as the aggregation center for
+the semantic information of this part. During the construction of
+the semantic graph, this paper further utilizes the overlapping
+information of entities to establish pointing relationships
+between different titles and different documents, enabling
+semantically identical or highly related entities to naturally
+converge in the graph. In this way, the relevant facts scattered
+across multiple documents can be linked within the semantic
+graph, providing structural support for cross-document
+reasoning.
+
+This article also sets an "Abstract" attribute for the subject
+semantic nodes, which is used to provide a highly summarized
+overview of the semantic information associated with these
+nodes. For each main semantic node, collect the entities and
+relationships within a three-hop range in the semantic graph,
+input the corresponding structured information into the large
+language model to generate the summary content, and store it as
+the node attribute.
+
+Finally, starting from the corresponding title-level nodes in
+the structural graph, establish SEMANTIC_LINKS relationship
+edges pointing to the main semantic nodes, thereby achieving
+effective connectivity between the structural graph and the
+semantic graph.
+
+1042
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+E. Multi-scale Adaptive Retrieval and Ranking
+
+Input Initial slice
+question retrieval
+Reordering of
+search results
+
+summary node Pattern-guided
+extraction expansion
+
+Provide the
+context to the
+Ilm.
+
+Fig. 2. Overall retrieval process.
+Given the input query q, our method achieves multi-scale
+
+adaptive retrieval on the constructed biaxial knowledge graph
+through 5 consecutive steps, and finally selects the top k3 blocks
+
+that are contextually relevant to improve precision and recall rate.
+
+Our method is illustrated in Figure 2 throughout the entire
+process.
+
+1) Initial Slice-level Retrieval: A Given the query q, this
+paper first calculates the correlation score between each clause-
+level slice 0, j in the vector database and the query:
+
+ry, =Rel(.6,,,) (1)
+
+The "Rel()" therein represents a correlation calculation
+function, which can be implemented by different types of
+retrieval models, such as cosine similarity or L2 distance
+metrics commonly used in dense retrieval, sparse retrieval, or
+hybrid retrieval. Based on the above correlation scores, the
+system selects the top kI clause-level slices from the vector
+database as the initial candidate set.
+
+2) Graph-guided Expansion: After obtaining the initial k1
+sub-slice candidates at the clause level, this paper further
+expands the retrieval results using a dual-graph structure to
+cover potential cross-paragraph and cross-document related
+information", First, extract the title information corresponding
+to these k1 slices and perform duplicate removal to form a set
+of titles that are directly relevant to the query q.
+
+Subsequently, starting from the nodes corresponding to
+these titles in the structural diagram, semantic expansion is
+carried out along the main semantic nodes they point to. The
+expansion process performs a neighborhood search in the
+semantic graph with no more than three hops. Based on the task
+requirements, it can select a l-hop, 2-hop or 3-hop range.
+Finally, it retains the title-level nodes in the structural graph
+connected through the SEMANTIC_LINKS relationship.
+
+Through the expansion mechanism guided by the above
+graph, the original fine-grained search results are mapped and
+expanded to higher-level content blocks. On the basis of k1,
+another k2 candidate block sets are expanded.
+
+3) Re-Ranking: Reorder all the candidate blocks obtained to
+further enhance the relevance and overall consistency of the
+retrieval results. Specifically, for each candidate block c,
+
+1043
+
+calculate the block-level correlation score between it and the
+query:
+
+r, , = ReRank(q,c;,) (2)
+
+The "ReRank()" therein represents a relevance evaluation
+function based on the re-ranking model, which can be
+implemented by a cross-encoder or a more advanced ranking
+model. Ultimately, the candidate blocks are reordered based on
+the block-level relevance scores, resulting in the final k3
+candidate blocks.
+
+4) Parent slice mapping: After the reordering stage, among
+the k1 candidate blocks obtained from the original search, some
+parts were retained after being filtered through reordering.
+These candidate blocks are considered to be highly relevant to
+the query q, but the retained blocks are still at the clause level
+granularity and may not be sufficient to cover the complete
+factual information.
+
+Therefore, this paper introduces a large language model to
+conduct a further evaluation of the candidate content, to
+determine whether it needs to be mapped upwards to the parent
+slice. We use a large language model to rate the informativeness
+of the current content on a 0-1 scale. When the score does not
+reach the threshold of 0.8, we backtrack along the structure
+graph to its parent node and extract the corresponding higher-
+level content. Below is the prompt used for the scoring:
+
+- 0.0 = Completely unrelated to the question.
+
+- 0.1-0.2 = Almost unrelated; only vague or marginal
+connection.
+
+- 0.3-0.4 = Slightly related; touches on a minor aspect but
+lacks useful details.
+
+- 0.5 = Moderately relevant; partially addresses the question
+but information is incomplete.
+
+- 0.6 = Fairly relevant; provides useful information but still
+lacks key details.
+
+-0.7=Relevant; clearly related and contains substantial
+information, but not fully sufficient.
+
+- 0.8 = Highly relevant; nearly sufficient to answer the
+question, with minor missing details.
+
+- 0.9 = Almost complete; the question can be answered with
+high confidence.
+
+- 1.0 = Fully sufficient; the text directly and completely
+answers the question.
+
+5) Abstract Information Extraction: The content of the
+abstract attribute can be uniformly modeled based on the facts
+and their relationships within the neighborhood of the main
+semantic node, which can to some extent compensate for the
+possible retrieval omissions during vector retrieval and
+reordering [6], and integrate and explicitly present the key
+information scattered in different semantic units. Ultimately,
+this paper will jointly pass the k3 candidate blocks along with
+their corresponding summary attribute contents to the large
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+model, which will be used to support the subsequent generation
+tasks.
+
+IV. EXPERIMENTS
+
+A, Experimental Setup
+
+1) Datasets: We conducted experiments on the benchmark
+dataset HotpotQA®!, which emphasizes cross-document
+evidence integration and multi-hop reasoning capabilities. The
+questions in this dataset often require information inference
+across different documents and are difficult to be answered
+accurately solely relying on a single text block. In the full Wiki
+setting, it is necessary to identify useful knowledge from the
+entire 66,581 documents extracted from Wikipedia to simulate
+the real scenario of large-scale knowledge retrieval in open-
+domain question answering.
+
+2) Models and Evaluations: In terms of model selection,
+this paper adopts Qwen2.5-7B-Instruct as the base language
+model. In terms of evaluation settings, the method proposed in
+this paper is compared with various existing RAG-based
+methods. A systematic evaluation is conducted from two
+aspects: retrieval quality and response quality. In the retrieval
+stage, metrics such as precision, recall, MRR, NDCG, and MAP
+are used for assessment. In the generation stage, the accuracy
+and consistency of the responses are evaluated by comparing
+the model output with the standard answers, using F1 score,
+precision, and semantic similarity as indicators.
+
+3) Baselines: In the experiment, we compared our method
+with the following baseline methods:
+
+e Semantic RAG, The retrieval is based on the semantic
+vector similarity. Firstly, the candidate document blocks
+are vector-encoded and sorted according to the semantic
+similarity with the query. Then, the selected blocks are
+directly sent into the prompt of the large model to
+generate the answer.
+
+e GraphRAG, It uses LLM to build a graph-based index.
+GraphRAG extracts knowledge graphs from source
+documents and pre-generates community summaries for
+clustered entities. Given a query, it generates responses
+containing summaries of each relevant entity.
+
+e KG RAG, Based on the retrieved candidate blocks, the
+blocks are expanded and reordered by combining the
+entities and relationships in the knowledge graph.
+
+For our proposed method and all the baseline methods, we
+use Qwen2.5-7B-Instruct as the LLM for response generation,
+gte-large-en-v1.5 as the embedding model, and bge-reranker-
+base as the cross-encoder re-arranger.
+
+B. Comparisons and Analyses
+
+TABLE I. COMPARISONS OF RETRIEVAL QUALITY BETWEEN OUR METHOD
+AND THE BASELINES,
+Recall Precision MRR NDCG MAP
+Semantic
+RAG 0.5558 0.2276 0.7627 0.5860 0.5142
++Rerank 0.5956 0.2454 0.8062 0.6510 0.5954
+
+Recall | Precision MRR NDCG MAP
+GraphRAG | 0.4336 0.1735 0.6399 0.4753 0.4229
+KG?RAG 0.5703 0.2293 0.7657 0.6238 0.5873
+Our 0.6129 0.3368 0.8133 0.7496 0.5999
+
+The experimental results are shown in Table 1. Overall, the
+method we proposed achieved a relatively ideal balance between
+retrieval accuracy and recall rate. Compared with various
+baseline methods, the method proposed in this paper maintains
+a similar level of recall rate as the best-performing baseline,
+while demonstrating a significant advantage in terms of accuracy.
+The retrieval accuracy of our method has increased by more than
+10% compared to KG?RAG, and by approximately 9%
+compared to the method based on semantic vector retrieval
+combined with re-ranking. This indicates that the graph-guided
+multi-scale retrieval can effectively reduce the introduction of
+irrelevant blocks.
+
+From the perspective of sorting-related indicators, the
+method proposed in this paper has achieved significant
+improvements in MRR and NDCG, indicating that it not only
+can retrieve relevant content more accurately, but also can place
+highly relevant evidence blocks in a more prominent position. In
+contrast, the improvement in the MAP indicator is relatively
+limited, indicating that there is little difference in the overall
+coverage ability of different methods for relevant documents.
+However, in terms of the quality of result sorting, our method
+has a_ significant advantage. This result validates the
+effectiveness of the dual-axis mapping combined retrieval in
+improving the quality of the search.
+
+TABLE II. COMPARISONS OF RESPONSE QUALITY BETWEEN OUR METHOD
+AND THE BASELINES,
+
+Semantic
+
+EM Fl Similarity
+Semantic RAG 0.1839 0.2904 0.5041
++Rerank 0.2496 0.3229 0.4667
+GraphRAG 0.2548 0.3294 0.5190
+KG?RAG 0.2543 0.3196 0.5068
+Our 0.2690 0.3531 0.5609
+
+The experimental results are shown in Table 2. The method
+proposed in this paper significantly outperforms all the baseline
+methods in all the generated quality evaluation indicators. This
+improvement is mainly attributed to the retrieval and context
+reconstruction mechanism guided by the dual-axis knowledge
+graph. The structural graph and semantic graph jointly constrain
+the retrieval and expansion processes, enabling the core facts
+related to the query to be accurately located at multiple scales.
+Meanwhile, the summary nodes in the semantic graph perform
+aggregated expression of multi-hop factual relationships,
+effectively supplementing the key information that might be
+missed during the retrieval stage.
+
+In terms of Fl score and semantic similarity metrics, our
+method achieved 0.3531 and 0.5609 respectively, which were
+significantly higher than those of various baseline methods. This
+indicates that the generated results have also been improved in
+
+1044
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:55 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+terms of overall semantic consistency and factual expression
+completeness.
+
+C. Ablation Study
+
+TABLE III. RESULTS OF THE ABLATION EXPERIMENT.
+Recall Precision EM Fil
+
+Full edition 0.6129 0.3368 0.2390 0.3531
+wlo KG-guided | 9 5513 0.2028 0.1781 0.2350
+expansion
+
+wio Parent slice | 9 S69 0.2921 0.2149 0.3323
+mapping
+
+wo Summary - - 0.1908 0.3283
+attributes
+
+In order to systematically analyze the roles of each
+component module of our proposed method, this paper designed
+ablation experiments, The experimental results are shown in
+Table 3.
+
+From the experimental results, it can be observed that when
+the KG-guided expansion module is removed, the model
+experiences a significant decline in both retrieval quality and
+answer quality metrics. This is mainly due to the lack of a cross-
+document fact expansion mechanism guided by knowledge
+graphs. Some evidence slices that are crucial for multi-hop
+reasoning were not effectively retrieved, thereby limiting the
+ability of the downstream generation stage to provide answers to
+complex questions.
+
+When only the parent slice mapping module is removed, the
+accuracy and recall rates of the model during the retrieval stage
+both decrease, indicating that the retrieval results tend to focus
+on local or fragmented information and fail to fully cover the
+complete factual chain required for the problem. However, since
+the relevant slices are still present in the adjacent context, the
+model can still utilize this information during the generation
+stage, thus limiting the extent of performance degradation.
+
+When the summary attributes module was removed, there
+was a certain degree of decline in response quality indicators
+such as EM and F1, indicating that the content in the summary
+attributes is helpful for the model to more accurately aggregate
+and understand the key information during the generation stage.
+
+V. CONCLUSION
+
+In this paper, we propose a multi-scale adaptive context
+retrieval enhanced generation framework based on semantic
+knowledge graphs and structural knowledge graphs, aiming to
+address the key trade-off issues in the process of retrieval-
+enhanced generation regarding the selection of context scope,
+multi-hop reasoning, and cross-paragraph evidence integration.
+
+1045
+
+This method employs a real-time multi-scale retrieval
+strategy to dynamically construct an adaptive long context that
+is highly relevant to the query semantics. This enables the model
+to flexibly select and organize evidence among different
+granularity semantic units. While ensuring the efficiency of the
+search process, this method can more fully integrate the key
+information across documents and paragraphs, thereby
+providing a more complete and coherent context support for the
+subsequent generation stage.
+
+We compared this method with existing RAG-based
+approaches, demonstrating its outstanding performance in terms
+of response quality and retrieval quality. In conclusion, the
+method proposed in this paper provides an effective and
+universal solution for building high-quality and scalable
+retrieval-enhanced generation systems.
+
+ACKNOWLEDGMENT
+
+We sincerely thank all the experts and scholars in this
+conference for their enthusiastic participation and support, as
+well as those institutions and individuals who have helped our
+research. Their professional insights and suggestions have
+provided valuable guidance for our research and enabled us to
+take our work to the next level. We would also like to especially
+thank the editors for their professional advice and help during
+the writing and revision process. Once again, we would like to
+extend our sincere thanks to all those who supported us for your
+hard work and professional support.
+
+REFERENCES
+
+Arslan M, Ghanem H, MunawarS§, et al. A Survey on RAG with LLMs[J].
+Procedia computer science, 2024, 246: 3781-3790.
+
+Laban P, Fabbri A R, Xiong C, et al. Summary ofa haystack: A challenge
+to long-context Ilms and rag systems[C]//Proceedings of the 2024
+Conference on Empirical Methods in Natural Language Processing. 2024:
+9885-9903.
+
+Han H, Ma L, Shomer H, et al. Rag vs. graphrag: A systematic evaluation
+and key insights[J]. arXiv preprint arXiv:2502.11371, 2025.
+
+Lim W, Li Z, Kim G, et al. MacRAG: Compress, Slice, and Scale-up for
+Multi-Scale Adaptive Context RAG[J]. arXiv preprint arXiv:2505.06569,
+2025.
+
+Zhao Y, Zhu J, Guo Y, et al. E’ 2GraphRAG: Streamlining Graph-based
+RAG for High Efficiency and Effectiveness[J]. arXiv preprint
+arXiv:2505.24226, 2025.
+
+Edge D, Trinh H, Cheng N, et al. From local to global: A graph rag
+approach to query-focused summarization[J]. arXiv _ preprint
+arXiv:2404.16130, 2024.
+
+Zhu X, Xie Y, Liu Y, et al. Knowledge graph-guided retrieval augmented
+generation[J]. arXiv preprint arXiv:2502.06864, 2025.
+
+Yang Z, Qi P, Zhang S, et al. HotpotQA: A dataset for diverse, explainable
+multi-hop question answering[C]//Proceedings of the 2018 conference on
+empirical methods in natural language processing. 2018: 2369-238
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:55 UTC from IEEE Xplore. Restrictions apply.

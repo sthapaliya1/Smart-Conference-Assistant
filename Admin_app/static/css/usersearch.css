@@ -1,0 +1,316 @@
+nav {
+    color: #DFEAEC;
+    text-align: right;
+    font-size: 150%;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+header {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+html {
+    background-color: #fffffff8;
+}
+
+.top-bar {
+    background-color: #1F3747;
+    padding: 20px;
+}
+
+.top-bar a {
+    color: #DFEAEC;
+    padding: 0 10px;
+    border-right: 5px solid black;
+}
+
+.search-title h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #1F3747;
+}
+
+.search-title img {
+    width: 50px;
+    height: auto;
+}
+
+
+
+.search-section {
+    text-align: center;
+    margin-top: 100px;
+    padding: 20px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    border: 2px solid #1F3747;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-box input {
+    flex: 1;
+    padding: 20px;
+    font-size: 24px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    width: 90px;
+    padding: 20px;
+    font-size: 28px;
+    border: none;
+    background-color: #1F3747;
+    color: white;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background-color: gray;
+}
+
+
+
+.filter-toggle-area {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.filter-checkbox {
+    margin-right: 8px;
+    transform: scale(1.2);
+}
+
+.filter-label {
+    font-size: 22px;
+    color: #1F3747;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* hidden at first */
+.filters-row {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 10px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* show when checkbox is checked */
+.filter-checkbox:checked + .filter-label + .filters-row {
+    display: flex;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-group label {
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+}
+
+.filter-group input {
+    padding: 10px 12px;
+    font-size: 18px;
+    border: 1px solid gray;
+    border-radius: 4px;
+    min-width: 260px;
+}
+
+.small-box input {
+    min-width: 100px;
+    width: 100px;
+}
+
+
+
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.hidden {
+    display: none;
+}
+
+.results-section {
+    max-width: 1250px;
+    margin: 35px auto 60px;
+    padding: 0 24px;
+}
+
+.results-heading {
+    color: #111;
+    font-size: 34px;
+    margin: 0 0 28px 0;
+    text-align: left;
+}
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+.scholar-result-card {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 28px;
+    align-items: start;
+    padding-bottom: 26px;
+    border-bottom: 1px solid #d8d8d8;
+}
+
+.result-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.paper-title {
+    color: #1a0dab;
+    font-size: 30px;
+    font-weight: normal;
+    text-decoration: none;
+    line-height: 1.25;
+}
+
+.paper-title:hover {
+    text-decoration: underline;
+}
+
+.paper-meta {
+    margin: 0;
+    color: #188038;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.paper-snippet {
+    margin: 0;
+    color: #222;
+    font-size: 19px;
+    line-height: 1.55;
+    max-width: 980px;
+}
+
+.paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 4px;
+}
+
+.paper-actions a {
+    color: #1a0dab;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.paper-actions a:hover {
+    text-decoration: underline;
+}
+
+.result-side {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-top: 4px;
+}
+
+.pdf-link {
+    color: #1a0dab;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pdf-link:hover {
+    text-decoration: underline;
+}
+
+.no-results {
+    font-size: 22px;
+    color: #333;
+    margin: 0;
+}
+
+/* optional: better search area spacing */
+.search-section {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+}
+
+/* optional: cleaner top links */
+.top-bar a:last-child {
+    border-right: none;
+}
+
+/* mobile */
+@media (max-width: 900px) {
+    .scholar-result-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .paper-title {
+        font-size: 24px;
+    }
+
+    .paper-meta,
+    .paper-snippet {
+        font-size: 17px;
+    }
+
+    .paper-actions a,
+    .pdf-link,
+    .result-tag {
+        font-size: 16px;
+    }
+
+    .results-heading {
+        font-size: 28px;
+    }
+}
+
+.paper-detail-panel {
+    margin-top: 30px;
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+  
+  .hidden {
+    display: none;
+  }

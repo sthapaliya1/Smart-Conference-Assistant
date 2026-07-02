@@ -1,0 +1,1174 @@
+--- Page 1 ---
+2024 IEEE 9th International Conference on Data Science in Cyberspace (DSC) | 979-8-3503-9 136-7/24/$3 1.00 ©2024 IEEE | DOI: 10.1109/DSC63484.2024.00038
+
+2024 IEEE 9th International Conference on Data Science in Cyberspace (DSC)
+
+LocatingGPT: A multi-modal document retrieval
+method based on retrieval-augmented generation
+
+Zilong Chen
+School of Cyberspace Security
+Guangzhou University
+Guangzhou, China
+zilongchen@e.gzhu.edu.cn
+
+Peng Zhang*
+
+Technology
+Guangzhou University
+Guangzhou, China
+
+p.zhang@gzhu.edu.cn
+Dan Liu Xuebing Luo
+OpenBMB School of Mechanical and
+Beijing, China Electrical Engineering
+liudan@modelbest.cn Guangzhou University
+
+Guangzhou, China
+2112107030@e.gzhu.edu.cn
+
+Abstract—With the rapid development of information
+technology, document information retrieval systems are faced
+with challenges of data diversification and increasing complexity.
+Conventional document retrieval approaches show intrinsic
+limitations when addressing multi-modal data (such as text,
+images, and audio), cross-language queries, and complex queries,
+failing to meet the needs of modern information environments.
+To tackle these issues, we propose LocatingGPT, a multi-modal
+document retrieval system based on the Retrieval-Augmented
+Generation framework. This system amalgamates the Donut and
+Whisper models, facilitating the efficient retrieval and
+localization of diverse data types, including text, images, and
+audio. It particularly emphasizes the adept handling of cross-
+language queries, thereby supporting document parsing and
+information retrieval in multilingual environments. Additionally,
+by integrating a deep parsing module, LocatingGPT achieves
+remarkable proficiency in indexing documents of low similarity
+and in the nuanced reasoning of complex queries, thus
+significantly enhancing the relevance and accuracy of the
+retrieval results. Experimental results indicate that LocatingGPT
+demonstrates efficiency and reliability in multi-modal document
+retrieval and _ cross-language queries. When addressing
+ambiguous queries and complex knowledge reasoning tasks, this
+method enhances the performance of Retrieval Question
+Answering (ReQA) tasks without appreciably increasing
+computational demands, showcasing its robustness.
+
+Keywords—Document localization, Multi-modal document
+retrieval, Multi-step reasoning, Cross-language information
+retrieval, Retrieval-Augmented Generation
+
+I. INTRODUCTION
+
+In this digital epoch, the exponential augmentation and
+diversification of data present unprecedented challenges and
+demands for document information retrieval technologies. The
+
+This work is funded by the National Natural Science Foundation of
+China (Grant No. 62376064)
+
+979-8-3503-9136-7/24/$3 1.00 ©2024 IEEE
+DOI 10.1109/DSC63484.2024.00038
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+Cyberspace Institute of Advanced
+
+School of Computer Science and
+
+232
+
+South China Normal University
+
+Mingyang Xu Xingjian Gao
+Santa Clara University
+Santa Clara CA, USA
+
+XGao2@scu.edu
+
+Guangzhou, China
+20213803037@m.scnu.edu.cn
+
+Rencheng Huang Tao Zhang
+School of Cyberspace Security
+Guangzhou University
+Guangzhou, China
+
+taozhang@e.gzhu.edu.cn
+
+Network Engineering
+Guangzhou University
+Guangzhou, China
+32106100146@e.gzhu.edu.cn
+
+imperative to efficiently mine critical information from
+extensive and diverse data sources is crucial for enhancing
+productivity and informed decision-making. Traditional
+document search mechanisms have various inherent
+deficiencies, which become more pronounced in scenarios
+requiring precise and context-aware multi-modal searches
+across text, images, and audio, and fail to meet the efficiency
+and effectiveness needed in the modern information
+environment}031321,
+
+With the rapid advancement of retrieval technology,
+numerous advanced retrieval methods and document
+organization and processing techniques have been developed to
+address these challenges. Machine learning algorithms are
+widely applied in the domain of document information
+retrieval!'?], demonstrating significant potential in processing
+and comprehending vast datasets with advanced algorithms,
+thereby effectively enhancing the accuracy and efficiency of
+information retrieval. Retrieval-Augmented Generation (RAG)
+technology'*7*! has exhibited outstanding performance in
+knowledge-intensive tasks!*!°l. The role of the retriever is to
+retrieve relevant documents from large datasets or corpora to
+answer questions, while the generator utilizes this contextual
+information to formulate accurate answers. By applying
+retrieval-augmented generation technology in the domain of
+document retrieval, the system can utilize semantic search to
+efficiently query text content and enable dynamic document
+localization.
+
+As illustrated in Fig. 1, integrating RAG technology into
+the document retrieval domain offers a wide range of
+application scenarios, catering to diverse user groups such as
+academic researchers, professional legal practitioners, and
+corporate users. The system executes semantic searches that go
+beyond keyword matching based on users' specific queries,
+
+--- Page 2 ---
+‘Multi-modal Document
+Localization . ; .
+Document Information Retrieval
+
+| Document
+
+Answer: “Answer with the retrieved
+knowledge
+
+Locating file: <protocol:’/server'path
+filename.extension
+
+Fig. 1. Overview of LocatingGPT, serving diverse users across different
+domain scenarios. LocatingGPT utilizes retrieved documents to provide
+inference responses and accurately locate document paths.
+
+precisely locating documents and providing in-depth reasoning
+responses concerning the document content. This model
+greatly enriches the interaction between users and the system,
+enhancing the specificity and efficiency of retrieval.
+
+In this paper, we propose a high-efficiency multi-modal
+document retrieval system, LocatingGPT. Built on the RAG
+framework, this system integrates the Whisper?*! and Donut!?6
+models, enabling a deep understanding and processing of data
+in multiple formats, including text, images, and audio,
+significantly enhancing the comprehensiveness and accuracy of
+information retrieval. Furthermore, the LocatingGPT system
+incorporates a deep parsing module, allowing the system to
+effectively conduct knowledge tracing and deep semantic
+mining in scenarios involving low-similarity document
+indexing and complex problem inference queries.
+
+In summary, our contributions are as follows:
+
+We propose LocatingGPT, which applies retrieval-
+augmented generation technology to the field of
+
+document retrieval, leveraging advanced text
+embedding and semantic matching techniques to
+support cross-language information retrieval and
+
+document parsing, and returning highly relevant results.
+
+The LocatingGPT system effectively integrates with the
+Donut and Whisper models to enable efficient retrieval
+of multi-modal content, including text, images, and
+audio. This approach overcomes the limitations of
+traditional retrieval methods that are restricted to a
+single media type, thereby enhancing the system's
+intelligence and adaptability in complex information
+environments.
+
+The LocatingGPT system incorporates advanced deep
+parsing modules, which include knowledge tracing,
+deep semantic mining, and _ multi-dimensional
+information construction. This module demonstrates
+excellent performance in processing keyword-based
+fragmented information queries, domain-specific
+complex queries, fuzzy queries, and reasoning tasks.
+
+233
+
+Il. RELATED WORK
+
+A, Retrieval-Augmented Generation Framework
+
+The Retrieval-Augmented Framework (RAF) has been
+widely applied and developed in information retrieval and
+question answering tasks. These frameworks substantially
+enhance the performance of question answering systems by
+combining retrieval and generation models.
+
+In the early stages, Retrieval Question Answering (ReQA)
+tasks primarily relied on retrieval models based on statistical
+similarity, such as TF-IDF"") and BM25!"1_ These methods
+extract relevant documents by evaluating the term frequency
+and inverse document frequency between documents and
+queries, providing foundational support for information
+retrieval in question answering tasks. With the advancement of
+technology, the concept of vectorization has been introduced in
+retrieval methods, making the similarity between vectors
+crucial for retrieval. This shift is exemplified by dense retrieval
+methods like Dense Passage Retrieval!'3!, Additionally,
+sentence-level semantic models such as Sentence-BERT"4!)
+have emerged. These models, through pre-training, enhance the
+efficiency and accuracy of ReQA tasks by capturing the
+relationship between questions and documents at a complex
+semantic level.
+
+In recent developments, the integration of retrieval and
+generation components has emerged as a prominent research
+focus. In systems such as REALM!! and RAG!"®l, retrieval
+and generation components are jointly trained, allowing the
+system to both retrieve information and generate coherent
+answers, significantly enhancing overall ReQA task
+performance. Based on the Retrieval-Augmented Generation
+(RAG) framework, LocatingGPT implements document
+content querying and document path localization. In this
+system, the retriever efficiently extracts relevant documents
+from vast datasets using vectorization technology, while the
+generator utilizes these documents for deep parsing and answer
+generation.
+
+B. Content Analysis-Based Document Retrieval Engines
+
+In recent years, content analysis-based document retrieval
+engines have achieved significant advancements, aimed at
+enhancing the accuracy and efficiency of the retrieval of
+document content and the localization of document paths.
+Traditional document retrieval methods primarily rely on
+keyword matching and simple statistical models, which often
+perform poorly when handling semantically complex queries.
+Consequently, there has been a growing focus on leveraging
+advanced content analysis techniques to enhance document
+retrieval performance!?3341,
+
+In Table 1, we present a comparative analysis of document
+retrieval systems regarding their capability to handle specific
+content searches. OpenSearch! is a powerful full-text search
+and analysis engine that supports text retrieval and keyword
+search. Although OpenSearch performs well in pure text
+environments, it has significant limitations in handling multi-
+modal data such as images and audio.
+
+' https://opensearch.org
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+TABLE I.
+
+ADVANCED COMPARATIVE ANALYSIS BETWEEN CONTENT-BASED DOCUMENT RETRIEVAL ENGINES AND LOCATINGGPT.
+
+Keys:  =No Coverage; 4 = Limited Coverage; “ = Optimal Coverage
+
+Approach/ Text Image Audio Cross- Multi-Step Keyword Complex Path
+Feature Retrieval Retrieval Retrieval Language Reasoning Search Query Location
+OpenSearch v x x v “% v v ”
+Agent Ransack v x x v x v v v
+DocFetcher v x x v x v ”% v
+AnyTxt Searcher v v x v x v ” v
+LocatingGPT v v v v v v v v
+
+Agent Ransack? is a file search tool focused on text
+retrieval and path localization. It can quickly retrieve
+documents in the local file system and efficiently localize the
+paths of query results. However, this tool similarly lacks the
+capability to handle non-text data such as images and audio.
+DocFetcher? is an open-source desktop search application that
+supports full-text search for local documents. Although it
+excels in handling text files, the system's ability to manage
+image and audio data is limited, falling short of the diverse
+needs of modern information retrieval. AnyTxt Searcher* is a
+lightweight local search tool that, alongside text retrieval, can
+also handle basic image searches. However, it remains
+inadequate in processing audio data and handling complex
+query searches.
+
+LocatingGPT is a multi-modal document retrieval system
+based on the Retrieval-Augmented Generation (RAG)
+framework. It integrates the Donut and Whisper models,
+supporting the localization and retrieval of documents in
+various data formats, including text, images, and audio.
+LocatingGPT can not only handle keyword-based fragmented
+queries but also address complex question answering. Through
+its deep parsing module, it conducts in-depth analysis of fuzzy
+queries or abstract questions, significantly enhancing the
+relevance and accuracy of retrieval results.
+
+Ill. METHOD
+
+A. Overall System Architecture
+
+LocatingGPT is a multi-modal document retrieval system
+based on the Retrieval-Augmented Generation (RAG)
+framework. The system integrates both Donut and Whisper
+models, supporting the retrieval and localization of various
+data types, including text, images, and audio files. In
+addressing user queries involving fuzzy searches or complex
+multi-hop reasoning, LocatingGPT utilizes a deep parsing
+module to conduct in-depth analysis of the user query content.
+It derives higher-level abstract questions from the initial query
+and significantly improves the accuracy and efficiency of
+answering complex queries by conducting deep reasoning
+based on advanced concepts and principles.
+
+As illustrated in Fig. 2, LocatingGPT employs the
+advanced models Donut and Whisper to preprocess image and
+
+2 https://www.mythicsoft.com/agentransack/
+3 https://docfetcher.sourceforge.io/
+4 https://anytxt.net/
+
+234
+
+audio files, respectively. The processed image and audio data,
+as well as other text data awaiting indexing, are converted into
+vector forms and embedded in a vector database. When users
+query the content of files, LocatingGPT converts the query
+content into vector form in the same manner and searches for
+matches in the database based on the similarity between
+vectors. The system will retrieve and return the K most
+relevant documents and their path addresses from the vector
+database. Finally, the system inputs the retrieved document
+content, user query, and document path addresses into a black-
+box model to generate the final answer.
+
+When handling fuzzy or complex knowledge queries, the
+vector similarity between candidate documents and user query
+content is often relatively low. If the similarity is below the
+threshold set by the system, it indicates low relevance between
+the initial retrieval results and the user query content. To
+address this issue, the system will utilize a deep parsing
+module to enhance its reasoning and analytical capabilities.
+This module enhances the system’ s ability to provide highly
+relevant and accurate responses by deriving deeper-level
+advanced concepts from the user's initial query at a higher level
+of abstraction, thereby further improving the system's usability
+and intelligence.
+
+LocatingGPT utilizes advanced text embedding and
+semantic matching techniques to support queries and document
+parsing in multiple languages, and returning highly relevant
+results, addressing the limitations of traditional retrieval
+systems in handling cross-language queries.
+
+B. Multi-modal Document Processing Module
+
+With the advancement of information technology,
+document data formats have become increasingly diverse, and
+traditional text retrieval methods can no longer satisfy the
+demands of modern information retrieval. Modern users need
+to process and analyze data from different sources and formats
+simultaneously to obtain more comprehensive and accurate
+information. Therefore, LocatingGPT's multi-modal document
+processing module is designed to be a flexible and robust
+solution capable of effectively handling various data formats,
+including text, images, and audio.
+
+As illustrated in Fig. 3, the multi-modal document
+processing module effectively integrates various data formats,
+including text, images, and audio, by incorporating the Donut
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+Input Query
+
+9 Encoding
+rf
+
+Query
+
+Retriever [Document
+
+Input Vectors H
+I H
+
+eee :
+Deep Parsing <>
+Embedding orc :
+Similarity Top K
+Documents
+Black-Box
+
+*
+Document Vectors Model
+
+aba
+
+Text Encoding
+
+Image Audio
+
+Knowledge Document
+
+Fig. 2. Overall System Architecture of LocatingGPT
+
+and Whisper models to provide comprehensive document
+information retrieval services. The system receives user queries
+and then integrates and analyzes relevant information extracted
+from multi-modal data sources to formulate a comprehensive
+response to user queries.
+
+1) Incorporation of the Donut Model: The Donut model is
+an advanced Visual Document Understanding (VDU)
+technology°! that employs a Transformer-based deep learning
+architecture!?’8l, allowing for direct end-to-end text parsing
+from images*!, bypassing the traditional Optical Character
+Recognition (OCR) document processing method, thus
+avoiding the additional overhead and error accumulation
+associated with OCR. Donut's self-attention layers enable each
+position in the decoder to attend to all positions in the image
+encoder's output, thereby capturing the global context of the
+image. This capability allows it to handle various complex
+document layouts and unstructured image data, making it
+highly effective for scenarios requiring quick and accurate
+information extraction from diverse visual content.
+Furthermore, the pre-training and fine-tuning strategies
+implemented during Donut's training process enhance the
+model's applicability and accuracy across different domains
+and language environments.
+
+Integrating the Donut model into the LocatingGPT
+system significantly improves its capability to process and
+retrieve multi-modal content. By directly parsing text
+information from image documents, LocatingGPT can provide
+users with more comprehensive and coherent search results,
+thereby improving the quality of information retrieval and
+enriching the system's retrieval capabilities. This integration
+allows LocatingGPT to go beyond text retrieval, allowing for
+comprehensive processing and analysis of information across
+different media, thus enhancing the system's flexibility and
+applicability. Moreover, by utilizing the efficiency and
+accuracy of the Donut model, LocatingGPT can quickly
+respond to user needs when handling complex document
+datasets and dynamic information environments, achieving
+real-time data processing and updates, thereby demonstrating
+superior performance.
+
+2) Incorporation of the Whisper Model: Whisper is a
+robust speech recognition model based on large-scale weakly
+supervised learning, trained on 680,000 hours of multilingual
+and multitask supervised data, enabling the model to exhibit
+performance competitive with fully supervised models in
+
+235
+
+Capture text file information
+
+‘News reports provide statistics from the game and
+exp the
+tact
+
+This news report mentions
+performance of the athlete Messi during
+the 2022 World Cup
+
+Capture Image File Information
+
+The image content is a statistical chart of ]
+& athlete Messi’s personal data, which
+
+records =
+
+Capture Audio File Information
+
+The audio content is an analysis of Messi's.
+te
+The audio content is a commentators live
+
+explanation of Messi's performance ***
+
+Data Preprocessing
+
+standard benchmark tests without specific dataset fine-tuning.
+The main advantage of the Whisper model is its strong
+generalization capability, approaching human-level
+recognition accuracy and robustness?°!, Additionally, the
+Whisper model supports multilingual recognition and can
+handle various speech tasks, such as speech translation and
+language identification, and excels in processing audio files
+with diverse environments and background noise.
+
+Integrating the Whisper model into the LocatingGPT
+system enhances its multi-modal content processing
+capabilities through powerful speech processing abilities. By
+utilizing the Whisper model, LocatingGPT effectively
+processes and analyzes audio content, converting it into text to
+support the search and indexing of audio files. This integration
+not only improves the system's ability to analyze audio files
+but also expands LocatingGPT's application scenarios, such as
+automatically processing and analyzing audio data in fields
+like law, healthcare, and media. Furthermore, Whisper's
+capability to handle audio files in multilingual environments
+brings significant potential for LocatingGPT in dealing with
+international content, enabling the system to better serve a
+global user base.
+
+C. Deep Parsing Module
+
+In complex knowledge queries involving information
+fragmentation, multi-step reasoning, and time sensitivity,
+documents often exhibit low similarity indexing, resulting in
+decreased relevance and accuracy of retrieval results. This
+phenomenon is particularly evident when dealing with vague
+queries or abstract question answering. The deep parsing
+module employs multi-level semantic analysis and reasoning
+mechanisms to derive high-level concepts and principles from
+instances containing specific details. It then conducts deep
+reasoning on the derived higher abstraction level questions,
+extracting deep semantic information and reducing errors in
+intermediate reasoning steps, thereby effectively improving the
+relevance of retrieval results and the reasoning effect of
+complex queries. We define the deep parsing module to
+include the following three steps:
+
+Fig. 3. Multi-modal Document Processing Module
+
+e Knowledge tracing: This mechanism, leveraging the
+semantic analysis and emergent capabilities of large
+language models, extracts key elements from the
+original query content and maps them to concepts. It
+then further analyzes the user's query to derive higher-
+dimensional abstract concepts, ultimately generating a
+more abstract and higher-level conceptual question.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 5 ---
+e Deep content mining: Based on the abstract questions
+proposed by knowledge tracing, it involves re-retrieving
+and inferring relevant knowledge points and contextual
+background information by evaluating the semantic
+similarity between documents and the query to retrieve
+the most relevant facts.
+
+e Multi-dimensional information construction: Finally,
+we integrate the original question, the knowledge
+tracing question, deep content mining information, and
+document location information to construct a prompt
+template, which is input into the black-box model to
+generate the final answer.
+
+ITV. EXPERIMENTS
+
+A, Experimental Setup
+1) Datasets:
+
+a) Multi-modal Document Processing Dataset:
+Wikipedia® provides rich encyclopedic information about
+world entities, containing a large amount of structured and
+unstructured data maintained by global volunteers.
+InfographicVQA"! is a dataset of questions about infographics
+sourced from the web, including various infographics with
+natural language questions and answer annotations. This
+dataset consists of large images with extreme aspect ratios,
+which the Donut model can scale to a fixed aspect ratio.
+YouTube-8MP! is a large-scale multi-label video classification
+dataset consisting of 8 million videos (500,000 hours of video)
+labeled with a vocabulary of 4,800 visual entities, with each
+video tagged with one or more labels related to the video's
+primary topics.
+
+b) Cross-lingual Question Answering: MLQA"7! is an
+evaluation dataset in 7 languages (English, Arabic, Chinese,
+German, Hindi, Spanish, and Vietnamese). The dataset is
+constructed from Wikipedia sentences aligned in at least two
+of these languages (complete alignment across all languages is
+not possible) to provide natural rather than translated
+paragraphs. MLQA follows the same format as SQuAD v1.1
+and is suitable for multilingual question-answering tasks.
+
+c) Deep Parsing Module: To enhance LocatingGPT's
+capability in handling complex queries and document
+localization, we evaluated its performance across four
+benchmark datasets. For time-sensitive complex queries, we
+used TimeQA!9!, For multi-step reasoning, we considered
+BBH®"!, which includes questions that require cross-domain
+knowledge, long-chain reasoning, and multi-step reasoning.
+To evaluate LocatingGPT's ability to handle fragmentary
+queries based on keywords, we used the SQuAD dataset!'®],
+applying a TF-IDF-based keyword extraction method!" to
+process the questions in the dataset, capturing the core content
+of the questions while preserving high semantic accuracy. For
+open-domain question answering, we used the Natural
+Questions!!! dataset to assess LocatingGPT's ability in
+
+> https://en.wikipedia.org/
+
+236
+
+Template for GPT-4 Assessment
+
+You are now an advanced intelligent assessment
+assistant. Your task is to evaluate the correctness of a
+predicted answer based on a given question and the
+golden answer. Please determine if the predicted answer
+accurately addresses the question. Respond only with
+"Yes" or "No."
+
+Question:
+Golden Answer:
+
+Predicted Answer:
+
+Expected Output: Yes / No
+
+Fig. 4. GPT-4 Evaluation Template
+
+QA
+
+handling open-domain and natural
+
+understanding.
+
+language
+
+We report the results of 300 randomly sampled
+examples from the TimeQA, BBH, SQuAD development set,
+and NQ datasets. We report the GPT-4 evaluation accuracy
+and knowledge mining coverage of the retrieved answer
+strings to measure the final task performance.
+
+2) Implementation Details: In this paper, we primarily use
+the powerful Large Language Model (LLM) GPT-4!7], which
+can be accessed via the OpenAI API°. For text embedding
+representation, we employ OpenAI's GPT text-embedding-
+ada-002 model, which transforms text into a high-dimensional
+vector representation of 1536 dimensions, capturing semantic
+information within the text to facilitate subsequent
+computational processing. Additionally, we utilize the FAISS
+(Facebook AI Similarity Search) vector retrieval framework to
+efficiently conduct vector similarity searches.
+
+3) Evaluation:
+
+a) Conventional evaluation metrics like BLEU”?! have
+limitations in evaluating responses generated by state-of-the-
+art Large Language Models since these models frequently
+generate lengthy responses that are challenging to accurately
+capture for their precision. Moreover, these metrics often
+misclassify semantically similar sentences, leading to
+suboptimal evaluation results. In this paper, we employ
+manual methods and compare with GPT-4 against golden
+answers for evaluation. Specifically, the evaluation template
+used for GPT-4 assessment is shown in Fig. 4. Lastly, the
+accuracy of answering "Yes" serves as the evaluation metric.
+Furthermore, during the knowledge retrieval process, if the
+documents located by LocatingGPT are erroneous, we directly
+determine them to be incorrect through manual judgment.
+
+® https://platform.openai.com/
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+TABLE II. NUMBER OF SUCCESSFUL ANSWERS FOR THE SELECTED
+
+SAMPLES, EVALUATED BY GPT-4
+
+Document
+
+portfolio Text Text+Image Text+Audio Image+ Audio
+GPT4 11/11 9/11 9/11 8/11
+Assessment
+TABLE Iil. F1 SCORES EVALUATION OF LOCATINGGPT. COLUMNS
+REPRESENT THE CONTEXT LANGUAGE, AND ROWS REPRESENT THE QUESTION
+LANGUAGE.
+q/c en zh de es ar
+en 84.1 69.8 60.1 70.4 37.5
+zh 71.9 75.2 54.8 69.8 31.4
+de 63.1 54.8 69.2 50.1 22.1
+es 70.5 65.5 62.8 72.7 24.7
+ar 41.6 35.7 26.3 29.5 50.9
+
+b) We evaluate the overall performance of LocatingGPT
+in cross-language retrieval using the F1 score. Most extractive
+QA tasks use the Fl score as a performance metric, which
+combines precision and_ recall to balance them,
+comprehensively reflecting the model's performance in
+handling class-imbalanced data, ensuring the system's
+efficiency and accuracy across’ different language
+environments.
+
+c) In the deep parsing module, we use knowledge
+mining coverage to quantify the knowledge extraction metrics,
+with the following formula:
+
+T; retrieved () T. doc
+Coverage = ———_—_—— (1)
+IZ: doc
+Where | . | denotes the cardinality of the set. Tretrieved and
+
+Tdoc respectively represent preprocessing the extracted
+knowledge and the set of words in documents using the spaCy
+toolkit!"!, including removing stopwords and lemmatization.
+
+B. Retrieval Analysis of Multi-modal Document Processing
+Module
+
+To evaluate LocatingGPT based on real user needs for
+multimodal document queries requiring external knowledge,
+we systematically partitioned and combined three benchmark
+datasets (Wikipedia, InfographicVQA, YouTube-8M) into
+single-text retrieval and multimodal document composite
+retrieval. Multimodal document composite retrieval
+encompasses three types of data document combinations: text
+and image, image and audio, text and audio. The content of
+each retrieval document type is closely related and
+subsequently embedded into vector databases separately. For
+single-text retrieval and each multimodal document composite,
+we meticulously designed 11 knowledge-based QA questions,
+
+237
+
+including 6 comparative questions and 5 bridging questions,
+ensuring comprehensive assessment of the system's retrieval
+capabilities. Each question is paired with 10 documents,
+ensuring comprehensive coverage of both types of documents.
+LocatingGPT extracts and retrieves knowledge from these
+documents. The corresponding unique gold standard answers
+are manually annotated across different retrieved documents.
+
+The results are shown in Table 2. During the experiment,
+we observed that: (1) LocatingGPT performed well across
+various types of multimodal document queries. The high
+accuracy of the data results reflects the system's robust
+capability in handling multimodal data, indicating its reliability
+in practical applications. (2) LocatingGPT excellently
+answered all 11 single-text retrieval questions correctly,
+demonstrating the system's high accuracy and stability when
+processing pure text queries. (3) For image documents, since
+the Donut model uses a fixed input resolution to process
+document images, large-sized images containing tiny text may
+not be displayed clearly if the input resolution is insufficient,
+causing the Donut model to miss critical information and
+leading to LocatingGPT failing to accurately retrieve
+information from these images. (4) To ensure the
+comprehensiveness and reliability of the experiment, we
+introduced a few audio documents with complex interference
+factors. The experimental results indicate that although
+Whisper is robust, its accuracy in transcribing long texts is
+affected by background noise and blurred speech, which
+impairs Whisper's speech recognition accuracy, in turn leading
+to LocatingGPT's failure to accurately match and retrieve
+relevant documents.
+
+C. Cross-Language Question and Answer Analysis
+
+Whether image data is processed through the Donut model
+or audio data through the Whisper model, the final conversion
+results are in textual form. These text contents can be further
+used for semantic retrieval, document localization, and
+generating answers to complex questions. Therefore, we only
+need to conduct experiments with cross-language text datasets.
+Specifically, we performed a quantitative evaluation of cross-
+language QA in the MLQA development set for five languages:
+English, Chinese, German, Spanish, and Arabic. We analyzed
+LocatingGPT's cross-language QA capabilities using the
+official F1 score evaluation script’.
+
+As shown in Table 3, we found that scores are maximized
+along the diagonal, where the context and the question are in
+the same language. English scores are generally higher, while
+Arabic, with its complex morphology and unique word order
+grammar structure, presents challenges in stem extraction and
+word form variations, resulting in lower FI scores. Since
+LocatingGPT generates answers using GPT-4 and LLMs
+typically produce lengthy content, this characteristic can lead
+to predicted answers containing additional information or
+details when dealing with concise Q&A pairs in the MLQA
+dataset. This affects precision and recall, preventing the final
+Fl score from reaching its maximum. However, overall,
+LocatingGPT demonstrates excellent performance in
+multilingual queries, effectively addressing the challenge of
+
+7 https://github.com/facebookresearch/MLQA
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+100
+"Baselines
+
+|) ~ Deep analysis module
+804
+
+60 5
+
+40-4
+
+Knowledge mining coverage(%)
+
+20 4
+
+NQ SQuAD BBH TimeQA
+
+Fig. 5. Comparison of Knowledge Mining Coverage With and Without Deep
+Parsing Modules.
+
+100
+-@- Baselines
+
+Deep analysis module
+904
+
+804 4
+70 4 \
+
+60 J \ "
+
+GPT4 Assessment Accuracy
+
+504
+
+40 y
+NQ
+
+SQuAD BBH TimeQA
+
+Fig. 6. Performance Comparison with and without the Deep Parsing Module.
+The Vertical Axis Represents GPT-4 Evaluation Accuracy.
+
+cross-language retrieval that traditional retrieval systems
+cannot solve.
+
+D. Deep Parsing Module Query Analysis
+
+We further examined LocatingGPT's ability to manage
+complex queries and document localization across various
+datasets. Our study revealed that the quality of content
+retrieved from documents during the knowledge extraction
+process exhibits a monotonic trend with the final retrieval and
+generation results. To this end, we integrated retrieval
+enhancement techniques with a deep parsing module. The deep
+parsing module engages in deep reasoning and knowledge
+content expansion on a higher abstract level of derived
+questions, thereby uncovering deeper semantic information.
+
+The results are shown in Fig. 5, from which we derived the
+following observations: (1) On average, knowledge mining
+coverage increased by 18%, 20%, 27%, and 19% on the NQ,
+SQuAD, BBH, and TimeQA datasets, respectively. This
+indicates that the deep parsing module demonstrates universal
+applicability, showing positive effects in knowledge retrieval
+
+238
+
+across various dataset types. (2) TimeQA comprises complex
+time points and events with time-sensitive knowledge. Baseline
+techniques exhibit low coverage and fail to accurately locate
+and extract knowledge content for these questions. The deep
+parsing module enhances coverage by retrieving facts related
+to high-level concepts, laying the foundation for final
+reasoning. (3) The complexity of multi-step reasoning and
+cross-domain knowledge questions is high, and baseline
+techniques struggle to fully cover these issues. The deep
+parsing module can increase knowledge mining coverage from
+43% to 70% through multi-level semantic analysis and
+reasoning. (4) In the preprocessed SQuAD dataset, keyword-
+based fragmented queries can extract some key content. The
+deep parsing module conducts deep semantic analysis and
+provides a rich knowledge background based on keyword
+extraction, resulting in a knowledge mining coverage rate of
+60%.
+
+We conducted accuracy evaluation experiments on
+LocatingGPT to observe the performance of the deep parsing
+module as changes in knowledge mining coverage occur. In
+Fig. 6, we noticed that the improvement of the deep parsing
+module on _ baseline performance shows incremental
+improvements across the four datasets, whereas without the
+deep parsing module, there is significant variance in baseline
+performance on the four datasets, which is directly related to
+the complexity of the datasets. When facing more complex
+problems, such as multi-hop questions in BBH, the deep
+parsing module integrates and extends key information
+beneficial to the ReQA task. In contrast, the performance of the
+SQuAD dataset significantly declines in keyword-based
+information fragment queries due to the lack of complete
+contextual clues in keyword queries. This decline is mainly
+attributed to the occurrence of lack of context clues and query
+ambiguity issues, reducing the model's ability to generate
+accurate answers for complex questions. However, by
+introducing the deep parsing module, these adverse effects are
+systematically mitigated, reducing the occurrence of
+ambiguous query issues such as word sense disambiguation
+and enhancing LocatingGPT's contextual awareness ability in
+handling complex queries.
+
+Additionally, the results in Figure 6 indicate a general
+upward trend in accuracy as the likelihood of correct answers
+appearing in retrieved documents increases. However, the deep
+parsing module has a negative impact on the performance of
+the NQ dataset. Since the NQ dataset's open-ended question
+complexity is relatively low, answers typically directly
+correspond to phrases in the text without the need for
+redundant context for deep inference. Therefore, LocatingGPT
+performs well without the deep parsing module's information
+augmentation. However, with the inclusion of the deep parsing
+module, changes in the text's structure may occur, leading to
+increased dispersion of attention and consequently decreased
+performance.
+
+V. CONCLUSION
+
+LocatingGPT is an advanced multimodal document
+retrieval system based on the Retrieval-Augmented Generation
+framework. By integrating the Donut and Whisper models, it
+processes and retrieves text, images, and audio, significantly
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 8 ---
+enhancing cross-language query handling. This capability is
+crucial in today's globalized and diverse information landscape.
+The deep parsing module within LocatingGPT excels in low-
+similarity document indexing and complex query reasoning,
+improving the relevance and accuracy of retrieval results.
+Extensive experiments demonstrate its efficiency and
+reliability in both single-text and multimodal retrieval tasks.
+Notably, in cross-language queries and complex reasoning
+tasks, LocatingGPT outperforms traditional retrieval systems,
+addressing challenges in multilingual and multimodal data
+environments.
+
+With continuous advancements in information technology
+and the growing volume of data, we will keep optimizing
+LocatingGPT, exploring advanced technologies to enhance
+performance and efficiency. We also look forward to
+collaborating with more researchers and developers to push the
+boundaries of document information retrieval.
+
+REFERENCES
+
+1] D.N. Mhawi, H. W. Oleiwi, N. H. Saeed, and H. L. Al-Taie, “An
+efficient information retrieval system using evolutionary algorithms,”
+Network, vol. 2, no. 4, pp. 583-605, Oct. 2022, doi:
+10.3390/network2040034.
+
+2] _B. Inje, K. K. Nagwanshi, and R. K. Rambola, “An efficient document
+information retrieval using hybrid global search optimization algorithm
+
+1, pp. 689-705, Feb. 2023, doi: 10.1007/s10586-023-03976-1.
+
+3] C. H. S and M. K. Shenoy, “Advanced text documents information
+retrieval system for search services,” Cogent Engineering, vol. 7, no. 1,
+p. 1856467, Jan. 2020, doi: 10.1080/23311916.2020. 1856467.
+
+4] M. Mathew, V. Bagal, R. Tito, D. Karatzas, E. Valveny, and C. V.
+Jawahar, “InfographicVQA,” 2022 IEEE/CVF Winter Conference on
+Applications of Computer Vision (WACV), Jan. 2022, doi:
+10.1109/wacv5 1458.2022.00264.
+
+5] S. Abu-El-Haija et al, “YouTube-8M: a_ Large-Scale Video
+Classification Benchmark,” arXiv (Cornell University), Jan. 2016, doi:
+10.48550/arxiv. 1609.08675.
+
+6] D. Chen, A. Fisch, J. Weston, and A. Bordes, “Reading Wikipedia to
+answer Open-Domain questions,” arXiv (Cornell University), Jan. 2017,
+doi: 10.48550/arxiv.1704.00051.
+
+7] X. Pan et al., “Improving Question Answering with External
+Knowledge,” arXiv (Cornell University), Jan. 2019, doi:
+10.48550/arxiv.1902.00993.
+
+8] G. Izacard and E. Grave, “Leveraging Passage Retrieval with Generative
+Models for Open Domain Question Answering,” arXiv (Cornell
+University), Jan. 2020, doi: 10.48550/arxiv.2007.01282.
+
+9] T. Kwiatkowski et al., “Natural Questions: a benchmark for question
+answering research,” Transactions of the Association for Computational
+Linguistics, vol. 7, pp. 453-466, Nov. 2019, doi: 10.1162/tacl_a_00276.
+
+0] F. Petroni et al, “KILT: a Benchmark for Knowledge Intensive
+Language Tasks,” arXiv (Cornell University), Jan. 2020, doi:
+10.48550/arxiv.2009.02252.
+
+1] K. S. Jones, “A statistical interpretation of term specificity and its
+application in retrieval,” Journal of Documentation, vol. 60, no. 5, pp.
+493-502, Oct. 2004, doi: 10.1108/00220410410560573.
+
+BM25 and beyond,” Foundations and Trends in Information Retrieval,
+vol. 3, no. 4, pp. 333-389, Jan. 2009, doi: 10.1561/1500000019.
+
+3] V. Karpukhin et al., “Dense passage retrieval for Open-Domain question
+answering,” arXiv (Cornell University), Jan. 2020, doi:
+10.48550/arxiv.2004.04906.
+
+4] N. Reimers and I. Gurevych, “Sentence-BERT: Sentence Embeddings
+
+using Siamese BERT-Networks,” arXiv (Cornell University), Jan. 2019,
+doi: 10.48550/arxiv.1908.10084.
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:01:57 UTC from IEEE Xplore. Restrictions apply.
+
+with density based clustering technique,” Cluster Computing, vol. 27, no.
+
+2] S. Robertson and H. Zaragoza, “The Probabilistic Relevance Framework:
+
+239
+
+15]
+
+16]
+
+17
+
+7
+
+18
+
+o
+
+19
+
+=
+
+20)
+
+21
+
+oo
+
+22
+
+oS
+
+23
+
+fay
+
+24
+
+ra)
+
+25
+
+fat)
+
+26]
+
+27
+
+7
+
+28)
+
+29
+
+=
+
+30]
+
+31]
+
+32]
+
+33
+
+fay
+
+34]
+
+35]
+
+K. Guu, K. Lee, Z. Tung, P. Pasupat, and M.-W. Chang, “REALM:
+Retrieval-Augmented Language Model Pre-Training,” arXiv.org, Feb.
+10, 2020. https://arxiv.org/abs/2002.08909
+
+P. Lewis et al., “Retrieval-Augmented Generation for Knowledge-
+Intensive NLP tasks,’ arXiv (Cornell University), Jan. 2020, doi:
+10.48550/arxiv.2005.11401.
+
+P. Lewis, B. Oguz, R. Rinott, S. Riedel, and H. Schwenk, “MLQA:
+Evaluating cross-lingual extractive question answering,” arXiv (Cornell
+University), Jan. 2019, doi: 10.48550/arxiv.1910.07475.
+
+P. Rajpurkar, J. Zhang, K. Lopyrev, and P. Liang, “SQUAD: 100,000+
+questions for machine comprehension of text,” arXiv (Cornell
+University), Jan. 2016, doi: 10.48550/arxiv. 1606.05250.
+
+W. Chen, X. Wang, and W. Y. Wang, “A dataset for answering Time-
+Sensitive questions,” arXiv (Cornell University), Aug. 2021, [Online].
+Available: http://arxiv.org/abs/2 108.063 14
+
+M. Suzgun et al., “Challenging BIG-Bench tasks and whether Chain-of-
+Thought can solve them,” arXiv (Cornell University), Jan. 2022, doi:
+10.48550/arxiv.2210.09261.
+
+T. Kwiatkowski et al., “Natural Questions: a benchmark for question
+answering research,” Transactions of the Association for Computational
+Linguistics, vol. 7, pp. 453-466, Nov. 2019, doi: 10.1162/tacl_a_00276.
+
+OpenAI, “GPT-4 Technical Report,” arXiv (Cornell University), Jan.
+2023, doi: 10.48550/arxiv.2303.08774.
+
+J. Novikova, O. DuSek, A. C. Curry, and V. Rieser, “Why We Need
+New Evaluation Metrics for NLG,” Proceedings of the 2017 Conference
+on Empirical Methods in Natural Language Processing, Jan. 2017, doi:
+10.18653/v1/d17-1238.
+
+Y. Vasiliev, Natural Language Processing with Python and spaCy: A
+Practical Introduction. No Starch Press, 2020.
+
+A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I.
+Sutskever, “Robust speech recognition via Large-Scale Weak
+Supervision,” arXiv (Cornell University), Jan. 2022, doi:
+10.48550/arxiv.2212.04356.
+
+G. Kim et al., “OCR-Free Document Understanding Transformer,” in
+Lecture notes in computer science, 2022, pp. 498-517. doi:
+10.1007/978-3-031-19815-1_ 29.
+
+Z. Liu et al., “Swin Transformer: Hierarchical Vision Transformer using
+Shifted Windows,” 2021 IEEE/CVF International Conference on
+Computer Vision (ICCV), Oct. 2021, doi:
+10.1109/icev48922.2021.00986.
+
+A. Vaswani et al., “Attention is All you Need,” arXiv (Cornell
+University), vol. 30, pp. 5998-6008, Jun. 2017, [Online]. Available:
+https://arxiv.org/pdf/1706.03762v5
+
+S. Appalaraju, B. Jasani, B. U. Kota, Y. Xie, and R. Manmatha,
+“DocFormer: End-to-End transformer for document understanding,”
+2021 IEEE/CVF International Conference on Computer Vision (ICCV),
+Oct. 2021, doi: 10.1109/iccv48922.2021.00103.
+
+C. D. Manning, P. Raghavan, and H. Schiitze, Introduction to
+information retrieval. 2008. doi: 10.1017/cbo97805 11809071.
+
+T. Baltrusaitis, C. Ahuja, and L.-P. Morency, “Multimodal Machine
+Learning: A survey and Taxonomy,” IEEE Transactions on Pattern
+Analysis and Machine Intelligence, vol. 41, no. 2, pp. 423-443, Feb.
+2019, doi: 10.1109/tpami.2018.2798607.
+
+G. Grefenstette, Cross-Language information retrieval. 1998. doi:
+10.1007/978-1-4615-5661-9.
+
+J. Guo, Y. Fan, Q. Ai, and W. B. Croft, “A Deep Relevance Matching
+Model for Ad-hoc Retrieval,” Proceedings of the 25th ACM
+International on Conference on Information and Knowledge
+Management., Oct. 2016, doi: 10.1145/2983323.2983769.
+
+B. Mitra and N. Craswell, “An Introduction to Neural Information
+Retrieval,” Foundations and Trends in Information Retrieval, vol. 13, no.
+1, pp. 1-126, Jan. 2018, doi: 10.1561/1500000061.
+
+T. Hofmann, “Probabilistic latent semantic indexing,” Proceedings of
+the 22nd Annual International ACM SIGIR Conference on Research and
+Development in Information Retrieval, Aug. 1999, — doi:
+10.1145/312624.31264

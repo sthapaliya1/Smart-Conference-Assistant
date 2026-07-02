@@ -1,0 +1,4110 @@
+--- Page 1 ---
+IEEE Access
+
+Multidisciplinary : Rapid Review = Open Access Journal
+
+Received 17 April 2024, accepted 24 June 2024, date of publication 5 July 2024, date of current version 30 September 2024.
+
+Digital Object Identifier 10.1109/ACCESS.2024.3424276
+
+eM survey
+
+Systematic Literature Review on Application
+of Learning-Based Approaches in
+Continuous Integration
+
+ALI KAZEMI ARANI®!, TRIET HUYNH MINH LE®!, MANSOOREH ZAHEDI”2, (Member, IEEE),
+AND M. ALI BABAR®!
+
+'Centre for Research on Engineering Software Technologies (CREST), The University of Adelaide, Adelaide, SA 5005, Australia
+? Software Engineering Computing and Information Systems, The University of Melbourne, Melbourne, VIC 3010, Australia
+
+Corresponding author: Ali Kazemi Arani (ali-kazemiarani @ adelaide.edu.au)
+
+ABSTRACT Machine learning (ML) and deep learning (DL) analyze raw data to extract valuable insights
+in specific phases. The rise of continuous practices in software projects emphasizes automating Continuous
+Integration (CI) with these learning-based methods, while the growing adoption of such approaches
+underscores the need for systematizing knowledge. Our objective is to comprehensively review and analyze
+existing literature concerning learning-based methods within the CI domain. We endeavour to identify and
+analyse various techniques documented in the literature, emphasizing the fundamental attributes of training
+phases within learning-based solutions in the context of CI. We conducted a Systematic Literature Review
+(SLR) involving 52 primary studies. Through statistical and thematic analyses, we explored the correlations
+between CI tasks and the training phases of learning-based methodologies across the selected studies,
+encompassing a spectrum from data engineering techniques to evaluation metrics. This paper presents an
+analysis of the automation of CI tasks utilizing learning-based methods. We identify and analyze nine types of
+data sources, four steps in data preparation, four feature types, nine subsets of data features, five approaches
+for hyperparameter selection and tuning, and fifteen evaluation metrics. Furthermore, we discuss the latest
+techniques employed, existing gaps in CI task automation, and the characteristics of the utilized learning-
+based techniques. This study provides a comprehensive overview of learning-based methods in CI, offering
+valuable insights for researchers and practitioners developing CI task automation. It also highlights the need
+for further research to advance these methods in CI.
+
+INDEX TERMS Continuous integration, machine learning, model training, automation, systematic literature
+review.
+
+I. INTRODUCTION
+
+Continuous Integration (CI) refers to the software devel-
+opment practice of automatically integrating code changes
+through frequent automated build processes, has gained
+popularity for enhancing software delivery speed and reli-
+ability through early issue detection [1]. CI enables rapid
+testing, building, and software preparation at any time [2].
+This facilitates bug detection and fixation, resulting in
+faster delivery and improved software quality. This approach
+
+The associate editor coordinating the review of this manuscript and
+
+approving it for publication was Porfirio Tramontana®,
+
+reduces the development costs and enhances customer
+satisfaction [1].
+
+Frequent changes in CI environments produce large
+amounts of data. It can be difficult and demanding in terms
+of time and resources to extract and analyze these data,
+particularly in large-scale projects [3]. CI imposes consider-
+able expenses, significantly impacting software development
+expenses [4]. Notably, Google and Mozilla reported monthly
+CI process costs in millions [2], [5]. The CI phase consumes
+more than half of the resources in software development [6],
+posing a barrier for smaller companies. Thus, enhancing
+CI pipeline performance and reducing associated costs are
+crucial for software development.
+
+© 2024 The Authors. This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 License.
+
+VOLUME 12, 2024
+
+For more information, see https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+135419
+
+--- Page 2 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+CI’s popularity, complex data, and costs drive the adoption
+of learning-based methods including Machine Learning (ML)
+and Deep Learning (DL) techniques for analysis, aiding
+software engineers with valuable insights. These insights
+enhance the CI feedback loop, analyzing development data,
+test logs, CI phase outcomes, and operational environment
+data [7].
+
+Learning-based methods use mathematical models to
+acquire knowledge, make decisions, or improve performance
+based on data and experience [8]. These techniques can
+efficiently predict complex task outcomes. In Continuous
+Integration (CI) environments, learning-based methods can
+enhance task performance by predicting software defects
+without executing the current version. They provide benefits
+such as accurately predicting outcomes of unit tests [9] and
+regression tests [10]. They also aid software engineers in
+timely decision-making, such as task assignment to different
+profiles [11].
+
+Given the broad scope of learning-based methods and
+their diverse applications in CI, understanding their impact
+on CI processes is crucial. This includes discerning the
+decision-making steps in developing these methods, termed
+Machine Learning for Continuous Integration (ML4CI).
+An exploration of this area offers cross-disciplinary insights,
+emphasizing the necessity of a systematic literature review in
+ML4CI.
+
+This study endeavours to address the existing gap by
+conducting a comprehensive Systematic Literature Review
+(SLR) that concentrates on learning-based methodologies
+within CI development phases. Through the analysis of
+52 carefully selected papers spanning from 2000 to August
+2023, the objective is to elucidate the progress made in the
+automation of CI tasks through the application of learning-
+based techniques. The developmental steps involve data
+collection/preparation, feature engineering, training, tuning,
+and evaluation of these methods.
+
+Comprehensively analyzing data from all CI tasks offers
+researchers and practitioners a synthesized overview of
+information sources and applied techniques. This equips
+them to leverage these resources in CI pipelines, potentially
+automating processes and guiding future endeavours.
+
+Insights from this review benefit researchers and prac-
+titioners, offering a foundational platform to advance CI
+phases. By reusing or refining learning-based methods, more
+efficient practices can emerge. This research is significant
+for those employing existing approaches or developing new
+solutions for CI, considering identified gaps. Additionally,
+our discussion addresses opportunities to optimize current
+solutions or address neglected areas in real-world CI settings.
+
+In summary, the main contributions of this paper are
+threefold:
+
+e First, the paper provides a clear and comprehensive
+understanding of the six identified phases and ten tasks
+in CI that can be automated by using learning-based
+methods, along with their sequence and relationships in
+the CI pipeline.
+
+135420
+
+e Second, the paper analyses the data and techniques
+used for data preparation, feature engineering, training,
+tuning and evaluation of the learning-based methods
+concerning the CI phases and tasks.
+
+Finally, the paper discusses the future directions in
+applying learning-based solutions to CI and the exist-
+ing inconsistencies, which can serve as a guide for
+researchers and practitioners in the field.
+
+In previous research, our focus was on using ML methods
+to extract automated CI tasks. We specifically looked at
+the training approaches used in state-of-the-art (SOTA)
+learning-based methods for each CI task [12]. This paper
+extends our previous work by updating the list of papers
+through searches in two additional indexing databases and
+reviewing earlier publications. Furthermore, we conduct an
+analysis specifically focusing on each training phase of
+ML methods. Additionally, we employ thematic analysis to
+systematically extract information from the published works
+and conduct deeper analysis. The objective is to offer a more
+comprehensive and detailed account, providing additional
+information and insights into learning-based methods within
+the context of CI.
+
+The rest of this paper is organized as follows: Section II
+provides background and related works, followed by the
+research methodology in Section III. Section IV presents
+synthesized data based on the proposed research questions
+(RQs). Section V outlines the study’s limitations. Finally,
+Section VI discusses the findings, and Section VII concludes
+the study.
+
+Henceforth, we will use the term ‘ML’ as an abbreviation
+for the combined term ‘Learning-based’.
+
+Il. BACKGROUND AND RELATED WORKS
+
+In this section, we will introduce the essential concepts of CI
+and the applications of ML in software engineering, which
+are the primary focus of this SLR.
+
+A. OVERVIEW OF CONTINUOUS INTEGRATION
+
+CI encompasses the processes of building, testing, val-
+idating software, and managing commit-related actions,
+including addressing reported bugs and messages from
+developers, before advancing to the deployment phase [13].
+A development team integrates and merges their source
+code frequently, often multiple times a day, to build the
+software [1]. Automated testing and quick feedback are
+crucial to preventing issues from propagating to the delivery
+phase or affecting the development process of other team
+members [13]. The validation phase in CI provides feedback
+to developers on detected bugs or performance issues, and
+they also monitor deployed software and the related materials
+in operations and version control systems (VCS) to maintain
+its performance [14].
+
+B. MACHINE LEARNING IN SOFTWARE ENGINEERING
+ML methods enhance software product quality by automating
+tasks through pattern analysis and learning from historical
+
+VOLUME 12, 2024
+
+--- Page 3 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+a Data .
+
+| Data {> Data
+ms collection engineering
+
+Training
+
+oD
+=}
+5
+é
+=
+on
+£
+>
+2
+a
+o
+a
+
+i Model deployment
+
+EP pModel employment
+
+SE Model training
+
+& tuning
+
+Feature
+engineering
+
+"0,
+Ly
+“te :
+e, .
+8,
+te,
+
+FIGURE 1. The four phases of ML life cycle. Note: the required steps for training an ML model are distinguished by
+
+numbers.
+
+data [15]. During training, models use a subset of input data to
+recognize patterns, making predictions or classifications for
+new data based on their training methodology, which includes
+supervised, unsupervised [16], semi-supervised [17], and
+Reinforcement Learning (RL) [18].
+
+For instance, a supervised ML model predicts build
+outcomes with features like changed classes and committer
+experience [19]. Unsupervised learning clusters data based
+on natural language features to assign tasks to related
+profiles [11]. Section IV-E further explores these learning
+types, highlighting their common development process.
+
+Previous studies have explored ML techniques in software
+engineering, with a notable focus on ML methods exclu-
+sively in Test Case Selection and Prioritization (TSP) [20].
+This systematic review included 29 studies but did not
+examine data-related concepts. Their primary focus was on
+comparisons between studies and considerations related to
+reproducibility and repeatability in the TSP domain.
+
+In a broader perspective, a systematic mapping conducted
+by Durelli et al. [21] explored the application of machine
+learning methods in software testing, emphasizing their
+scalability and effectiveness in addressing complex issues
+within software testing systems.
+
+Unlike the mentioned studies concentrating on the testing
+phase, Shafiq et al. [8] conducted a comprehensive literature
+review covering various aspects of ML methods in soft-
+ware engineering, including software requirements, design,
+construction, quality, and maintenance. They highlighted
+demographic data and identified challenges, such as the
+uncertain nature of ML techniques, data availability, and the
+increasing complexity of software products.
+
+Zhang and Tsai [22] compiled a comprehensive list of
+SE problems addressed with ML techniques, discussing their
+application and the pros and cons of using ML models in
+SE. Ali and Gravino [23] conducted a systematic review of
+75 studies to assess commonly used ML models, datasets,
+and accuracy measurement methods in software development
+effort estimation (SDEE).
+
+Our study exclusively explores the application of ML
+within the CI domain. Unlike other studies that address
+broader areas of software engineering, our research offers
+
+VOLUME 12, 2024
+
+a detailed analysis of ML-based solutions developed to be
+employed in CI.
+
+The literature proposes four primary steps in ML model
+development for CI [24]: Data Collection and Data Engi-
+neering (Step 1), Feature Engineering (Step 2), Training and
+Hyper-parameter Tuning (Step 3), and Model Evaluation
+(Step 4). The representation in Figure | corresponds to these
+phases as outlined in reference [24].
+
+During the initial Data Collection and Engineering step,
+data can be gathered from various sources, including raw
+data from CI tools and monitoring sensors [25]. Post-
+collection, it is crucial to extract relevant features and adapt
+them for the subsequent training phase [26]. For effective
+ML model training, selecting an appropriate algorithm and
+adjusting hyperparameters for performance optimization is
+essential. Finally, thorough evaluation and validation are
+necessary to ensure the models’ effectiveness for real-world
+applications [27]. Regularly repeating these steps is important
+to keep models updated with new data.
+
+lll. RESEARCH METHODOLOGY
+To gain insights into the developmental stages of ML-based
+methods in CI, this SLR followed Kitchenham’s guide-
+lines [28]. Utilizing the ACM,! IEEE,” and Scopus? indexing
+systems with a specified search string method facilitated the
+retrieval of relevant studies. These databases were chosen
+for their extensive coverage of journals and conferences in
+Software Engineering and Computer Science domains [29].
+Previous studies affirm the effectiveness of this search
+strategy in collecting high-quality papers [29]. A summary of
+the research methodology and the number of studies in each
+phase is presented in Figure 2. Further details are provided in
+the subsequent section.
+
+A. RESEARCH QUESTIONS
+To initiate this SLR, five research questions (RQs) were
+formulated to identify the phases of CI and the ML model
+
+! https://dl.acm.org/
+~https://www.icee.org/
+3 https://www.scopus.com/
+
+135421
+
+--- Page 4 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+——— papers
+
+RQs definition
+
+Until retrieving
+
+al
+
+Search on ACM,
+IEEE and Scopus
+
+Designing\Updating
+
+Search strategy
+search string
+
+definition
+
+% 2
+3 8
+— =
+= o
+a=
+—
+
+<x 2
+
+(840)
+
+Scopus
+
+E4: Remove
+duplicate papers title & abstract
+
+Publisher | The initiallist | E1: Remove non- E2: Remove non-_ | E3: Remove
+of papers English papers research papers short papers
+5 (1189) (1187) (1082) “4\| (927) =
+n
+2 ACM 838 838 756 662
+8 IEEE 134 134 134 103
+D217. 2 162
+
+3-2-f-B—
+
+11+12: Review = 11+12: Full- Backward & Selected peer- Data synthesis
+text review forward reviewed and reporting
+(60) (50) snowballing (15) studies (52)
+
+FIGURE 2. Overview of the research methodology. Note: Two arrows with opposite directions present the iterative
+actions. The “I and “E” stand for the Inclusion and Exclusion criteria according to Table 3, respectively, and numbers in
+parenthesis present the total number of selected papers in each step.
+
+TABLE 1. Research questions and motivations.
+
+Research Questions
+
+RQ1: What CI tasks can be automated
+using ML-based approaches?
+
+Motivation
+
+In this first research question, we seek to explain the specific CI tasks and phases that ML methods can
+effectively automate. Also, we present the output and input of these CI phases. This insight not only enhances
+our understanding of the integration process but also sheds light on underexplored CI phases and tasks that
+practitioners can further investigate.
+
+RQ2: What datasets and data prepara-
+tion techniques are used in automating
+CI tasks using ML?
+
+Given the data-driven nature of ML models, the characteristics and preparation of input datasets significantly
+influence the efficacy of ML-based solutions in CI. This research question investigates the frequently employed
+datasets and associated data engineering methodologies, including approaches to address challenges like class
+imbalance.
+
+RQ3: What feature extraction strategies
+are utilized to train ML models for au-
+tomating the CI tasks?
+
+Beyond raw data, the selection and engineering of features play a pivotal role in shaping the effectiveness of
+ML models. By identifying the array of feature types and techniques for transforming raw data into machine-
+readable inputs, we contribute to a repository of knowledge that can be used in future studies. This knowledge
+empowers researchers and practitioners to optimize the design of ML models for automating CI tasks.
+
+RQ4: What ML modeling and tun-
+ing techniques are used to automate CI
+tasks?
+
+This research question focuses on the connection between ML model types and CI tasks. By uncovering the
+relationship between these two elements, we aim to pinpoint potential gaps in the application of ML models for
+automating CI tasks. Moreover, we extract the common approaches for tuning these models, shedding light on
+hyper-parameter tuning methods that enhance their performance.
+
+RQ5: How the ML models are evalu-
+ated in case of automating the CI tasks?
+
+development techniques used for these tasks. Section IV-B
+provides an overview of the ML models and CI tasks
+identified based on these RQs. You can find a detailed list
+of these RQs and their motivations in Table 1.
+
+B. SEARCH STRATEGY
+
+The next step in this SLR is designing an appropriate search
+strategy for finding relevant studies [28]. The search strategy
+configuration for extracting studies from databases is detailed
+
+below.
+
+135422
+
+In the final research question, we focus on the evaluation of ML model performance within the realm of CI.
+Our objective is to categorize the commonly employed evaluation metrics and techniques, elucidating their
+correlation with the four distinct ML algorithm categories outlined in Section II-B. This categorization enables
+researchers and practitioners to conduct informed comparisons of various ML methodologies for automating
+the CI tasks fostering a good perspective based on existing literature.
+
+1) SEARCH STRING
+Our search string consists of two segments: A) “Machine
+Learning” and related synonyms, and B) “Continuous
+Integration”. These choices were informed by a review
+of previous studies and SLRs [1], [30], [31], [32], with
+the complete search string detailed in Table 2. The search
+string was executed on 26th July 2023, and snowballing was
+conducted on 7th August 2023.
+
+Before implementing our search string to identify rel-
+evant literature, the first and third authors conducted a
+
+VOLUME 12, 2024
+
+--- Page 5 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+TABLE 2. Search string used to extract relevant papers on the application of ML methods in Cl. The search string is composed of two segments, including
+
+“Machine Learning” and its associated synonyms and “Continuous Integration”.
+
+A | TITLE-ABS-KEY ((‘‘Machine Learning” OR “Deep Learning’ OR “Reinforcement Learning’ OR “Supervised Learning” OR “Unsuper-
+
+vised Learning’? OR ‘“‘Semi-supervised Learning’ OR ‘“‘Data Mining” OR “Text Mining” OR “Natural Language Processing” )
+
+B | AND (“Continuous Integration”)
+
+preliminary search on Google Scholar using keywords such
+as ‘machine learning, “Continuous Integration’, and related
+terms. This search aimed to identify initial relevant studies
+on the application of machine learning (ML) methods in
+Continuous Integration (CI). This preliminary search served
+as a validation set of papers. Subsequently, we iteratively
+refined our search string to retrieve all the papers included
+in our validation set. However, due to its tendency to yield
+numerous irrelevant results [1], Google Scholar was not used
+for our primary search.
+
+To refine our search string, we iteratively ran it on ACM,
+IEEE, and Scopus databases, identifying and adding missing
+search terms for comprehensive coverage in the initial phase.
+The refined search string was then executed on these three
+databases, resulting in 1189 hits.
+
+2) INCLUSION AND EXCLUSION CRITERIA
+
+For collecting a list of high-quality studies, we established
+both inclusion and exclusion criteria. You can find the
+selection process and these criteria in Figure 2 and Table 3
+respectively. We applied these criteria to all 1189 studies
+from the three databases, involving several steps in the
+paper selection process. Initially, non-English papers were
+excluded. Non-research documents, such as reports and
+notes, were disregarded. Additionally, papers with fewer
+than five pages were excluded for comprehensive method
+explanations. To prevent redundancy, duplicated papers
+across all databases were removed before reviewing the
+content.
+
+In subsequent stages, the first and second authors reviewed
+paper titles and abstracts, categorizing them into two lists
+and curating a selection of potential papers relevant to ML in
+CI. A comprehensive examination of the full text followed,
+ensuring relevance and content quality, with the cooperation
+of the first and second authors and continuous input
+from the third and fourth authors. According to Wohlin’s
+guidelines [33], the selected papers must be published in
+peer-reviewed venues.
+
+To ensure comprehensive coverage of relevant literature,
+we employed snowballing on the initial set of 50 papers [33],
+with the assistance of researchers whose names are presented
+in the acknowledgment section. Backward and forward
+snowballing involved reviewing references in selected papers
+and papers citing them, respectively. We repeated this process
+and reviewed steps until no more related papers could be
+identified.
+
+In backward snowballing, 11 papers were identified, and in
+forward snowballing, four potential papers were found before
+full-text review. After reviewing these 15 potential papers,
+
+VOLUME 12, 2024
+
+we filtered out 13 based on inclusion and exclusion criteria.
+In the end, 52 papers on the application of ML in CI were
+selected. The list and corresponding IDs are presented in the
+appendices, specifically in Table 22.
+
+C. DATA EXTRACTION AND DATA SYNTHESIS
+
+1) DATA EXTRACTION
+
+Following Kitchenham’s guidelines [28], we designed a form
+to systematically collect information, including demographic
+data, from selected studies. The first author organized the
+extracted data in a Microsoft Excel spreadsheet according to
+the extraction form provided in Table 23, with random checks
+performed by the second author.
+
+2) DATA SYNTHESIS
+
+This study aims to comprehensively analyze, classify, and
+report both qualitative and quantitative data. Thematic
+analysis was utilized for synthesizing qualitative data [34]
+a method recognized for its applicability in the software
+engineering domain [35]. Quantitative data were presented
+in araw format, including demographic information, or were
+derived from the synthesized qualitative data. The process of
+qualitative thematic analysis comprised six steps, as outlined
+below. The initial execution of these steps was undertaken
+by the first author and thoroughly discussed with the
+second author for potential modifications. The third and
+fourth authors oversaw this process and offered feedback for
+necessary adjustments.
+
+1) Familiarizing with data: We reviewed and annotated
+each field of the extracted data.
+
+2) Generating initial codes: At this stage, we broke
+down the data into smaller parts and assigned codes,
+meaningful words or phrases acting as labels. This step
+involved iterative merging and revision of codes.
+
+3) Searching for themes: After finalizing the codes,
+we reorganized and gathered relevant data for each code,
+defining potential themes.
+
+4) Reviewing themes: We reviewed potential themes for
+relevance with the extracted data and codes for each
+research question.
+
+5) Defining and naming themes: In the last step, we defined
+coherent and precise names for each theme, along with
+clear definitions.
+
+6) Reporting: Our analysis and findings were mapped to
+each research question and reported in section IV
+
+IV. FINDINGS
+In this section, we present the findings derived from our
+comprehensive analysis of demographic data and synthesized
+
+135423
+
+--- Page 6 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 3. Inclusion and exclusion criteria.
+
+ID Inclusion criteria
+
+Il Studies that employed ML-based methods in the CI environment.
+
+I2___ Related to software development and engineering.
+
+ID Exclusion criteria
+
+El _ The paper is tagged as non-English language.
+
+E2  Non-research papers including conference reviews and reports, notes, and short surveys.
+
+E3 Short papers (i.e., less than five pages)
+
+E4 Duplicate papers
+
+a
+
+iS 12
+
+S 10 m Conference
+
+3 6 S Journal
+
+a.
+
+Ss 4 = Workshop
+
+= 2 4
+
+2 9 = = P| a
+
+2 2006-2014 2015 2016 2017 2018 2019 2020 2021 2022 2023
+
+Year
+
+FIGURE 3. Number of selected studies published per year and their
+distribution over publication venues. Note: No paper was published
+between 2006 and 2014 — Due to running the search string on July 2023,
+and snowballing on August 2023, the list of published papers in 2023 is
+incomplete.
+
+data, and we will provide answers to our five research
+questions as outlined in Table 1.
+
+A. DEMOGRAPHIC DATA
+
+This section presents the demographic data concerning the
+four research design attributes, namely (1) publication year,
+(2) publisher venue and type of the venues: conference,
+journal or workshop, (3) study context and research methods,
+and (4) types of learning algorithms. The demographic
+information is valuable for researchers who wish to conduct
+research in this area, as it provides insights into where
+relevant studies can be found and their trends over the years,
+as well as critical areas by reviewing the list of keywords.
+Furthermore, it offers an overview of the study context and
+research methods employed in conducted studies [1].
+
+1) DISTRIBUTION OF STUDIES
+
+Since we ran the search string on July 26th 2023 and
+conducted the snowballing on August 7th 2023, we can say
+that a total of 52 studies were published between 2000 and
+August 2023. As shown in Figure 3, the first study on
+the application of ML techniques in CI was published in
+2006 [36], which focused on predicting build validation in
+the CI phase. Notably, demographic data reveals that no
+paper was published on this topic between 2006 and 2014.
+However, the application of ML methods in CI has gradually
+gained more attention from researchers, and the number of
+studies started increasing since 2014. Additionally, the results
+indicate that a majority of papers (65.4%) were published
+at conferences. It is worth mentioning that from 2021 all
+the studies focused only on enhancing the regression testing
+and predicting the build validations. This point presents the
+importance of these two phases in the CI pipeline.
+
+135424
+
+wo LONG SHORT NGHITAE
+
+tras TiN DEBUGGING ©? LE FAILURE, GRA ih ict
+
+= TINUOUS i VTEGR ATION:
+
+ake EAL alt Henao
+
+FIGURE 4. Word cloud of the keywords in selected primary studies in the
+CSE area.
+
+2) DISTRIBUTION OF KEYWORDS
+
+The concept of CI encompasses various areas and tools.
+To illustrate the areas that researchers have focused on,
+we can examine the keywords used in the selected studies.
+Figure 4 displays the frequency of each keyword in the
+primary studies and highlights the most frequent ones. The
+domains covered in this SLR are diverse, including Software
+Engineering concepts (e.g. Continuous Integration, Test Case
+Prioritization, Monitoring), software tools (e.g. Travis Cl),
+and ML concepts (e.g. Classifier, Reward Function). The
+most common keywords in the selected studies are Contin-
+uous Integration, Machine Learning, Regression Testing, and
+Test Case Prioritization. This point depicts the importance of
+the regression testing phase of CI and especially its test case
+prioritization task.
+
+Table 4 displays the distribution of published papers on the
+application of ML in CI across 35 venues, with 12 venues
+publishing more than one study. Among these 12 venues,
+IEEE/ACM International Conference on Automated Soft-
+ware Engineering (ASE), International Conference on
+Software Engineering (ICSE), International Conference on
+Software Testing, Verification and Validation Workshops
+(ICSTW), Proceedings of the ACM SIGSOFT International
+Symposium on Software Testing and Analysis (STA), and
+IEEE Transactions on Software Engineering (TSE) stand out
+as the top venues for publishing research on the topic of
+application of ML in CI, with each venue publishing three
+papers. It is worth noting that most of the papers (44.2%) were
+published in 23 different venues, with Software Engineering
+venues being responsible for the majority of papers (65.2%).
+The other domains of venues include Computer Science,
+Artificial Intelligence, Web and databases.
+
+VOLUME 12, 2024
+
+--- Page 7 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access:
+
+TABLE 4. Distribution of the 52 selected primary studies on publication venues. The color intensity in this table corresponds to the number of studies,
+with lighter shades indicating lower counts and darker blues representing higher counts.
+
+Publication Venue # %
+
+IEEE/ACM International Conference on Automated Software Engineering (ASE) 3 5.8
+International Conference on Software Engineering (ICSE) 3 5.8
+International Conference on Software Testing, Verification and Validation Workshops (ICSTW) 3 5.8
+Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (STA) 3 5.8
+IEEE Transactions on Software Engineering (TSE) 3 5.8
+Proceedings of the Asia-Pacific Symposium on Internetware (APSI) 2 3.8
+CEUR Workshop Proceedings (CEUR) 2 3.8
+Proceedings of the Annual International Conference on Computer Science and Software Engineering (CSSE) 2 3.8
+IEEE Conference on Software Testing, Validation and Verification (ICST) 2 3.8
+International Conference on Industrial, Engineering and Other Applications of Applied Intelligent Systems (IEA/AIE) 2 3.8
+Journal of Software: Evolution and Process (JSEP) 2 3.8
+IEEE International Conference on Software Analysis, Evolution and Re-engineering (SANER) 2 3.8
+
+TABLE 5. The number of papers about each research and data analysis
+type. The color intensity in this table corresponds to the number of
+studies, with lighter shades indicating lower counts and darker blues
+representing higher counts. The bolded numbers represent the count of
+studies and their percentage in total.
+
+Industry Simulation
+
+S1, $4, S8, S9,
+$13, $18, S21,
+S24, $26, $27,
+S28, $29, S30,
+$37, S39, S42,
+$43, S44, S46,
+$47, S49
+(21, 40.4%)
+
+Open-Source
+
+Study IDs
+(Number of
+studies,
+percentage)
+
+$12, $19
+(2, 3.8%)
+
+3) STUDY CONTEXT AND RESEARCH METHODS
+
+Table 5 provides a classification of the study context of
+the reviewed papers into three groups: “Industry”, ““Open-
+Source’’, and “‘Non-industry (simulation)”’. Industrial studies
+were conducted with real-world data sets from software
+companies, such as projects in Microsoft company (S1) [37],
+to verify the applicability of the proposed methods in a
+practical closed-source software environment. On the other
+hand, studies in the ““Open-Source”’ category validated their
+methods on real-world data projects from industrial open-
+source software, such as the Apache projects (S10) [11].
+The distribution of the studies in Industrial and Open-Source
+categories presents the applicability of the ML methods in
+different CI environments.
+
+Based on Table 5, it can be observed that only two studies
+(S12, S19) conducted research in simulated environments,
+while the majority of studies (96.2%) were situated in the
+Industry and Open-source categories. Simulation-based data
+sets refer to studies that implemented and evaluated their
+methods in simulated environments. In $19, the authors used
+the Gym library to simulate a CI environment by using
+execution logs of test cases and training a Reinforcement
+Learning (RL) agent. The simulator recreates a similar
+environment as a real environment for testing execution
+history. In $12, the authors simulated a cloud environment
+by installing packages manually and validated their ML
+method for discovering the installed software on containers
+
+VOLUME 12, 2024
+
+and Virtual Machines (VMs) in testing the whole system.
+This highlights the usefulness of simulation-based data sets
+in evaluating and testing ML-based methods in a controlled
+and reproducible environment.
+
+Moreover, we conducted a clustering analysis of the
+primary studies based on the types of research methods
+used. Typically, studies are categorized into two groups,
+namely quantitative and qualitative research, and we assigned
+the studies to each group based on their presented results
+and conclusions. Quantitative research methods involve the
+collection of empirical data through measurements and
+procedures, while qualitative studies are more descriptive and
+leave more room for interpretation [38].
+
+In evaluating the effectiveness of quantitative research
+methods, researchers often rely on metrics such as the
+accuracy and performance of ML models, whereas quali-
+tative methods may involve surveys, interviews, and other
+techniques to gather feedback from users of the trained ML
+models [39]. The results presented that none of the studies
+in this area employed qualitative methods for evaluating their
+solutions. Hence, a significant gap exists in the case of using
+qualitative analysis in the area of ML for CI. Furthermore,
+in the SLR paper, we provide additional information on
+the evaluation methods of quantitative research, which can
+assist researchers and practitioners in understanding how
+quantitative results can be validated and what are the most
+commonly used evaluation metrics in the area of ML for CI.
+
+Summary:
+
+e The number of published studies related to the application
+of ML in CI has been on the rise, and gradually narrowed
+down to only regression testing and build validation over
+time.
+
+e All of the studies included in this SLR utilized quan-
+titative research methods. However, a lack of qualitative
+assessment of the results is visible in the literature.
+
+B. RQ1: CONTINUOUS INTEGRATION PHASES AND TASKS
+Our analysis uncovered six distinct ML-enhanced phases
+within CI, interconnected as illustrated in Figure 5. These
+phases are presented in the order of their sequence within
+
+135425
+
+--- Page 8 ---
+IEEE Access
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+Enhancing process management
+
+Isolate : Built with
+- bad +
+verified modified/added
+functionalities modules
+
+Code
+repository
+
+<<< == Integration Pipeline ==
+a —— | C/Build Server .<<-------
+—— << -* ox ——} —_— =
+Developer build | 1 Branch build I
+
+Verified new
+functionalities
+
+Verified
+
+dace Artifactory
+produc’
+
+repository
+
+Verified
+integrated
+code
+
+Releasable
+product
+
+1
+I
+1
+J
+= |
+
+Master build
+Ce ee ee 4
+
+Continuous Integration (CI)
+
+EJ Repository ® Start : ~ ' Event
+|| Input/Output @ End
+
+FIGURE 5. Overview of connection between six Cl phases and their in/output.
+
+the CI pipeline. To highlight automated tasks within each
+CI phase, we have identified them in an underlined format,
+briefly explained in the description of each phase. Table 6
+lists ten identified automated CI tasks across these six phases.
+It is worth mentioning that, due to the limited number of
+studies and the use of different evaluation metrics, we did not
+compare state-of-the-art methods in each of the other tasks
+except for the Test Optimization and Build Prediction tasks.
+
+1) UNIT TEST (UT)
+According to Stolberg’s definition [40], the Unit Test phase
+serves as the initial step in the CI pipeline. This phase
+involves validating newly developed code within an isolated
+environment. It occurs whenever a developer commits new
+or modified compiled code. The code built during this step is
+referred to as the “Developer build’, as depicted in Figure 5.
+In CI, the main branch is typically kept free from failures,
+with code changes made on a separate “‘developer branch”
+throughout this study. Among the 52 studies, only $2 focused
+on this phase, conducting Unit Test Prediction. The authors
+enhanced static code checkers’ accuracy using ML models to
+predict false positives (wrongly predicting safe code) (S2),
+reducing the risk of releasing buggy software.
+
+2) INTEGRATION TEST (IT)
+
+After validating units with Unit Test in the developer branch,
+the next step is to integrate the new module with other
+developed modules on the same branch [41]. This phase
+involves testing various modules and new functionalities
+in combination with the entire system or sub-systems.
+ML-based methods in this CI phase aim to predict test
+outcomes (S18) and reduce the computational load of
+integration tests by skipping safe commits (S23), executing
+
+135426
+
+SD x:
+——-» Action flow Cc) Artifacts
+
+fewer test cases, and reducing overall costs (S3, S15) through
+ML-based Integration Test Prediction or Branch Coverage
+Prediction.
+
+3) REGRESSION TEST (RT)
+
+Following integrated code validation and testing, the software
+product’s current version undergoes comprehensive testing
+based on previously designed test cases [42]. Regression tests
+encompass various types, such as structural and functional
+testing [43]. Given the time and resource intensity of
+regression testing [44], the majority of studies (31 out of 52)
+focus on this area. The main ML-based solutions explored
+by 26 studies are Test Case Prioritization (TCP) and Test
+Case Selection (TCS), contributing to Test Optimization.
+In TCP, ML-based solutions expedite the detection of
+software defects by ordering test cases based on the likelihood
+of revealing faults more quickly [45]. TCS focuses on
+selecting test cases that assess code changes while consuming
+fewer resources and less time [46]. Additionally, selected
+studies introduced other ML-based solutions, including
+Defect Prediction (S9, S13, S17, and S32) and Flaky Test
+Detection (S40).
+
+Among the 26 papers primarily focused on Test Optimiza-
+tion, three stand out in terms of the accuracy of the trained ML
+models selected as State-Of-The-Art (SOTA) approaches: S7,
+$20, and S43. These papers introduced the Reinforced Test
+Case Prioritization and Selection (RETECS), Combinatorial
+VOlatiLE Multi-Armed BANdit (COLEMAN), and Deep
+learning for test case prioritization (DeepOrder) methods,
+respectively. According to the authors, both COLEMAN and
+DeepOrder outperformed the RETECS method, previously
+recognized as the latest SOTA approach for test optimiza-
+tion in regression testing. Notably, upon reviewing these
+
+VOLUME 12, 2024
+
+--- Page 9 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access:
+
+TABLE 6. List of papers in each Cl phase with related tasks and total count in parentheses. The table’s color intensity corresponds to the number of
+studies, with lighter shades indicating lower counts and darker blues representing higher counts. The bolded numbers represent the count of studies and
+
+their percentage in total.
+
+vo
+% . s E 5 5 %
+g 5 E F 7 3 5 zg 5
+2s a3 prs ¥ 2 22 = #3 3 Bs
+cl ee £2 22 & 3 So EI 22 S & 38
+Tasks pa pa aa a a ma a aa) Ee) <a
+cl Unit Integration Regression Test Build System Process
+Phase Test Test 8 Validation Test Management
+Studies ) $3,815 S18, $23 SOen $12 S4 $10, S17
+(1,1.9%) | (2,3.9%)  (2,3.9%)) (4 1.7%) (1, 1.9%) (1,1.9%) (1,1.9%) (2, 3.9%)
+57.
+
+TABLE 7. Comparison of the three SOTA methods in optimizing the regression testing. Note: TCP is Test Case Prioritization and TCS is Test Case Selection
+Tasks; RL is Reinforcement Learning, NN is Neural Networks, and MAB is Multi-Armed Bandit.
+
+SID | Method Name Strategy Model Properties Minimum Required Data Advantages Limitations
+S7 RETECS TCP & TCS RL (NN-based agent) 60 test cycles ° Language-Free ¢ Not appropriate for
+— 2 8 _ oo oe a a _ _ © Not required source code _large scale datasets _
+s20 | COLEMAN TCP RL (MAB-based agent) 100 test cycles e Language-Free e Cold start
+e Lightweight
+re oO oO oO oO oO oO ~ @Language-Free
+S43 DeepOrder TCP DL 4 test cycles e Efficient for large datasets |  Non-interpratable
+e Time-efficient
+
+COLEMAN and DeepOrder studies, it was observed that both
+employed the IOF/ROL dataset. In this dataset, DeepOrder
+yielded slightly better Normalized Average Percentage of
+Fault Detection (NAPFD) (see section IV-F) results than the
+COLEMAN method. However, it is essential to emphasize
+that we cannot conclusively assert that DeepOrder universally
+outperforms the COLEMAN method, as further examinations
+are required.
+
+For a comprehensive overview of these three SOTA
+methods and their respective advantages, please refer to
+Table 7. Importantly, all these SOTA methods share a com-
+mon characteristic: they do not require access to the source
+code for test case prioritization, making them language-
+independent. Their sole prerequisite is the availability of test
+case metadata, reducing training time and facilitating the use
+of larger datasets.
+
+Regarding other tasks in the RT phase, only one study
+focuses on Flaky Test Detection, while four studies address
+Defect Prediction CI tasks. Our comparative analysis will
+exclusively concentrate on the body of published works
+concerning Defect Prediction tasks within the RT phase.
+
+However, it is imperative to acknowledge that these studies
+have diverse objectives and methodological properties. The
+wide range of research goals and methodologies within
+this limited corpus prevents direct comparisons. Here,
+we present the objectives of these studies to afford a
+comprehensive understanding of their respective aims and
+contributions.
+
+Performance Enhancement for Low Defect Percentage
+Datasets (S9): This study proposes methods with good
+
+VOLUME 12, 2024
+
+performance on datasets characterized by a low defect
+percentage.
+
+Impact of Feature Extraction Methods (S13): Investiga-
+tions in this category assess the influence of feature extraction
+techniques, such as bag-of-words and word embedding,
+on ML method effectiveness.
+
+Transfer Learning for New Project Implementation (S17):
+Studies in this category explore transfer learning techniques
+for using trained ML models in new projects to predict
+defects.
+
+Continuous Defect Prediction Based on Code Change
+Features (S32): Research efforts in this context introduce ML
+methods specifically designed to continuously predict defects
+by leveraging code change features.
+
+4) BUILD VALIDATION (BV)
+Following the preceding CI phases, developers generally
+have confidence in the functionalities and performance
+of developed software units. At this stage, the software
+version is ready for merging into the main branch, rep-
+resenting the final product for building based on the
+developed units within this branch. The Build Validation
+phase focuses on ensuring the stability of integrated codes
+before releasing the software for system testing [47].
+Given the significant computational cost associated with
+building software products [3], ML-based solutions in this
+phase primarily target Build Prediction and reduce building
+efforts.
+
+Among the 12 studies concentrating on the BV task, eleven
+predicted the build outcome using data from the same project
+
+135427
+
+--- Page 10 ---
+IEEE Access
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 8. Comparison of the three SOTA methods in build outcome validation. Note: DNN is Deep Neural Network, LSTM is Long Short Term Memory.
+
+SID | Method Name Strategy Model Properties
+
+Results Advantages
+
+$21 | SmartBuildSkip Predicting pass builds Random Forest
+
+$38 DL-CIBuild Predicting build outcome DNN (LSTM)
+
+e Outperform SOTA (S24)
+
+e Save 30% on building time
+e Outperform SOTA (S6 and S24) ~ ————<C~s~—“‘i‘ Chronological ©
+e 47.5% improved F1 score of SOTA method
+
+e Improved F1-score of best ML methods by 10%
+
+e Lightweight
+
+e Chronological
+
+e Lightweight
+
+e Chronological
+
+e No feature engineering required
+e Works within and cross projects
+
+(within-project). In contrast, study S5 used building infor-
+mation from various projects to train a cross-project model,
+allowing build prediction for projects lacking sufficient
+data [48]. Given the substantial focus on build validation,
+we reviewed published studies in this area and identified
+three SOTA methods in terms of the top three accurate ML
+models, namely $21, S25, and $38, each employing distinct
+strategies.
+
+S21 introduced a method to predict passing builds
+and save time by skipping unnecessary building tests
+(SmartBuildSkip) using a Random Forest method. Their
+approach reduced the time spent on building tests by
+30%, outperforming the reviewed ML method in pre-
+dicting passing builds. It is worth noting that S21
+considered a build as likely to fail if it had failed
+in the previous execution, excluding failed builds from
+evaluations.
+
+In contrast, S25 focused on predicting failing builds,
+utilizing a decision-tree-based method (XGBoost) for
+their BuildFast approach. Results showed a_remark-
+able 47.5% improvement in the Fl-score for predict-
+ing failed builds compared to existing SOTA methods.
+An advantage of BuildFast over SmartBuildSkip is its
+consideration of the chronological order of input data
+during model training, enabling its use in real-world
+environments.
+
+The latest SOTA method in build validation, S38,
+employed Long Short-Term Memory (LSTM), a deep
+learning-based approach, known as DL-CIBuild. DL-CIBuild,
+a chronological method, outperformed existing SOTA
+ML-based methods in Fl-score by 10%. DL-CIBuild has
+advantages over SmartBuildSkip and BuildFast: it does not
+require feature engineering and can be applied to both
+intra-project and cross-project build validation tasks. Table 8
+offers a concise overview of these three SOTA methods in
+build validation in CI.
+
+5) SYSTEM TEST (ST)
+
+In the final step, System Test, the complete software
+system undergoes testing to ensure all aspects, including
+performance, functionality, and compatibility, are correct.
+ML-based solutions in this phase are limited, mainly
+focusing on Installed Software Discovery for compliance,
+security, and efficiency (S12) and generating test cases
+for Performance Test Optimization to detect defects in the
+system (S4).
+
+135428
+
+6) PROCESS MANAGEMENT (PM)
+
+This step involves communication among developers and the
+production of numerous documents, ML methods are applied
+for Activity Management. S10 classifies CI environment
+information for project management committee members,
+while S17 proposes an ML-based approach for automat-
+ically labeling reported issues, aiding software engineers
+in assigning the correct issues to developers. Notably, this
+phase primarily relies on natural language-based information,
+and the limited use of Large Language Models (LLM) is
+noteworthy.
+
+In industrial projects, the sequence of Integration and
+Regression tests may be altered or combined based on project
+requirements and priorities, deviating from the sequence in
+Figure 5. Selected studies for each CI phase and task are listed
+in Table 6.
+
+Summary:
+
+e Six phases and ten tasks are identified in CI pipelines:
+Unit Test, Integration Test, Regression Test, Build Vali-
+dation, System Test, and Process Management. Detailed
+descriptions of their sequence and input/output are pro-
+vided.
+
+e Out of the 52 selected studies, 31 focused on Regression
+Testing and 12 on Build Validation due to their high costs,
+emphasizing their critical roles in ensuring software quality.
+Other CI phases had nine studies collectively, highlighting
+the significance of RT and BV.
+
+e Key tasks include Test Optimization in Regression
+Testing and Build Prediction in Build Validation. SOTA
+methods for these tasks are RETECS, COLEMAN,
+DeepOrder, SmartBuildSkip, BuildFast, and DL-CIBuild,
+demonstrating advancements in CI.
+
+C. RQ2: DATA SETS AND DATA ENGINEERING METHODS
+Input data selection, data engineering, and model training are
+crucial factors influencing ML model performance [49]. The
+nature and availability of input data vary across CI tasks,
+emphasizing the importance of understanding data sources
+and engineering methods.
+
+To facilitate informed decisions, this section offers
+insights into data sources, types, and engineering techniques
+employed in selected studies. Analyzing this information
+aids researchers and practitioners in understanding diverse
+approaches in ML4CI and discovering potential research
+directions.
+
+VOLUME 12, 2024
+
+--- Page 11 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+1) DATA SOURCES
+
+In the reviewed literature, 67 diverse data sources were
+utilized across the 52 selected ML-based CI studies. These
+sources differ in characteristics like lines of code (LOC),
+number of builds, and project specificity. For instance, study
+S3 used Google Dagger (848 LOC), contrasting with S2
+employing a Samsung dataset with over 27 million LOC.
+Similarly, builds in different studies varied significantly,
+e.g., the Jazz project in S44 had 199 builds, while S5 used
+the TravisTorrent dataset with over 300,000 builds. These
+variations emphasize the need to comprehend data source
+characteristics in ML-based CI research.
+
+To highlight frequently used sources, 11 publicly available
+datasets were employed in more than one study, as indicated
+by the numbers in parentheses.
+
+To underscore the applicability of the data sources, we have
+presented 11 datasets that have been utilized in multiple
+studies and are reported as publicly available at the time of
+the studies’ publication. The number in parentheses indicates
+the frequency with which each dataset has been utilized in
+these studies.
+
+IOF/ROL (12), Paint-Control (11) from ABB Robotics
+company, Apache-Commons (9), GSDTSR (9), Google
+Guava (5), Rails (5), TravisTorrent CI projects (5),
+MyBatis (4), Google Closure (3), Google Auto (3),
+DSpace (3), and Google Dagger (2).
+
+Table 9 provides a summary of the properties of these
+datasets, with particular emphasis on datasets related to
+testing data in CI. Additionally, the data properties of Travis
+Torrent and Google Dagger are presented as N/A due to their
+unavailability at the time of writing this paper.
+
+To assist researchers in selecting suitable datasets based
+on their defined research problems, this section presents key
+statistics and summaries of selected datasets. For instance,
+ABB company, a prominent industrial robot supplier, pro-
+vides robot software and equipment, with datasets such
+as Paint Control (PC) and IOF/ROL containing historical
+information on test results and over 300 CI cycles. CI cycles
+encompass all development tasks, including coding, building,
+and testing, occurring continuously to ensure code integration
+and quality throughout the software development lifecycle
+before preparing a software product for deployment [50].
+PC includes 89 test cases, 352 CI cycles, 25,594 verdicts, and
+a 19.36% failure rate, while IOF/ROL consists of 1941 test
+cases, 320 CI cycles, 32,260 verdicts, and a 28.79% failure
+rate. The GSDTSR dataset, an open resource from Google,
+has 336 CI cycles, with a notably low failure rate of around
+0.25%. Considering these datasets alongside the previously
+discussed sources enables researchers to make informed
+choices based on their research objectives and requirements,
+facilitating evaluations in diverse dataset scenarios.
+
+Table 9 highlights notable characteristics of datasets. The
+IOF/ROL and PC datasets stand out for their higher failure
+rates, a rarity in CI, making them popular among researchers.
+The Apache datasets gain popularity for their good structure
+and quality [51]. Additionally, the GSDTSR, Google Guava,
+
+VOLUME 12, 2024
+
+Rails, MyBatis, and Google Closure datasets find frequent
+use due to their substantial test outcome volume, as indicated
+in Table 9.
+
+TravisTorrent and Apache datasets are extensively
+employed in CI research. TravisTorrent, spanning 1,359
+projects (402 Java, 898 Ruby, 59 in other languages), encom-
+passes 2,640,825 builds. The Apache dataset comprises
+diverse projects like Cassandra, Ivy, Lang, Drill, and Math,
+featuring Cl cycles ranging from 55 to 438. Researchers favor
+these datasets for their versatility, enabling evaluations across
+a broad spectrum of scenarios.
+
+Table 9 illustrates the correlation between frequently used
+data sources and identified CI tasks in selected studies.
+Apache datasets prove versatile and employed across various
+CI phases due to project diversity. Conversely, TravisTorrent
+is notably applied in Build Prediction, and Google Dagger in
+predicting branch coverage during the Integration Test phase.
+
+2) DATA TYPES
+
+This section categorizes and explains data types within CI
+pipelines. Nine categories, including Source Code, Code
+Meta-Data (MD), Test Case, Test MD, Commit MD, Build
+Logs, Project MD, Textual Data or Texts, and System Logs,
+are identified. Table 10 provides a detailed overview of
+these data types, offering valuable insights for research
+purposes. Integrating innovative data types could unlock
+further exploration opportunities.
+
+Here we aim to elucidate the correlation between data types
+and CI tasks, providing valuable insights into how different
+data types can enhance the efficiency of each task. This
+understanding informs the development and deployment of
+CI strategies, guiding the selection of data types for future
+research in automating CI tasks.
+
+Table 11 highlights the prevalent use of source code
+metadata over raw source code data in the selected studies.
+This tendency is likely attributed to the growing availability
+of code analysis tools like the CK tool,* which automates the
+computation of established metrics such as Chidamber and
+Kemerer (CK). These tools have significantly streamlined the
+extraction of source code metadata for researchers. Notably,
+$3, S9, and S15 explicitly mentioned utilizing these tools for
+extracting CK metrics.
+
+S15, S40, and S44 utilized Halstead metrics with available
+tools to delve into source code attributes, enriching the
+development of ML-based CI solutions. Extracting source
+code metadata from source code is cost-effective and straight-
+forward, involving metrics like comments, methods, lines of
+code, and parameters. These metrics are easily obtainable and
+do not demand extensive computational resources. Moreover,
+these data types are well-suited for ML models as they can be
+readily converted into numerical values.
+
+Table 11 reveals the prevalent use of source code metadata
+in studies related to Build Prediction, Test Optimization,
+and Defect Prediction in Regression Testing, as well as
+
+4https:// ‘github.com/mauricioaniche/ck
+
+135429
+
+--- Page 12 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 9. This table summarizes frequently used study data sources, their correlation with identified Cl tasks in each Cl phase, and study IDs. color
+intensity in the table shows numerical values, with lighter shades indicating lower and darker blues representing higher values. The bolded numbers
+represent the count of studies and their percentage in total. Acronyms: UT: Unit Test, /T: Integration Test, RT: Regression Test, BV: Build Validation, ST:
+System Test and PM: Process Management.
+
+2 ~~
+g 2 5 a g 3 & 2 8 +
+2 2 2 & s és és a g 2 6, #2 3
+_ = b74 a a=)
+es Oo & z Be EE #2 $3 SE 4% 3 $2 $2 $8
+ae + 3 ey = aay cy BO ae EA F fa ao <5
+Data Properties CI Datasets UT IT RT BV ST PM
+1941 320 32260 IOF/ROL = = = - - - - _
+89 352 25594 Paint Control - - - = = - - - -
+Te Ge S83, S15 S10
+457 434 332650 0.02% Apache Commons (2, 3.8%) - = = = — (4, 1.9%)
+5 336 0.25% GSDTSR - - - = = o - - -
+a S3, S15 $20, S28, S48
+568 1312 0.03% : Google Guava : (2, 3.8%) - (3, 5.8%) = — — _ _
+2010 0.62% Rails - - = - - - - - _
+NIA NWA. | TravisTorrent _ S5, S6, S21,
+N/A N/A N/A N/A TravisTorrent - - - - = = $29 (4, 7.7%) - - -
+nas an S20, $33, S48 $32
+303 988 0.15% MyBatis - - = (3, 5.8%) , 1.9%) - - - _
+pee S20, $33, S48
+360 0.07% : Google Closure : - - - (3, 5.8%) = = — — _ _
+$20, S33, S48
+46 638 14601 0.19% Google Auto - - - (3, 5.8%) = = - - - -
+ee! $20, $33, $48
+106 3813 204161 1.82% Dspace - - (G, 5.8%) - - - - _
+“NA ONAOUNJA~ONTA | Conple Dacoer $3, S15
+N/A NIA N/A N/A Google Dagger = (2, 3.8%) = = = = = = — _
+
+TABLE 10. Definition of the identified data types in the selected studies. Acronyms: MD: Meta Data.
+
+Data Type Description ML-based Example
+
+Source Code Actual code written by developers that forms the basis of a | Detecting text similarity or source-code coverage by tests to
+software application. Usually, it requires preprocessing to be | predict the outcome of a test through tokenizing it or making
+understandable for ML methods. the Abstract Syntax Trees (AST).
+
+Code MD This data type extracts more information than the Source Code | Predicting test outcomes by calculating the changes and com-
+data type by considering specific characteristics of the source | plexity of the code (e.g. number of changed LOC, or the depth
+code. changed module in the inheritance tree)
+
+Test Case This data type covers the textual information of test cases, | Prioritizing the execution of tests based on analyzing the test
+including names and test codes. codes.
+
+Test MD This data type is related to the result of test executions and is | Extracting metadata information such as the time and duration
+gathered by analyzing test logs. of the test, result, and code coverage of each test case, and
+
+selecting a portion of them for execution.
+
+Commit MD This data type refers to all development changes to the system | Developing a model by using the number of commits, commit
+under test (SUT) except the text of the submitted codes. time, the branch of code, and the committer’s experience as
+
+input data.
+
+Build Logs These logs present historical information about the outcome of | Training an ML model for validating future builds based on
+previous builds. analyzing the text of build configurations and their outcomes.
+
+Project MD This data type depicts a holistic view of the project and is | The size of the development team and the age of the project are
+usually used in combination with other data types for training | examples of this data type.
+
+ML models.
+
+Texts This data type includes all texts except source codes, logs, and | Documents, user stories, reported issues, and commit messages
+test codes and requires text processing techniques are some examples of this data source.
+
+System Logs System logs are files that show the behavior of the system | Discovering the installed software on cloud systems by analyz-
+in different situations and the impact of taking actions in the | ing the tree of files and paths
+system.
+
+Table 11 underscores the limited utilization of data
+types such as test case codes, build logs, project metadata,
+textual data, and system logs in automating CI tasks. This
+
+in Integration Testing within the CI pipeline. However,
+it is notably absent in the context of Unit Test Prediction,
+signifying a research gap in this area.
+
+135430 VOLUME 12, 2024
+
+--- Page 13 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches IEEE Access
+
+TABLE 11. Relation between data types and Cl tasks. color intensity in the table shows numerical values, with lighter shades indicating lower and darker
+blues representing higher values. The bolded numbers represent the count of studies and their percentage in total. Acronyms: MD: Meta Data, UT: Unit
+Test, IT: Integration Test, RT: Regression Test, BV: Build Validation, ST: System Test and PM: Process Management.
+
+CI Phases | CI Tasks Source Code Code MD Test Case Test MD Commit MD Build Logs ProjectMD _ Texts System Logs
+UT Unit Test $2 _ _ _ _ _ _ _ _
+Prediction (1, 1.9%)
+ne Branch Coverage | S15 83, S15
+IT Prediction (1, 1.9%) (2, 3.8%) ~ ~ ~ ~ ~ ~ ~
+| Integration Test | $18 $18 S18 S823 $23
+Prediction (1, 1.9%) (1, 1.9%) - (1, 1.9%) - - (1, 1.9%) -
+Test S8, S39, S47 $19, S36, S52 S36, S39 $28 S36 S30, S31 S45
+RT Optimization (3, 5.8%) (3, 5.8%) (2, 3.8%) (i, 1.9%) (1, 1.9%) (2, 3.8%) (1, 1.9%) ~
+| Defect = =—s—=~SY $13 S9, S17, S32 $13, $14, $32 So
+Prediction (1, 1.9%) (3, 5.8%) - (3, 5.8%) (1, 1.9%) - 7 7 7
+| Flaky Test | S40 S40
+Detection 7 7 (1, 1.9%) (1, 1.9%) 7 7 7 7 7
+S6, $21, $24,
+Build 55 S25, $38, $42, $1, 85, S1, S5, S6, S21, $24, S25, 521
+BY Prediction (A, 1.9%) 844, S51 - aaa SB tba) amy (ts 19%) - -
+(8, 15.4%) (4, 7,7%) 1 (8, 15.4%) (4, 7.7%)
+rs Installed Software | $12
+ST Discovery 7 7 7 7 7 7 7 7 (1, 1.9%)
+| Performance Test | S4
+Optimization - 7 7 (1, 1.9%) 7 7 7 7 7
+“7M” | Activity ~~ 7 J _ _ _ _ S10 _ _ $10, $49 _
+Management (1, 1.9%) (2, 3.8%)
+Total usage in studies 8, 15.4% 12, 23.1% 5, 9.6% 3, 5.8% 4, 7.7% 1, 1.9%
+
+underscores the potential benefits of exploring combinations
+of various data types for each CI task. For example,
+combining system logs with code metadata could enhance the
+accuracy of the Build Prediction task in CI. Furthermore, it is
+noteworthy that test metadata and commit metadata are pre-
+dominantly employed in the Build Prediction task, indicating
+areas for further research in ML-based CI approaches.
+
+3) DATA PREPARATION
+
+In this section of our literature we mainly focus on
+data-related techniques used to modify and prepare raw data
+for ML models. Data cleaning, a fundamental aspect, was
+not explicitly examined separately due to limited information
+in the studies. However, data cleaning can be considered a
+filtering technique within the data preparation process.
+
+Table 12 shows that the selected studies utilized ten distinct
+data preparation techniques. The choice of these techniques
+and the data’s characteristics depends on the overall strategy
+for addressing the research problem. The table summarizes
+the employed techniques and their subgroups. The next
+section provides a comprehensive description and examples
+for each data preparation group and subgroup.
+
+DP1) Conditioning: This technique adjusts the dataset
+according to its characteristics and the proposed solution.
+In the case of manual data division, as demonstrated in
+study S5, the TravisTorrent dataset was partitioned using
+strategies such as the Burak filter [48]and the Bellwether
+filter [48]. In another instance (S21), data was segregated
+based on previous build results (pass or fail), resulting in
+separate training of machine learning models for each data
+partition.
+
+Moreover, clustering methods like k-means can divide data
+based on feature values or data distribution, as in studies
+
+VOLUME 12, 2024
+
+S24 and S45. Objective data selection involves choosing
+specific data points or segments based on defined objectives
+or criteria of our solution, such as selecting lines before and
+after the changed codes (changed codes are the objective of
+our solution) for inclusion in the dataset.
+
+Utilizing conditioning for data preparation presents a clear
+advantage in reducing the computational overhead during ML
+model training, especially in CI environments with significant
+data volumes [42].
+
+DP2) Building: This methodology transforms data to
+enhance its structure for better compatibility with ML
+techniques, especially in diverse CI environments. It consists
+of two sub-groups.
+
+The first sub-group, data augmentation, is the most com-
+monly used method. Researchers employ it to modify data
+structures or simulate real-world conditions. For instance,
+in $13, input data is padded with zeros for consistency and
+easier processing. Techniques like creating graphs or trees
+based on regression test results (S29, S36, S46) or simulating
+cloud-based real environments (S12) fall into this sub-group.
+
+The second sub-group, data manipulation, involves meth-
+ods such as text processing (S23) and merging distinct parts
+of a dataset by identifying correlations, such as combining
+issue tracking and VCS (S10).
+
+DP3) Balancing: Many commonly used data sources
+display imbalances, which can substantially impact the
+performance and accuracy of classifiers [52]. Addressing this
+issue involves employing re-sampling techniques or training
+separate models for each class of input data. Re-sampling
+encompasses both oversampling, which involves increasing
+instances in the minority class (e.g., SMOTE), and under-
+sampling, as demonstrated in S30, which reduces the number
+of instances in the majority class. Additionally, combining
+
+135431
+
+--- Page 14 ---
+IEEE Access
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 12. Correlation between the most commonly used datasets and data preparation methods. color intensity in the table shows numerical values,
+with lighter shades indicating lower and darker blues representing higher values. The bolded numbers represent the count of studies and their
+percentage in total.
+
+Dataset N Conditioning Building Balancing Filtering
+alaset Names Manual Data Gu jerin Objective Data Data Data Resampling Oversampling  Undersamplin Data Selective Data
+Division id Selection Augmentation Manipulation “sampung png png Pruning Filtering
+$35 $35 S28, S37 S37 Sil, S14 $20
+1OF/ROL - - - (1, 1.9%) 7 (1, 1.9%) (2, 3.8%) (1, 1.9%) (2, 3.8%) (1, 1.9%)
+Paint Control _ _ _ $35 _ $35 $37 $37 S11, $14 S20
+(1, 1.9%) (1, 1.9%) (1, 1.9%) (1, 1.9%) (2, 3.8%) (1, 1.9%)
+Apache Commons _ - _ S15, $35 S10 $35 _ _ _ S20
+P (2, 3.8%) (1, 1.9%) (1, 1.9%) (1, 1.9%)
+S16 $35 $35 $37 S37 S14
+GSDTSR - 7 (1, 1.9%) (1, 1.9%) 7 (1, 1.9%) (1, 1.9%) (1, 1.9%) (1, 1.9%) _
+Google Guava - - - Sis - - Sas - - Seay
+(1, 1.9%) (1, 1.9%) (1, 1.9%)
+Rail $35 $35 S4g
+aus - 7 - (1, 1.9%) - (1, 1.9%) - - - (1, 1.9%)
+TravisTorrent S5, S21 - - $29 - - - - - S6
+(2, 3.8%) (1, 1.9%) (1, 1.9%)
+. $32 S20
+MyBatis - - - - - - - - (1,1.9%) (1, 1.9%)
+Google Closur S20
+oogle Closure = - = = = = = = = (1, 1.9%)
+S20
+Google Auto - - = - - - - ~ ~ (1, 1.9%)
+D $20
+space - 7 - - - - - - - (1, 1.9%)
+S15
+Google Dagger - = - (1, 1.9%) - - - - - -
+Other s42 S1, S24, S45 S2, $40 S23 _ S38, S44 S30 S24, $25
+(1, 1.9%) (3, 5.8%) (2, 3.8%) (1, 1.9%) (2, 3.8%) (1, 1.9%) (2, 3.8%)
+Num of studies 3, 5.8% 3, 5.8% 3, 5.8% 2, 3.8% 1, 1.9% 4, 7.7% 2, 3.8% 5, 9.6%
+
+both methods, as exemplified in SMOGN in S37 [53],
+presents another viable approach.
+
+DP4) Filtering: Data pruning, a form of data cleaning,
+is vital in CI, addressing high computational workloads in
+large-scale datasets and improving the performance of the
+ML models [54]. Seven studies used this method, e.g., S11
+removed unexecuted tests, S51 eliminated errored builds,
+and S9 removed incomplete test data. Issues like these arise
+from evolving software practices [55] and human errors [54].
+Filtering is crucial in build validation studies, tackling
+interrupted builds [46]. Selective data filtering can enhance
+the quality of the training model and reduce training costs by
+prioritizing data segments that closely resemble the practical
+environment where the trained ML model will be deployed.
+For example, in study S24, TravisTorrent was constrained to
+Java-based projects employing Ant, Maven, and Gradle CI
+build tools, while Ruby-based projects were excluded.
+
+Summary:
+
+e 12 datasets, nine data types, and ten processing techniques
+are identified in the reviewed studies.
+
+e Clustering datasets can reduce computation overhead and
+enhance ML model accuracy due to the high volume of CI
+data.
+
+e Addressing class imbalance is crucial to improve ML
+model accuracy in CI data.
+
+e Filtering, addressing exceptional cases like cancelled or
+errored processes, enhances ML model performance and
+reduces computational overhead.
+
+D. RQ3: EXTRACTED FEATURES
+This section delves into the feature types and feature engi-
+neering techniques employed in the reviewed studies. Given
+
+135432
+
+that ML models are data-driven, the choice of feature types
+and engineering methods directly impacts the performance
+of these models [49]. Through thematic analysis, we have
+categorized Features (FT) into four primary groups and nine
+sub-categories, presented as follows:
+
+Relational: Individual and Spatial, Statistical: Numerical,
+Components and Context, Lexical: Content and Syntactical,
+and Epochal: Temporal and Narrative.
+
+In the following, the details regarding these features
+are presented. A brief explanation and examples for these
+features and the relationship between feature types and CI
+tasks are presented in Table 13 and 14 respectively. Note
+that five studies lacked comprehensive feature descriptions.
+Additionally, feature combinations that were not employed
+in any of the selected studies have been excluded from
+Table 14. These omitted combinations encompass the use
+of Relational features, the utilization of both Relational and
+Statistical features, the combination of both Relational and
+Lexical features, as well as the usage of Statistical and Lexical
+features.
+
+FT1) Relational: This category encompasses features
+that depict relationships among elements, such as actions,
+individuals, and components, influencing the outcomes of CI
+tasks. It consists of two sub-categories:
+
+Individual: These features focus on individual-related
+factors, such as developers and test designers, including
+their experience in software development and file ownership
+percentages [37]. Although pivotal in predicting build
+outcomes (S43) and testing results of code commits (S23),
+only four studies employed these features.
+
+Spatial: Spatial features relate to code concepts like
+coverage, coupling, inheritance, and cohesion, extractable
+using tools like IntelliJ Idea [56], Rational Software Analyzer
+
+VOLUME 12, 2024
+
+--- Page 15 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+TABLE 13. Employed features in studies and description of them.
+
+Feature types Sub groups Description Example
+Relational Individual These features focus on the behaviour and experiences of individuals. (S1) Percentage of ownership of a de-
+elahona veloper on a file
+Spatial These features encompass the communication pathways and interdepen- | (S3) Source code coverage of a testing
+dencies among distinct components within the space of software system. | code
+Components These features encapsulate statistical data pertaining to various aspects | (S3) Depth of inheritance tree (DIT)
+Statistical of software components, offering insights into their quantitative charac-
+teristics.
+Context These features represent the statistical information within a code in- | (S44) Number of operands and opera-
+cluding the minimum, maximum, and average of operations or the | tors in the committed code
+complexity of components.
+Numerical These features are based on calculating straightforward metrics not | (S26) Number of commits on a file
+included in the Components and Context feature types, and they are
+independent of content.
+Lexical Content These features denote the information about the terms and tags in texts | (S8) Determining text similarities in
+extcal including source code, log files, and other text files and reports. Java codes via TF-IDF
+Syntactical These features only focus on information about the specific program- | (S15) Number of each Java reserved
+ming language reserved words. word in a source code
+Temporal These features represent the time-dependent attributes of any software | (S21) The time gap since the last build
+Epochal ; ; :
+components from last changes until the present time.
+Narrative These features represent the historical actions taken and their outcomes | (S36) The durations of the previous ex-
+leading up to a particular event within the software product. ecutions of a test case
+(RSA) [47], and Aniche [57] with low computational operation parameters), CSO (class size operations), CSOA
+
+overhead. Notably, three studies utilized the Chidamber and
+Kemerer (CK) indices [58]. This feature type found diverse
+applications, including predicting branch coverage (S3, S15),
+identifying code defects (S9), detecting flaky tests (S40),
+predicting build outcomes (S44), and optimizing test cases
+(S36, $39, S45, S46).
+
+FT2) Statistical:
+
+These features, are computed and analyzed for statistical
+data. In a broader context, they serve to show the complexity
+and scope of projects or committed changes. Table 14
+highlights the usage of these features in the Build Prediction
+task, primarily due to their lower computational overhead,
+especially in the case of the Numerical feature type. Notably,
+build prediction tasks due to its full coverage of all tests
+involve huge data from numerous CI cycles. So, making
+minimizing computational resources is a serious concern in
+this task.
+
+Components: Statistical insights into software product
+composition, such as the number of concrete and abstract
+classes, functions, and software package dependencies, are
+provided by Components features. They are useful in
+predicting branch coverage (S3, S15), defect prediction
+(S32), build outcomes (S42), flaky test detection (S40), and
+test optimization based on mutation testing (S29).
+
+Context: This category yields statistical properties offering
+information about the complexity of software and testing
+source code. It computes attributes from the source code,
+including Osmax and Osavg (maximum and average oper-
+ation size), WMC (weighted method complexity), NOAC
+(number of operations added), Ocmax and Ocavg (maxi-
+mum and average operation complexity), Opavg (average
+
+VOLUME 12, 2024
+
+(class size operations attributes), CSA (class size attributes),
+Query (number of queries), NAAC (number of attributes
+added), NOIC (number of operations inherited), NOOC
+(number of operations overridden). It also incorporates the
+well-known Halstead metrics designed to show program
+complexity by examining its operators and operands (N, E, V,
+D, B, n) [59]. These features are prevalently used in predicting
+build outcomes (S27, S42, S43, S44), test branch coverage
+(S15), and detecting flaky tests (S40).
+
+Numerical: Known for computational simplicity, Numer-
+ical features are utilized in 23 out of 52 studies for tasks
+like test optimization (S22, S26, S29, S30, S36, S39),
+build prediction (S1, S5, S6, S21, S24, $25, S42, S43,
+S44), test outcome prediction (S23), code defect prediction
+(S9, S17, S32), CI data management (S10), and flaky test
+detection (S40). These features encompass various attributes
+like counts of code line changes, files, sub-systems, classes,
+methods, active authors on the same file, commits, pull
+requests in VCS, and comments in source codes and VCS.
+
+FT3) Lexical: Software project source code and log
+files often contain valuable hidden information, extractable
+through lexical analysis, which involves two distinct
+approaches:
+
+Content: Content-based feature extraction methods are
+employed in 10 out of 52 studies. Their popularity stems
+from direct data extraction without computationally intensive
+processes. This feature is versatile as it is related to
+text analysis, making it applicable to all programming
+languages through various textual analysis techniques.
+These techniques include TF-IDF (Term Frequency—Inverse
+Document Frequency) (S8, S23, S49), lexical tokenization
+
+135433
+
+--- Page 16 ---
+IEEE Access
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 14. Correlation between Cl tasks and feature types. color intensity in the table shows numerical values, with lighter shades indicating lower and
+darker blues representing higher values. The bolded numbers represent the count of studies and their percentage in total. The @ symbol represents which
+feature types have been used, while the O symbol represents which feature types are not used. Acronyms: UT: Unit Test, /T: Integration Test, RT:
+Regression Test, BV: Build Validation, ST: System Test and PM: Process Management.
+
+Feature Types UT | IT | RT | BV ST | PM
+2 a = 2 2
+S e s 2 3 & 28 2
+« a Be 2 5 . 3 & Zs g 8
+Ele _| $8 os 2s 2 & 2s E ze os 5 5
+§|/3/s/8 33 a3 8s my Be a 23 Es = gz
+Z2/2/3/6) G8 28 PE ¢ 3 Bs = es 52 £2 | €3
+Oo 3 ss S 22 gs > 2o a a at EI ae ES a &
+2£/a/3/8) Sé ae iy & 8 =A Es #6 «£6 <3 z¢
+S5, S25, S42, S10 6
+O;@|;o/;90 - - - SH) (CL WM) - - $44 (4, 7.7%) - ~  @,19%) | 11.5%
+“ololelo|.» - $18 S47 $13 - . si2 7 s49 6
+P12 F912 | a19%) (1, 1.9%) (1, 1.9%) (1, 1.9%) (1, 1.9%) (1,1.9%) | 11.5%
+S4
+o/0|;0/@ - - - - - - (1, 1.9%) 7
+ara Kn Ta S45, S46 S17, $32 4
+e@;o o;e - - - (1, 3.8%) (1, 3.8%) - 7 - - - 1.1%
+7 Telntla $22, $52 $6, $21, $24, 6
+o;@ o;@ - - - (1, 3.8%) - - S27 (4, 7.7%) - - - 11.5%
+7 TAleta S8 1
+oe - - - (1, 1.9%) - - - - - - 1.9%
+a relelin $15 1
+@;e @)0 (1, 1.9%) - - - - - - - 1.9%
+“a relnla $36, $39 i) $40 4
+e;e o;e - - - (1, 3.8%) (1,1.9%) (1, 1.9%) - - - - 1.1%
+-2-Fe4e Ta $1, $43 2
+e@;o |e \e - - - - - (1, 3.8%) - - - 3.8%
+7 Tereia $26 1
+o;@e @e \e - - - (1, 1.9%) - - - - - - 19%
+ed ee en ee $3 $23 $30 3
+e;e e |e (1,1.9%) (1, 1.9%) (1, 1.9%) - - - - - - 5.8%
+
+(S2, S12, S26, S30), Bag-of-Words (S13, S47), and Word
+Embedding (S13).
+
+Syntactical: These features are used in two CI studies,
+specifically for estimating branch coverage in automated
+testing (S3, S15). Analysis in this category is based on a
+predefined list of words, often reserved keywords, making
+them suitable for extracting semantic information from data.
+
+FT4) Epochal: Epochal features, tied to temporal and
+narrative information, dominate with 35 out of 52 CI studies
+incorporating them. This prevalence is particularly notable
+in studies emphasizing test case optimization, underlining
+the significance of analyzing prior execution history for
+optimizing test case execution.
+
+Temporal: While this feature cannot be used solely
+for decision-making and model training, temporal features
+critically reveal hidden temporal patterns in data and usually
+must be used with other features. Encompassing work habits
+(time, day, and month of actions) (S21, S32), time intervals
+between the current and the previous event (S21, S43),
+and the duration of the last event (S37), these features
+concentrate on events immediately preceding an occurrence.
+This differs from the broader historical context considered
+by “Narrative” features. They have also contributed to
+research on order-dependent and non-order-dependent flaky
+tests (S40).
+
+Narrative: Narrative features, present in 32 out of 52 stud-
+ies, are extensively utilized due to their ability to encapsulate
+valuable insights from past experiences and lessons learned
+in ML-based CI enhancements [60]. For example, in test
+case prioritization, the likelihood of test cases failing in the
+future is higher if they have previously failed, justifying their
+
+135434
+
+elevated priority in subsequent tests [61]. Narrative features
+include attributes like changes in files or text, outcomes of
+prior test executions, the ratio of failed-to-pass tests, and
+test execution durations. Notably, features like the Failure
+Distance attribute (FD - the number of builds since the last
+failed build) are straightforward to calculate which is used in
+$21.
+
+Table 14 shows that relational features are often combined
+with other feature types, with only three studies employing
+all four feature types in their analysis. Additionally, lexical
+features find extensive application across various tasks.
+
+1) FEATURE ENGINEERING TECHNIQUES
+Feature engineering is a crucial step in ML model
+development [26]. Its significance lies in two key factors:
+Feature engineering techniques significantly impact the
+accuracy of trained ML models [62]. These techniques
+transform raw data into a format interpretable and meaningful
+for ML models [26]. In our analysis of the reviewed
+papers, we identified five groups of feature engineering
+(FE) techniques. However, it is worth noting that among the
+52 studies in this systematic literature review, 18 did not
+provide details on their feature engineering techniques.
+FE1) Imputation and Elimination: This technique
+addresses missing values in a dataset by replacing them
+with calculated or similar values, preventing data loss due
+to missing features [63]. In CI, it is particularly useful
+for handling exceptions. For example, S9 calculated the
+LOC difference when the “Number of Modified Lines”
+was unavailable. It can also derive values by considering
+interdependencies among data rows, such as finding the start
+
+VOLUME 12, 2024
+
+--- Page 17 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches IEEE Access
+
+TABLE 15. Relation between the most frequently used data sets and feature engineering techniques. Note: The MyBatis, Google Closure, Google Auto
+and Dspace datasets did not report any feature engineering techniques. So, we did not present them in this table. The boldednumbers represent the
+
+count of studies and their percentage in total.
+
+Imputation Feature Outliers Feature Feature
+Datasets and Enhancement Handlin Scalin Tagging and
+Elimination | and Labeling a 8 caine Encoding
+$11, S37
+IOF/ROL (2, 3.8%) - -
+. S11, $37
+Paint Control (2, 3.8%) - -
+Apache Commons SID) IE ay =
+(2, 3.8%) (1, 1.9%) (1, 1.9%)
+$37 $22, S37
+GSDTSR (1, 1.9%) - - (2, 3.8%) -
+S15 S3, S15
+Google Guava (1, 1.9%) - - (2, 3.8%) -
+. $22
+Rails = = = (, 1.9%) -
+TravisTorrent = Bem wa Sey -
+(1, 1.9%) (1, 1.9%) (1, 1.9%) (1, 1.9%)
+Google Dagger $15 - - 83, S15 -
+(1, 1.9%) (2, 3.8%)
+
+and end times of test cases based on the log of previous
+execution times. Moreover, to reduce features and lower ML
+model training costs, elimination methods like the chi-square
+method can be used to remove closely related features. For
+instance, authors retained one of two similar features: the
+number of modified lines or added lines per data entry [53].
+Given the large CI data volume, dimensional reduction
+techniques, as seen in $13, can further reduce computational
+overhead and input features in ML methods.
+
+FE2) Feature Enhancement and Labeling: In CI
+environments, the presence of diverse data types and
+their high volume poses a challenge for data analysis.
+To tackle this challenge, various strategies are employed to
+enhance data comprehensibility for training ML models and
+improving their performance. In S10, a new labeling scheme
+categorized software management profile activities into
+H high), M(edium), and L(ow). S46 categorized test cases
+as entirely or partially redundant based on coverage analysis,
+augmenting data with additional features. This methodology
+allows for enriching datasets with contextual information;
+for instance, $37 labeled commit dates to indicate holidays
+or regular days. Additionally, S16 introduced a new feature
+representing the percentage of detected failures relative to the
+total failures for each test case.
+
+FE3) Outliers Handling: In CI environments, unexpected
+data may arise due to errors or non-repeatable situations,
+often attributed to human errors or specified limitations.
+For instance, test case durations may be constrained, and
+exceeding this time limit results in exceptional values, known
+as outliers. Outliers can be detected by defining thresholds or
+cutoff parameters, as demonstrated in $13 and S18.
+
+FE4) Feature Scaling: Feature values exhibit diverse
+distributions and ranges, necessitating normalization through
+statistical methods. This technique rescales data to fit within
+a specific range (commonly [0, 1]) or standardizes values to
+the same magnitude using methods like log transformation,
+
+VOLUME 12, 2024
+
+which mitigates the impact of extremely high or low values.
+For instance, S3 applied log transformation in conjunction
+with z-score, although they did not specify which feature
+required this transformation. Feature scaling is widely
+employed, with 20 out of 34 studies explaining their feature
+engineering techniques using this method, primarily due to
+the diversity of feature values and the prevalence of numerical
+features in CI environments.
+
+FES) Feature Tagging and Encoding: CI datasets often
+involve nominal values, such as test results like “‘pass’’,
+“fail”, or “‘canceled”. To facilitate the training of ML
+models, input data must be made comprehensible, as these
+models rely on mathematical formulas [27]. One approach
+is to assign O and 1 values to class labels or represent
+feature values with binary strings or tags based on predefined
+rules [62], [64].
+
+While encoding applies to various data types, it is
+particularly common in text-based datasets, involving the
+assignment of tokens or tags to different text segments.
+Effective tokenization requires a thorough understanding of
+the data and the selection of appropriate tokens for each
+distinct group or category. For example, in S13, authors
+defined specific tokens (tags) for various groups in source
+code, such as variables, operands, data types, spaces, and
+more.
+
+In Table 15, we illustrate the relationship between feature
+engineering methods and the most commonly used datasets
+in the literature. It is noteworthy that certain datasets,
+in comparison with those presented in Table 9, are omitted
+here because the referenced studies did not report their feature
+engineering methods.
+
+Summary:
+
+e Narrative, Numerical, Content, and Temporal feature
+types are used more frequently in the selected studies in
+comparison with other feature types.
+
+135435
+
+--- Page 18 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+e Tools like IntelliJ Idea, RSA, and Aniche can extract
+features from code with low computational overhead.
+
+e New features can be defined through more complex
+computations and raw code analysis such as tagging or
+defining tree-based structures.
+
+e Feature engineering techniques like scaling, outlier han-
+dling, and elimination are still useful in CI environments.
+They cut computational load and boost ML model accuracy
+and performance.
+
+E. RQ4: MODEL TRAINING AND TUNING
+
+The performance and training time of ML methods, as well
+as their interactions with input data, are influenced by
+their inherent characteristics and predefined parameters [65].
+In this section, our emphasis is on improving ML model
+training in the context of CI and refining algorithms through
+hyperparameter tuning.
+
+1) TYPES OF LEARNING ALGORITHMS
+
+Various ML algorithms, including supervised, unsupervised,
+semi-supervised, and reinforcement learning, play vital
+roles in ML-based approaches. Brief introductions to these
+methods are presented in the following.
+
+a: SUPERVISED LEARNING
+
+This approach involves training a model on labelled data [17],
+requiring human effort or pre-existing data labelling before
+model training [9]. Supervised learning comprises two
+primary classes: classification, where the model categorizes
+outputs into fixed or discrete classes, and regression, where
+the model predicts continuous values [66].
+
+b: UNSUPERVISED LEARNING
+
+Unsupervised learning algorithms, unlike supervised learn-
+ing, do not require data labeling before training. These mod-
+els uncover data relationships and cluster data points [17].
+Unsupervised clustering algorithms are particularly suited
+for large datasets where manual data labeling efforts are
+impractical [17]. Semi-supervised learning: Semi-supervised
+learning algorithms leverage labeled data to classify unla-
+beled data by identifying underlying data relationships [67],
+making them more practical when dealing with imprecise
+or noisy datasets containing both labeled and unlabeled
+data [68]. Lastly, Reinforcement Learning (RL) algorithms
+learn through trial and error, receiving rewards or penalties
+at each step until they achieve the desired output or
+accuracy [66]. RL algorithms benefit from continuous model
+updates, making them suitable for dynamically changing CI
+environments and data.
+
+Among the primary studies, supervised learning is the most
+commonly employed approach, with 44 out of 52 studies
+utilizing it. Unsupervised learning is the second most used,
+with five out of 52 studies employing this approach, and one
+study using both supervised and unsupervised ML methods.
+Additionally, four studies applied semi-supervised learning
+
+135436
+
+algorithms, while 12 studies employed RL algorithms. Our
+observation also indicates a significant increase in the usage
+of RL algorithms in “Test Optimization” tasks since 2020.
+Notably, two out of the three state-of-the-art methods in this
+task (COLEMAN and RETECS, see Table 7) are RL-based
+methods, underscoring the growing applicability of RL-based
+algorithms in the realm of test optimization.
+
+Our analysis also reveals that classification algorithms are
+the most widely employed methods in the CI context, with
+32 out of 52 studies utilizing them. This preference can be
+attributed to the characteristics of testing, where ML-based
+binary classifiers excel in predicting test outcomes and build
+results without the need for explicit execution. Additionally,
+one study (S49) in the CI environment employed multi-class
+classification methods to categorize reported issues into
+five classes, aiding developers in identifying and addressing
+bug-related issues based on the most frequent labels in the
+training dataset.
+
+Table 16 demonstrates that Decision Tree (DT) algo-
+rithms are the prevailing classification method in the CI
+environment, with 25 out of 52 studies employing them.
+The popularity of DT algorithms can be attributed to several
+factors, two of which are derived from the selected studies,
+while the third is drawn from the literature.
+
+First, CI environments continuously generate vast amounts
+of data, and ML models require frequent updates [69],
+[70]. Training and updating DT algorithms demand low
+computational resources, making them a feasible choice in
+CI settings.
+
+Second, DT algorithms have high performance in
+classifying unseen data [47].
+
+Third, DT algorithms are interpretable and _ easily
+comprehensible for human users [71].
+
+Table 16 shows that, except for one study (S12), RL algo-
+rithms have primarily been used in regression testing (RT)
+tasks within CI environments. In RT, a predefined set of test
+cases is established, and new test cases are incrementally
+added as new features are developed for the final software
+product. The objective of RT is to identify test cases with
+failure outcomes and prioritize their execution before those
+with passing outcomes. RL algorithms are well-suited for
+RT because this CI phase can be formulated as a sequential
+decision-making problem, a key characteristic of RL-based
+solutions [44]. Moreover, RL algorithms adapt to new data
+more effectively with frequent updates compared to other
+supervised and unsupervised ML algorithms [62].
+
+However, researchers and practitioners should consider
+the advantages and disadvantages of RL-based models.
+For instance, the ROCKET solution [72] faces scalability
+issues in long runtime, while the RETECS method [73],
+an RL-based solution, requires a substantial amount of time
+for training.
+
+Alongside the widespread adoption of DT and RL
+algorithms in regression testing, Table 16 highlights the
+utilization of Neural Network (NN) algorithms in 14 studies.
+Remarkably, NN algorithms have been applied in 7 out
+
+VOLUME 12, 2024
+
+--- Page 19 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access:
+
+TABLE 16. Mapping ML Algorithms to CI Tasks. The table color intensity represents study counts, with lighter shades indicating fewer studies and darker
+blues representing higher counts. The bolded numbers represent the count of studies and their percentage in total. Acronyms: NN: Neural Network, SVM:
+Support Vector Machine, DT: Decision Tree, RL: Reinforcement Learning, KM: K-Means, KNN: K-Nearest Neighbors, LR: Linear Regression, NB: Naive
+Bayes, TL: Transfer learning, UT: Unit Test, /T: Integration Test, RT: Regression Test, BV: Build Validation, ST: System Test and PM: Process Management.
+
+& ~ s 5 2 3
+= 3 q 2 E 5 & .
+o = ‘SS = o & os 2 o
+g 5 5s Be A 3 . ES 3S gs s | 4
+— ag 3 8 a2 S) 3 ee a a6 55 oe =%
+% 2% aS 23 z & Zs z $3 ge e& gs
+= Se ae cies & a EA Fs £6 £6 a2 es
+T IT RT BV ST PM
+NN SD 53, S15 S18 S13, 532 : 538 Sa
+(1,1.9%)  (2,38%) (1, 1.9%) (2, 3.8%) (1, 1.9%) (1, 1.9%)
+Huber - S3 - - - - - - - - i
+(1, 1.9%) 19%
+svM : 53, S15 : 58, $26, S36 $32 : - - s49 7
+(2, 3.8%) (3, 5.8%) (1, 1.9%) (1, 1.9%) | 13.5%
+pr : SIS S18, $23 59, $13,832 S40 7 : $49
+(1,1.9%) (2, 3.8%) (3,5.7%) (1, 1.9%) 4, 1.9%)
+$12
+RL - - - - - (1, 1.9%) - -
+S45 S10 2
+KM - - - (1, 1.9%) - - - - - (1,1.9%) | 3.8%
+$16, $30 S5 3
+KNN - - - (2, 3.8%) - - (1, 1.9%) - - 5.8%
+LR : 7 : $16, S26, $30 532 S1, 85 7 : : 6
+(3, 5.7%) (1, 1.9%) (2, 3.8%) 11.5%
+NB : - : S16 $32 $5 : 549 4
+(1, 1.9%) (1, 1.9%) (1, 1.9%) (1,1.9%) | 7.7%
+TL : - : $52 S17 - - : / 2
+1, 1.9%) (1, 1.9%) 17%
+
+of 10 CI tasks, underscoring their flexibility in addressing
+various challenges within CI. The appeal of NN algorithms,
+despite their need for significant computational resources
+during training, lies in their capacity to automatically extract
+features from datasets and their high predictive accuracy [70].
+
+2) HYPER-PARAMETER TUNING
+
+In general, ML models comprise a basic formula that
+requires configuration by identifying the optimal values for
+their hyper-parameters [65]. Selected studies present varying
+perspectives on hyperparameter tuning. Some emphasize
+the importance of hyperparameter tuning in achieving the
+optimal performance of trained models [43], considering
+skipping this process as a potential threat that can affect
+model accuracy [6], [45]. However, other studies, like [74],
+found that tuning hyperparameters did not significantly
+impact model accuracy. Additionally, Al-Sabbagh et al. [41]
+reported that automatic hyperparameter tuning tools can
+be time-consuming, prompting them to manually tune
+hyperparameters to save time.
+
+It is worth noting that hyperparameter tuning can affect
+model training speed. For instance, adjusting the ‘training
+rate’ hyperparameter can increase model instability while
+reducing training time or decrease training speed while
+enhancing overall model performance stability [27]. Hence,
+our investigation delves into how the selected studies in
+the application of ML algorithms within CI environments
+performed hyperparameter tuning.
+
+VOLUME 12, 2024
+
+Based on the data extracted from the selected studies,
+we categorized the hyper-parameter tuning strategies (HT)
+into five groups.
+
+HT1) The first group used searching methods to find the
+best hyperparameters. These studies employed methods such
+as Grid Search (GS), Bayesian Search (BS), and Genetic
+Algorithm (GA).
+
+In GS, researchers fix the domain of hyperparame-
+ters, and the algorithm finds the best combination from
+these fixed values [75]. In BS, the next hyperparameter
+values are determined based on the evaluation results
+of the previous values, avoiding unnecessary evalua-
+tions [76]. In GA, hyperparameters are adjusted iteratively
+by evaluating the model’s performance and making slight
+changes [77].
+
+In S38, a unique Genetic Algorithms-based hyperpa-
+rameter tuning method is utilized. Random values were
+assigned to each hyperparameter, and a single-point crossover
+operator generated two new offspring in the Crossover
+step. The best solutions were retained using the elitism
+method and fitness function calculation. In the Mutation
+step, hyperparameter values were slightly modified, and the
+Crossover step was repeated. This process continued until it
+reached the predetermined stopping criteria. Table 17 details
+the hyperparameter tuning methods used for ML models,
+acknowledging that one tuning method might be applied to
+multiple ML models in studies utilizing more than one ML
+method.
+
+135437
+
+--- Page 20 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 17. Summary of employed hyper-parameter strategies and mapping to the ML methods. color intensity corresponds to study counts, with lighter
+shades indicating lower and darker blues representing higher counts. The bolded numbers represent the count of studies and their percentage in total.
+Acronyms: NN: Neural Network, SVM: Support Vector Machine, DT: Decision Tree, RL: Reinforcement Learning, KM: K-Means, KNN: K-Nearest Neighbors,
+LR: Linear Regression, NB: Naive Bayes and TL: Transfer learning, GS: Grid Search, GA: Genetic Algorithm and BS: Bayesian Search.
+
+Alg. Methods Default Literature Test-and-Trial Formula Did not report
+SIC) SEEMS), 526 s7 Si 532
+NN 539(BS
+a 58%) (1, 1.9%) (1, 1.9%) (1, 1.9%) (1, 1.9%)
+Huber - - - - -
+svM 515(GS) 526 7 : 58, $32, S36
+(1, 1.9%) (1, 1.9%) (3, 5.7%)
+515(GS), $29(GS),
+$24, $44
+DT 530(BS) 0.38%)
+(3, 5.7%) pee
+RL . S19, $35 : $12, $31, $33
+(2, 3.8%) (2, 3.8%) (3, 5.8%)
+S10 S45
+KM - (1, 1.9%) - - - (1, 1.9%)
+530(BS) S16 $5
+KNN (1, 1.9%) - - (1, 1.9%) - (1, 1.9%)
+LR 530(BS) 526 7 S16 : S1, $5, $32
+(1, 1.9%) (1, 1.9%) (1, 1.9%) (3, 5.8%)
+NB - 7 7 549 : $5, $32
+(1, 1.9%) (2, 3.8%)
+S17, $52
+TL - (2, 3.8%) - - - -
+
+In Table 17, the hyperparameter tuning methods used for
+ML models are detailed. Considering that several studies
+employed more than one ML method, a single tuning method
+might be applied to multiple ML models.
+
+HT2) Among the 52 reviewed studies, 10 papers opted
+for the Default hyperparameter values, determined by ML
+training libraries like scikit-learn. This approach allows
+efficient training without investing time in hyperparameter
+tuning. Default hyperparameters are commonly established
+through expert knowledge, serving as a dependable initial
+configuration and aiding in the prevention of overfitting
+issues [78].
+
+HT3) Four studies reduced ML model training time by
+utilizing hyperparameters tuned from Literature. Given the
+frequent retraining needs of ML models in CI environments,
+both HT2 and HT3 methods contribute to significant time
+savings.
+
+HT4) The majority of studies (11 out of 52) manually
+explored hyperparameter values for ML models, determining
+optimal settings through the Test and Trial method. Similar to
+Random Search (RS), this method allows parallel and inde-
+pendent evaluation of candidate hyperparameters, facilitating
+quicker identification of suitable solutions in the agile CI
+environment, even before the arrival of new data [79].
+
+HTS5) The fifth strategy involves defining a Formula
+for hyperparameter tuning, observed in three studies: S44
+calculated the Hoeffding bound for navigating Hoeffding
+decision tree nodes based on observations and confidence
+parameters; S11 determined memory units for LSTM, Sig-
+moid, and Tanh using a specified formula; and S24 adjusted
+the K value for clustering build logs with the K-Means
+algorithm as ./n/2 during data preparation, where n is the
+number of build logs, without providing evidence for this
+assumption.
+
+135438
+
+Notably, 14 studies did not report how they adjusted
+hyperparameters in their studies.
+
+While hyperparameter tuning enhances model accuracy,
+it may lead to overfitting [80]. Overfitting occurs when a
+model learns excessively from the training data, such as by
+increasing the number of layers in neural networks. This
+includes capturing noise or random patterns, which hinders
+its performance with new data and reduces its generaliz-
+ability [81]. To address this issue, researchers commonly
+employ K-fold cross-validation [46]. This technique involves
+iterative training and evaluation on different data subsets,
+allowing hyperparameter adjustment for improved model
+performance. Notably, the selected studies do not address the
+impact of hyperparameter tuning techniques on ML model
+performance in CI tasks.
+
+Summary:
+
+e Decision tree algorithms are favored in agile CI due to
+high accuracy and low computational overhead.
+
+e Reinforcement learning suits agile settings for sequential
+decision-making challenges.
+
+e Neural network algorithms, with high accuracy, find
+broad application across five CI tasks.
+
+e Hyperparameter tuning, despite increasing training time,
+enhances ML model accuracy.
+
+e Five strategies, including search methods, default set-
+tings, literature-tuned parameters, manual tuning, and
+formulas, are identified for hyperparameter tuning.
+
+e 14 studies in the literature did not report their hyperpa-
+rameter tuning methods.
+
+F. RQ5: EVALUATION METHODS
+In practical ML applications, performance evaluation is cru-
+cial. In this section, we summarize the validation techniques
+
+VOLUME 12, 2024
+
+--- Page 21 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+TABLE 18. Relationships between seven evaluation methods and CI phases are illustrated in the table. The color intensity in this table corresponds to the
+number of studies, with lighter shades indicating lower counts and darker blues representing higher counts. The bolded numbers represent the count of
+
+studies and their percentage in total.
+
+Evaluation Selection Total Unit Integration Regression Build System Process
+technique method papers Test Test Test Validation Test Management
+5 S26, S30, S32,
+K-Fold Sorted 9.6% - - $40 (4, 7.7%) S38 (1, 1.9%) - -
+| Random a 82 83, S15, S13, S32, S36,S46, S21, S27, S43, S44, S12 S49
+(1,1.9%) $23 (3,5.8%) S47 (5, 9.6%) S51 (5, 9.6%) (1, 1.9%) (1, 1.9%)
+Sorted 4 _ _ S8, S16, S29 S25 _ _
+Percentage 7.7% (3, 5.8%) (1, 1.9%)
+l Random ~~ 4 _ S18 S39 S24, S42 _ _
+7.71% (1, 1.9%) (1, 1.9%) (2, 3.8%)
+3 S11, S41 S6
+Constant Number Sorted 5.8% - - (2, 3.8%) (1, 1.9%) - -
+Time Sorted 4 _ _ S17, 837, S52 S1 _ _
+7.7% (3, 5.8%) (1, 1.9%)
+: 1 S9
+Version Sorted 19% - - (1, 1.9%) - - -
+Gradually Evaluation | Incremental - - - ae
+(1, 1.9%)
+. a 2 S10 S45
+Baseline Train=Test 3.8% - - (1, 1.9%) - (1, 1.9%)
+
+and performance metrics used in the selected studies.
+For assessing supervised ML methods, predictions were
+compared with actual labels from untrained data, revealing
+seven distinct evaluation methods (EM) in the literature as
+presented in Table 18.
+
+EM1) K-Fold: Generally, data is divided into K equal
+parts, with ML models trained on K-1 segments and evaluated
+on the unseen segment.
+
+EM2) Percentage: Data is split into training and testing
+sets based on a specified percentage (e.g., 80% training and
+20% testing).
+
+EMS3) Constant number: N samples are designated as the
+test set, while the model is trained on the remaining samples.
+EMA) Time: Dataset division is based on specific dates or
+time spans, mirroring real-world CI data dynamics.
+
+EMS) Version: Utilized in version-based releases, where
+old software versions serve as the training data and the earliest
+versions as the test data.
+
+EM6) Gradual Evaluation: Common in RL research,
+it assesses model performance incrementally through a
+reward-based approach, reflecting real-world CI conditions.
+EM7) Baseline: Unsupervised ML models use the same
+dataset for training and testing, with evaluation based on
+comparing model outcomes to the expected solution.
+
+Notably, besides gradual evaluation for RL-based methods,
+S4 employed an online supervised learning approach and
+assessed model performance by iterative training and evaluat-
+ing positive predictive values (PPV) as the main effectiveness
+metric for a test suite.
+
+Table 18 classifies K-Fold and Percentage methods into
+Sorted and Random types. In Sorted types, models train
+on older data and evaluate earlier unseen segments, priori-
+tizing reliability in real-world CI scenarios. Random types,
+randomly segment data, enhancing solution generalizability
+
+VOLUME 12, 2024
+
+but may be less robust for real-world problem-solving
+[82], [83].
+
+According to Table 18, K-Fold methods are widely
+employed for evaluating ML techniques. This prevalence may
+be attributed to the availability of numerous packages capable
+of calculating evaluation metrics with minimal intervention.
+However, the reliance on random selection methods for
+training and testing data, as observed in many studies,
+can compromise the reliability of the presented methods
+in real-world scenarios. It is worth mentioning that in CI
+environments, ML models should always be applied to newly
+produced, unseen data.
+
+In contrast to random selection in K-Fold methods,
+as shown in Table 18, a majority (30 out of 36) of the studies
+utilize sorted selection methods to align their approaches with
+real-world Continuous Integration (CI) environments.
+
+Additionally, Gradual Evaluation emerges as another
+commonly utilized evaluation method, particularly notable
+due to the extensive use of Reinforcement Learning methods
+in CI’s Regression Testing step.
+
+Our analysis identified six types of K-Fold cross-validation
+methods (Figure 6), each denoted by a number. K-Fold
+validation typically divides the dataset into three groups:
+Training data for model training, Testing data for model
+evaluation, and a Holdout subset unused for training or
+evaluation (in some techniques, Testing and Holdout sets are
+the same).
+
+Figure 6 presents six K-Fold cross-validation types, each
+addressing specific challenges in CI environments:
+
+Classical K-Fold uses the same testing and holdout sets,
+risking overfitting in sequential CI data [84].
+
+The second type of K-Fold is ideal for environments with
+extensive data, addressing the need for training models on
+large volumes of data in CI settings [85]. Here, testing data
+
+135439
+
+--- Page 22 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+Training Testing | Holdout
+
+WL
+
+FIGURE 6. Six types of employed K-Fold evaluation techniques in the selected studies. Note: In this picture red arrows present the next evaluation round,
+blue arrows show the new data arrangement, and the X mark shows the neglected data parts in the new data arrangement.
+
+is consistently more recent than the training data. In this
+approach, after dividing the data into K folds, we have two
+options: we can select one fold as the training set and the next
+fold as the testing set (first row), or we can divide one fold into
+both training and testing datasets (second row).
+
+The third K-Fold type, similar to the classical type, uses the
+most recent data as testing while altering the holdout data.
+This method lowers the risk of overfitting compared to the
+first K-Fold type.
+
+The fourth type of K-Fold Cross-Validation, known as
+Nested Cross-Validation (Nested CV), utilizes two K-Fold
+procedures to conduct hyperparameter tuning and increase
+the number of iterations. However, Nested CV incorporates
+futuristic data during training [84]. This method resembles
+the third type of K-Fold, with the key difference being that the
+testing dataset varies in each iteration. Additionally, Nested
+CV allows for the selection of a new K value for the training
+dataset. Specifically, the process involves initially reserving
+one random fold as the testing dataset, followed by model
+training using a new K-Fold method on the remaining dataset.
+
+The fifth K-Fold type is the modified version of the third
+type, uses the most recent data for testing, and varies the
+number of holdout folds to determine the data required for
+acceptable model accuracy [43].
+
+The last K-Fold type employs the last consecutive data
+fold for testing while adjusting the number of holdout folds,
+allowing the examination of model stability over time [43].
+
+The chronological order is vital in CI data, rendering many
+K-Fold techniques employed in the selected studies inade-
+quate for CI environments due to their lack of consideration
+for the latest data in evaluations [36], [86].
+
+1) PERFORMANCE MEASURES
+
+Choosing appropriate performance measures allows us to
+identify weaknesses in a solution and compare our results
+with others’ methods detached from the research settings.
+
+In the 52 selected studies, recall, precision, and Fl-score
+are the most frequently used performance metrics, appearing
+in 30, 24, and 21 studies, respectively. Table 19 provides a
+summary of performance measurements, including formulas
+
+135440
+
+and brief descriptions. Key variables encompass n (number
+of test cases), m (number of faults), p (ratio of detected faults
+to total faults), TF; (position of the first test exposing fault 7),
+y; and y; (actual and predicted values), o (Pearson product-
+moment correlation coefficient), and o, (standard deviation
+of variable x).
+
+In the reviewed studies, frequently used performance
+measurements include Average Percentage of Fault Detection
+(APFD) in 16 studies, Normalized APFD (NAPFD) in
+10 studies, Accuracy in 9 studies, and AUC (Area under
+the ROC Curve) in 9 studies. AUC quantifies performance
+by plotting the True Positive Rate (TPR or Recall) against
+the False Positive Rate (FPR = FPL) in a ROC curve,
+where T, F, P, and N stand for True, Negative, Positive, and
+Negative in the confusion matrix.
+
+It is crucial to note that while APFD is a valuable
+performance metric, researchers are encouraged to prefer
+Normalized APFD (NAPFD) for enhanced consistency [87].
+APFD measures the area under the curve with the y-axis
+indicating the percentage of faults found and the x-axis
+showing the percentage of test cases. However, reporting
+the average APFD value can be misleading, as it equals |
+when no failures occur in a test cycle and may yield high
+values in imbalanced datasets, a common characteristic in CI
+datasets [62].
+
+Table 20 indicates that classification ML methods often
+used Recall, Precision, and Fl-Score, while RL methods
+predominantly utilized APFD and NAPFD. The strong
+association between RL algorithms and APFD metrics is due
+to RL’s compatibility with Test Case Prioritization (TCP) in
+CI, leveraging action-reward policies. APFD and NAPFD
+quantify the weighted mean of fault detection percentages
+over the test suite’s lifecycle, making them suitable for
+evaluating test case quality. Notably, studies using APFD
+or NAPFD mainly focused on TCP, except for $29, which
+aimed to enhance mutant test precision within their MuDelta
+approach.
+
+Several studies reported additional performance metrics,
+including MAE, RMSE, pairwise t-tests, PP, NRPA, MCC,
+TTF, and G-Measure. Nine studies used simple rate values
+
+VOLUME 12, 2024
+
+--- Page 23 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access:
+
+TABLE 19. Performance measurements description and formulas.
+
+Measure Description Formula
+Precision The percentage of the detected positive instances that were correct TPP
+Recall The proportion of positive instances that were correctly identified TRON
+Fl-score The harmonic mean of recall and precision Bas Precision» Recall
+Accuracy Percentage of correctly classified instances TPTPPRINTIN
+: : : ” TF;
+APFD Ratio between detected and detectable instances in classes 1- Di Th + x
+NAPFD Normalized APFD p- ATi yg
+ny
+MAE Average of errors between predicted and actual value DiGi“)
+RMSE The square root of the average of squared differences between prediction and actual 4 Si 0% - i)?
+observation
+PP The ratio of the detected positive instances and all instances TPEFPLINTEN
+MCC Correlation coefficient between the observed and predicted binary classifications TP x TN —FP XEN
+a/ (TP-+FP)(TP-+FN)(TN-+FP) (TN +FN)
+G-Measure The Harmonic mean of TPR (recall) and true negative rate (TNR) 2x TPR TNR
+NRPA Measures how close a predicted ranking of items (s¢) is to the optimal ranking (s,) ee ‘on
+oO
+AUC Two-dimensional area under Receiver Operating Characteristic (ROC).
+CCOFF Measures the closeness of the predicted values and the testing set Pry = Conley)
+xy
+T-test Determining mean difference between two sets
+
+TABLE 20. Ratio of ML types to performance metrics (left) and Cl phases (right). Numbers under ‘ML Types’ indicate study counts. Study IDs are omitted to
+prevent table dimension expansion. color intensity corresponds to percentages, with lighter shades indicating lower and darker blues representing higher
+percentages. The bolded numbers represent the count of studies and their percentage in each ML type. The percentage in the ML types column is in total.
+
+NAPED Accuracy AUC APEFD  Fl-Score Precision Recall ML types ym Integration Regression ven System Mannecarent
+1 6 9 5 Classification 1 3 11 2 1
+3.0% 18.2% 27.3% 15.2% (33, 63.5%) 3.0% 9.1% 33.3% 6.1% 3.0%
+1 2 1 1 Regression 2 1
+16.7% ~ 33.3% ~ 16.7% 16.7% (6, 11.5%) ~ 33.3% 16.7%
+4 5 3 Reinforcement
+~ 7 41.7% ~ ~ 25.0% | Learning (12, 23.1%) ~ ~
+Clustering
+(2, 3.8%) 7 7
+
+like misclassification rates and failure detection rates. Com-
+bining these simple rate values with more comprehensive
+measures like F-score and Accuracy is recommended for
+a more thorough assessment of results. This strategy aids
+in preventing resource misallocation, as relying solely on
+the evaluation of results based on True Positive (failing
+tests) values could lead to the execution of numerous small
+failing test cases, thereby increasing resource consumption,
+particularly by resource-intensive passing test cases.
+
+2) CONNECTION BETWEEN Cl TASKS AND EVALUATION
+METRICS
+The selection of evaluation metrics to assess tasks’ perfor-
+mance, depends on the objectives of the tasks. Table 21
+illustrates the correlation between CI tasks and the metrics
+applied in the selected studies. Recall, Precision, and
+Fl-Score emerge as the most frequently employed metrics
+across various tasks. Notably, accuracy is often avoided in CI
+environments due to data imbalances, which can introduce
+bias into the results [88].
+
+Furthermore, APFD and NAPFD metrics find primary
+application in Test Optimization solutions, where ML
+
+VOLUME 12, 2024
+
+methods aim to optimize the execution order of test cases.
+These metrics are specifically designed for the evaluation of
+test case prioritization and selection techniques [89].
+
+AUC measurements play a crucial role in various CI
+tasks, offering robust performance assessment in imbalanced
+datasets. Their application is vital for addressing data imbal-
+ances, ensuring fairness, and enhancing the effectiveness of
+ML-based methodologies in such datasets [90].
+
+Additionally, other metrics are sporadically used across
+the literature. MAE, for instance, is consistently employed
+in studies related to the Branch Coverage Prediction task.
+This metric, measuring the average error between predicted
+and actual values, provides a more intuitive understanding
+compared to other error measures like MSE or RMSE, as it
+utilizes absolute values instead of squared values [91].
+
+While evaluating ML methods’ performance, authors often
+neglected reporting associated time and resource costs and
+the reduced costs in real-world projects. However, S41 stood
+out by emphasizing time-related metrics and introducing
+Normalized Time Reduction (NTR) and Prioritization Time
+(PT). NTR measures time saved by using ML models to
+detect the first failure instead of executing all tests, while
+
+135441
+
+--- Page 24 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 21. Heat map displays the percentage distribution of evaluation metrics across Cl tasks. Study IDs are omitted to prevent table dimension
+expansion. color intensity corresponds to percentages, with lighter shades indicating lower and darker blues representing higher percentages. The bolded
+
+numbers represent the count of studies and their percentage in each Cl task.
+
+E 2 * g 8 a. U8
+= 2 | 3 3 a m z
+a = a 8 3 7 = Be 5
+_ - Ba Cy = ay st o
+o oO Ze 4 Pa i < Zz <
+Unit Test
+ur Prediction | ~ ~
+~~ | Branch Coverage | 2 _ _ _
+IT Prediction
+| Integration Test | 2 ~ _ _ _
+Prediction
+“ST Test 7 ~ 26 10 6
+Optimization 38.5% 23.1%
+RT | Defect ~~ ~~ a - -
+Prediction 25%
+| Flaky Test) _ _ _
+Detection
+BV | Build 7 7 12 _ 1
+
+8.3%
+
+7 Installed Software |~
+
+ST Discovery
+
+| Performance Test |
+Optimization
+
+| Activity
+
+Management
+
+AUC
+MCC
+TTF
+MAE
+RMSE
+NRPA
+T-test
+
+PP
+G-Measure|
+Time Cost
+Simple
+
+PT denotes the time required for ML models to prioritize test
+cases.
+
+Table 21 illustrates that classification methods find
+application across all steps of CI, notably in regression
+testing and build validation. Given the structural similarities
+between regression testing and unit or integration testing,
+the underutilization of classification methods in these steps
+highlights a significant gap in the literature.
+
+Additionally, Table 21 indicates that RL methods are
+predominantly utilized in RT. Despite their suitability for
+continuous adjustment and analysis of high-volume data
+in RT [92], RL methods hold the potential for providing
+just-in-time predictions in other CI steps.
+
+Moreover, Table 21 reveals a notable neglect of various
+ML types across different CI steps. This underscores an
+important opportunity for researchers to explore and assess
+the performance of ML models in these overlooked areas
+of CI.
+
+Summary:
+
+e The sorted data selection method in the evaluation
+phase provides higher reliability than random selection,
+simulating real data streams in CI environments.
+
+e Researchers should choose K-fold types based on specific
+ML method requirements, considering the pros and cons of
+each type and the characteristics of CI data.
+
+e Fl-score, Precision, and Recall, detailed in Table 19,
+are frequently employed performance metrics, aiding
+comparisons with other ML-based CI solutions.
+
+e RL and consequently Gradual Evaluation methods are
+commonly employed in CI, primarily because of their
+capability for continuous evaluation.
+
+e Designed metrics like APFD and NAPFD for Test
+Optimization and MAE for Branch Coverage Prediction
+underscore the importance of selecting appropriate metrics
+for assessing ML-based CI solution performance.
+
+135442
+
+2 1 3 2 9 4
+7.7% 3.8% 11.5% 7.7% 7 7 7 34.6% 15.4%
+1 1 1 1
+25% 25% 7 7 7 7 25% 25% 7
+4 1 7 1 4
+
+33.3% 8.3% 33.3%
+
+V. LIMITATIONS
+
+While adhering to the guidelines outlined by Kitchenham
+and Charters [28] and Braun and Clarke [34], and taking
+into account the documented threats in systematic literature
+reviews (SLRs) within the software engineering domain [93],
+[94], efforts have been made to minimize potential defects.
+However, despite these efforts, there remain persistent threats
+to the validity of this SLR.
+
+One such threat relates to the completeness and inclusive-
+ness of relevant studies. We conducted a preliminary search to
+identify papers already known to us that have been published.
+However, it’s important to note that our coverage may be
+impacted by potential inconsistencies in terminology found
+within paper titles and abstracts.
+
+We executed our search string on ACM, IEEE, and
+Scopus indexing systems, renowned for their comprehensive
+coverage in software engineering and computer science,
+including well-known venues in these fields [29]. To address
+potential omissions, we implemented backward and forward
+snowballing techniques, manually exploring references of
+selected studies and scrutinizing cited papers. However,
+limitations may still exist with this approach.
+
+Another validity threat may arise from potential bias in
+the selection, analysis, and synthesis of data by researchers.
+To mitigate this threat at every step, multiple researchers were
+involved, and all steps were supervised by the fourth author.
+
+We presented the CI pipeline and its six identified phases
+based on reviewing the selected studies in Figure 5. However,
+the risk remains that uninvestigated CI phases could have
+been overlooked.
+
+VI. DISCUSSION
+
+This study primarily focused on breaking down CI phases
+into automatable tasks optimized by ML and providing
+detailed insights into ML method preparation in this emerging
+domain. The rapid software release cycle associated with CI
+
+VOLUME 12, 2024
+
+--- Page 25 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+TABLE 22. List of selected studies in this review. Here, ID denotes the study identification number. Note: The number of citations for each study was
+gathered on 14th August 2023.
+
+ID Title Authors Venue Cite Year
+
+S1 FastLane: Test Minimization for Philip, A. A., Bhagwan, R., Kumar,  TEEE/ACM International Conference on 24 2019
+Rapidly Deployed Large-Scale On- _—_R., Maddila, C. S., & Nagppan, N. Software Engineering (ICSE)
+line Services
+
+S82 Classifying false positive static Lee, S., Hong, S., Yi, J., Kim, T., | IEEE Conference on Software Testing, Vali- 22 2019
+checker alarms in continuous Kim, C.J., & Yoo, S. dation and Verification (ICST)
+integration using convolutional
+neural networks
+
+S3 How high will it be? Using machine —__Grano, G., Titov, T. V., Panichella, IEEE workshop on machine learning tech- 34 2018
+learning models to predict branch _ S., & Gall, H.C. niques for software quality evaluation (MaL-
+coverage in automated testing TeSQuE)
+
+S4 Automatic exploratory performance _ Porres, I., Ahmad, T., Rexha, H., EEE international conference on software 14 2020
+testing using a discriminator neural _ Lafond, S., & Truscan, D. testing, verification and validation work-
+network shops (ICSTW)
+
+$5 An empirical study on the cross- Xia, J., Li, Y., & Wang, C. Web Information Systems and Applications 13 2017
+project predictability of continuous Conference (WISA)
+integration outcomes
+
+S6 Cutting the software building efforts Xie, Z., & Li, M. International Joint Conference on Artificial 20 2018
+in continuous integration by semi- Intelligence (JCAI)
+supervised online AUC optimiza-
+tion
+
+S7 Reinforcement learning for auto- Spieker, H., Gotlieb, A., Marijan, Proceedings of the ACM SIGSOFT Interna- 225 2017
+matic test case prioritization and se- D., & Mossige, M. tional Symposium on Software Testing and
+lection in continuous integration Analysis
+
+S8 Learning for test prioritization: An _—_ Busjaeger, B., & Xie, T. Proceedings of the ACM SIGSOFT Interna- 108 2016
+industrial case study tional symposium on foundations of software
+
+engineering
+
+S9 Defect prediction on a legacy in- _Koroglu, Y., Sen, A., Kutluay, D., | Proceedings of the International Workshop 17 2016
+dustrial software: A case study on _Bayraktar, A., Tosun, Y., Cinar,M., | on Conducting Empirical Studies in Industry
+software with few defects & Kaya, H.
+
+S10 SQA-Profiles: Rule-based activity Brandtner, M., Miiller, S. C., Leit- TEEE International Conference on Soft- 13 2015
+profiles for Continuous Integration __ ner, P., & Gall, H.C. ware Analysis, Evolution, and Reengineer-
+environments ing (SANER)
+
+S11 LSTM-based deep learning for spa- Xiao, L., Miao, H., Shi, T., & Hong, —_ Distributed and Parallel Databases 9 2020
+tialtemporal software testing Y.
+
+$12 Praxi: Cloud Software Discovery Byrne, A., Allen, S.L., Nadgowda, Proceedings of the International Middleware 6 2019
+That Learns From Practice S., & Coskun, A. K. Conference Demos and Posters
+
+$13. Early prediction of test case verdict Meding, W. CEUR Workshop Proceedings 1 2020
+with bag-of-words vs. word embed-
+dings
+
+S14 A time window based reinforce- Wu, Z., Yang, Y., Li, Z., & Zhao,R. Proceedings of the Asia-Pacific Symposium 21 2019
+ment learning reward for test case on Internetware
+prioritization in continuous integra-
+tion
+
+S15 Branch coverage prediction in auto- Grano, G., Titov, T. V., Panichella, | Journal of Software: Evolution and Process 21 2019
+mated testing S., & Gall, H.C.
+
+$16 Failure Prediction Using Machine Khan, M.A., Azim, A.,Liscano,R., Proceedings of the Annual International 88 2021
+Learning in IBM WebSphere Lib- Smith, K., Chang, Y.K.,Garcon,S., | Conference on Computer Science and Soft-
+erty Continuous Integration Envi- & Tauseef, Q. ware Engineering
+ronment
+
+S17 Failure Prediction Using Transfer Mamata, R., Smith, K., Azim, A., Proceedings of the Annual International 47 2022
+Learning in Large-Scale Continu- Chang, Y. K., Taiseef, Q., Liscano, | Conference on Computer Science and Soft-
+ous Integration Environments R., & Seferi, G. ware Engineering
+
+$18 Predicting Test Case Verdicts Us- Al Sabbagh, K., Staron, M., Hebig, | CEUR Workshop Proceedings 11 2019
+ing Textual Analysis of Committed R., & Meding, W.
+Code Churns
+
+S19 Reinforcement Learning for Test Bagherzadeh, M., Kahani, N., & IEEE Transactions on Software Engineering 49 2021
+Case Prioritization Briand, L.
+
+S20 Focus on New Test Cases in Con- Chen, F, Li, Z., Shang, Y., & Yang, IEEE International Conference on Software 8 2022
+tinuous Integration Testing basedon _—Y. Quality, Reliability and Security (QRS)
+Reinforcement Learning
+
+$21 A cost-efficient approach to build- —_ Jin, X., & Servant, F. Proceedings of the ACM/IEEE International 25 2020
+ing in continuous integration Conference on Software Engineering
+
+VOLUME 12, 2024 135443
+
+--- Page 26 ---
+IEEE Access
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 22. (Continue.) List of selected studies in this review.
+
+ID Title Authors Venue Cite Year
+$22 Occurrence Frequency and All His- Shang, Y., Li, Q., Yang, Y., & Li, Z. | Proceedings of the International Conference 2 2020
+torical Failure Information Based on Software and System Processes
+Method for TCP in CI
+$23 A Machine Learning Approach to Abdalkareem, R., Mujahid, S., & | [EEE Transactions on Software Engineering 34 2020
+Improve the Detection of CI Skip Shihab, E.
+Commits
+S24  Change-Aware Build Prediction Hassan, F, & Wang, X. ACM/IEEE International Symposium on 38 2017
+Model for Stall Avoidance in Empirical Software Engineering and Mea-
+Continuous Integration surement (ESEM)
+S25 BuildFast: History-Aware Build Chen, B., Chen, L., Zhang, C., & | Proceedings of the IEEE/ACM International 1 2020
+Outcome Prediction for Fast Peng, X. Conference on Automated Software Engi-
+Feedback and Reduced Cost in neering
+Continuous Integration
+$26 Empirically Evaluating Readily Elsner, D., Hauer, F., Pretschner,A., | Proceedings of the ACM SIGSOFT Interna- 28 2021
+Available Information for & Reimer, S. tional Symposium on Software Testing and
+Regression Test Optimization Analysis
+in Continuous Integration
+$27 Continuous Build Outcome Predic- | Kawalerowicz, M., & Madeyski,L. Advances and Trends in Artificial Intelli- 5 2021
+tion: A Small-N Experiment in Set- gence. From Theory to Practice: Interna-
+tings of a Real Software Project tional Conference on Industrial, Engineering
+and Other Applications of Applied Intelli-
+gent Systems, IEA/AIE
+S28 Multi-Armed Bandit Test Case Pri- Lima, J. A. P., & Vergilio, S. R. Proceedings of the Brazilian symposium on 25 2020
+oritization in Continuous Integra- systematic and automated software testing
+tion Environments: A Trade-off
+Analysis.
+S29 MuDelta: Delta-Oriented Mutation Ma, W., Chekam, T. T., Papadakis, IEEE/ACM International Conference on 11 2021
+Testing at Commit Time M., & Harman, M. Software Engineering (ICSE)
+S30 Supervised Learning for Test Suit Martins, R., Abreu, R., Lopes, M., | IEEE International Conference on Software 5 2021
+Selection in Continuous Integration & Nadkarni, J. Testing, Verification and Validation Work-
+shops (ICSTW)
+S31 Reinforcement learning based test Shi, T., Xiao, L., & Wu, K. IEEE International Conference on Data Sci- 4 2020
+case prioritization for enhancing the ence and Advanced Analytics (DSAA)
+security of software
+S32 Continuous Test Suite Failure Pre- Pan, C., & Pradel, M. Proceedings of the ACM SIGSOFT Interna- 13 2021
+diction tional Symposium on Software Testing and
+Analysis
+S33 Weighted Reward for Reinforce- Li, G., Yang, Y., Wu, Z., Cao, T., . IEEE Annual Computers, Software, and Ap- 1 2021
+ment Learning based Test Case Pri- _—_ Liu, Y., & Li, Z. plications Conference (COMPSAC)
+oritization in Continuous Integra-
+tion Testing
+S34 — Learning-based Prioritization Lima, J. A. P., Mendonga, W. D., Proceedings of the ACM conference on sys- 14 2020
+of Test Cases in Continuous  Vergilio, S. R., & Assungio, W. K. tems and software product line
+Integration of Highly-Configurable
+Software
+S35 Dynamic Time Window based Re- Pan, C., Yang, Y., Li, Z., & Guo, J. Proceedings of the Asia-Pacific Symposium 5 2020
+ward for Reinforcement Learning in on Internetware
+Continuous Integration Testing
+S36 Scalable and Accurate Test Case Yaraghi, A. S., Bagherzadeh, M., [EEE Transactions on Software Engineering 14 2022
+Prioritization in Continuous Inte- Kahani, N., & Briand, L. C.
+gration Contexts
+S37 DeepOrder: Deep Learning for Test Sharif, A., Marijan, D., & Liaaen, [EEE International Conference on Software 18 2021
+Case Prioritization in Continuous M. Maintenance and Evolution (ICSME)
+Integration Testing
+S38 Improving the prediction of contin- Saidani, I, Ouni, A., & Mkaouer, Automated Software Engineering 27 2022
+uous integration build failures using M. W.
+deep learning
+S39  TCP-Net: Test Case Prioritization | Abdelkarim, M., & ElAdawi, R. International Conference on Software Test- 5 2022
+using End-to-End Deep Neural Net- ing, Verification and Validation Workshops
+works (ICSTW)
+S40 Evaluating Features for Machine Parry, O., Kapfhammer, G. M., IEEE Conference on Software Testing, Veri- 11 2022
+
+Learning Detection of Order- and
+Non-Order-Dependent Flaky Tests
+
+Hilton, M., & McMinn, P.
+
+fication and Validation (ICST)
+
+has sparked substantial interest among software companies
+and researchers, driving the need for efficient CI practices.
+
+135444
+
+Our study focused on the development steps of ML
+methods, to assist researchers and practitioners in handling
+
+VOLUME 12, 2024
+
+--- Page 27 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+TABLE 22. (Continue.) List of selected studies in this review.
+
+S41 Machine Learning Regression DaRoza,E.A.,Lima,J.A.P., Silva, IEEE International Conference on Soft- 5 2022
+Techniques for Test Case R.C., & Vergilio, S.R. ware Analysis, Evolution and Reengineering
+Prioritization in Continuous (SANER)
+Integration Environment
+
+S42 Jaskier: A Supporting Software Kawalerowicz, M., & Madeyski,L. Advances and Trends in Artificial Intelli- 2 2021
+Tool for Continuous Build Outcome gence. From Theory to Practice: Interna-
+Prediction Practice tional Conference on Industrial, Engineering
+
+and Other Applications of Applied Intelli-
+gent Systems, IEA/AIE
+
+S43 Using decision trees to predict the Hassan, A. E., & Zhang, K. IEEE/ACM International Conference on Au- 11 2006
+certification result of a build tomated Software Engineering (ASE)
+
+S44 Data stream mining for predict- Finlay, J., Pears, R., & Connor, A. Information and Software Technology 50 2014
+ing software build outcomes using M.
+source code metrics
+
+S45 Enhanced regression testing tech- Ali, S., Hafeez, Y., Hussain, S..& Software Quality Journal 29 2020
+nique for agile software develop- Yang, S.
+ment and continuous integration
+strategies
+
+S46 A learning algorithm for optimizing Marijan, D., Gotlieb, A., & Liaaen, Software: Practice and Experience 37 2019
+continuous integration development M.
+and testing practice
+
+S47 The Effect of Class Noise on Con- _—Al-Sabbagh, K. W., Hebig, R., & International Conference on Product- 13 2020
+tinuous Test Case Selection: ACon- = Staron, M. Focused Software Process Improvement
+trolled Experiment on Industrial
+Data
+
+S48 Adaptive Reward Computation in Yang, Y., Pan, C., Li, Z., & Zhao,R. | IEEE Access 3 2021
+Reinforcement Learning-Based
+Continuous Integration Testing
+
+S49 Towards auto-labelling issue reports | Fazayeli, H., Syed-Mohamad, S. _Procedia Computer Science 21 2019
+for pull-based software develop- M., & Akhir, N.S. M.
+ment using text mining approach
+
+S50 Sparse reward for reinforcement Yang, Y., Li, Z., Shang, Y., & Li,Q. Journal of Software: Evolution and Process 15 2023
+learning-based continuous integra-
+tion testing
+
+S51 Predicting Build Outcomes in Con- _Al-Sabbagh, K., Staron, M., & Proceedings of the International Conference 0 2022
+tinuous Integration using Textual Hebig, R. on Predictive Models and Data Analytics in
+Analysis of Source Code Commits Software Engineering
+
+S52 Test Case Prioritization using Mamata, R., Azim, A., Liscano,R., | TEEE/ACM International Conference on Au- 0 2023
+
+Transfer Learning in Continuous
+Integration Environments
+
+Smith, K., Chang, Y. K., Seferi, G.,
+& Tauseef, Q.
+
+tomation of Software Test (AST)
+
+the ever-increasing volume of data in the CI field by
+reviewing the published studies over the last two decades.
+The surge in research studies on fault prediction within CI
+necessitates more structured research to achieve reliable and
+comprehensive results. The paper discusses key assumptions
+and areas for future research.
+
+In this study, we conducted a systematic literature review
+(SLR) to give a comprehensive overview of the use of ML
+approaches in the context of CI. Our findings focused on
+numerous elements of the utilization of ML in CI, such
+as the phases, methodologies, performance indicators, and
+data sources that are often used. The CI process, with its
+continuous and quick software release cycle, has presented
+unique problems to software developers and companies. As a
+result, researchers are increasingly turning to ML techniques
+to improve CI procedures. Our evaluation identified major
+trends and gaps in the existing literature, which we will now
+examine in depth to provide insights into future research areas
+and practical implications.
+
+A. USAGE OF LARGE LANGUAGE MODELS
+Despite high expectations regarding Large Language Models
+(LLMs), our analysis revealed a significant research gap in
+
+VOLUME 12, 2024
+
+this area within the CI domain. Future research avenues might
+include the generation of new test cases for defect detec-
+tion, leveraging various data types and historical features.
+Researchers could also explore the identification of test cases
+closely related to software requirements. Consideration of
+automation, agility, and code commit frequency is crucial in
+CI research to align with CI’s core principles. It is noteworthy
+that our initial pilot study employed the search query
+“((‘Large Language Model’ OR ‘LLM’) AND ‘Continuous
+Integration’), which, regrettably, did not return any papers
+suitable for inclusion in the final list of the selected
+papers.
+
+B. SECURITY OF PROPOSED METHODS
+
+Most studies reviewed here overlooked the security
+aspect of their ML methods except S12. ML models
+are vulnerable to causative and exploratory attacks,
+particularly in open-source projects [95]. Researchers
+should evaluate their methods’ security, especially when
+employing Neural Network (NN) techniques, which lack
+interpretability. Comparative evaluations that account for
+security concerns are essential in addressing these identified
+
+gaps.
+
+135445
+
+--- Page 28 ---
+IEEE Access
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+TABLE 23. The extracted data items from each study and their relationship with research questions.
+
+ID Data Item Description
+Demographic data
+D1 Paper Title The title of the study
+D2 Authors Name(s) of the author(s)
+D3 Publication Year Publication year of the paper
+D4 Publication Venue Name of the conference or journal where the paper is published
+DS Publication Type Publication type i.e., workshop, conference, journal
+D6 Number of Citation How many citations does the paper have according to GoogleScholar
+D7 Keywords List of keywords of the paper
+D8 Context of the Study The study contexts are categorized into industry and non-industry cases
+RQ1: CI Tasks
+D9 CI Phases Addressed by ML The definition of the CI phases and their role in CI
+D10 ~=CI Phase Mediator Abstraction of the outcome and required input of each CI phases
+Dil = CI. Tasks Enhanced by ML The definition of the enhanced CI tasks by ML methods
+D12 Insights on Underexplored CI Phases/Tasks | We summarized if any underexplored CI phases/tasks are identified by the study
+RQ2: Data Engineering
+D13 Commonly Used Datasets The most employed datasets in each CI tasks
+D14 = Data Engineering Methods The required data preparation and engineering methods
+D15 Data Types and Tasks Correlation between employed data types and the enhanced CI tasks
+D16 ~— Data Quality Impact The impact of data quality on the performance of ML models
+RQ3: Feature Engineering
+D17 ‘Feature Types The features that have been used in studies for training the ML models
+D18 —_—~ Feature Engineering Techniques The employed techniques for preparing the data as an input of ML models
+D19 ‘Feature and Tasks The correlation between feature types and CI tasks
+RQ4: Model Tuning
+D20 ML Learning Types Learning types of ML models based on the nature of input data
+D21 ML Model Types Types of ML models based on nature of the problem
+D22 ML Types and CI Phases Correlation between ML model types and CI phases
+D23 ~=Model Tuning The employed techniques for tuning the hyper-parameters
+RQS: Evaluation
+D24 ~~ Evaluation Metrics Which evaluation metrics have been used for measuring the performance of ML models
+D25_—_— Evaluation Techniques Data division and evaluation technique
+D26 ~=Metrics and ML Models Correlation between employed evaluation metrics and ML models
+
+C. PERFORMANCE METRICS
+
+to assess the efficiency of ML models. Metrics like time
+
+Our analysis of Research Question 5 (RQ5) in Section IV-F
+reveals diverse performance measures employed across the
+studies. In particular, 12 studies (S3, S4, S6, S7, S15,
+$22, S27, S36, S42, S43, S44 and S52) solely utilized
+a single metric, indicating the importance of adopting
+a comprehensive set of metrics like precision, recall,
+Fl-score, and accuracy for classification methods, RMSE for
+regression methods, and APFD and NAPFD for test case
+prioritization and selection tasks. Researchers are encouraged
+to report multiple metrics to enable better comparisons
+and informed decisions, alongside qualitative evaluations
+to enhance method comprehension. Given that the primary
+objective of automating CI tasks is to enhance the overall
+efficiency of software developers, it becomes necessary for
+researchers to not only rely on the metrics provided in
+Table 21 for assessing the performance of ML models but
+also to embark on the development of novel metrics designed
+to quantify the changes in developers’ performance.
+
+D. COST BENCHMARK
+We emphasize the significance of reporting benchmark
+performance measures in addition to performance metrics
+
+135446
+
+to train and perform provide insights into model effective-
+ness. By integrating both types of measures, studies can
+perform cost-benefit analyses. Future research can consider
+metrics like Average Percentage of Fault Detected with
+Cost (APFD,), accounting for hardware costs, for more
+thorough evaluations. The APFD, metric is calculated using
+equation (1), where n is the number of test cases in test suite
+T, t; is the cost of executing test case i, fj is the severity of
+faults, and 7F; is the first test case that reveals fault i.
+
+Gi x (iia, ti — Strr;)
+Set Xx VeVi
+
+APFD, = (1)
+
+E. DIVERSITY OF DATA
+
+Diverse input data is critical, as it increases the generality
+of solutions [63]. Studies should explore different datasets
+with various sizes and characteristics. Data sources like
+version control and issue-tracking tools or using user
+requirement files automating the test designing issues
+are valuable for ML-based solutions in CI. Evaluating
+ML methods on a range of projects enhances their
+generalizability.
+
+VOLUME 12, 2024
+
+--- Page 29 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access
+
+F. NEW STRATEGIES FOR SOLUTIONS
+
+Researchers can enhance their proposed methods by explor-
+ing innovative strategies, such as hybrid models that optimize
+performance for different data segments. Notably, there is
+an underutilization of unsupervised ML methods, empha-
+sizing the need to consider the learning type distribution
+in ML algorithms. Novelty can be introduced through
+solution refinements, like defining new reward functions
+for reinforcement learning methods (e.g., S33) or following
+the divide-and-conquer solutions (e.g. separate models for
+predicting pass and fail test cases).
+
+G. HUMAN INTERACTIONS
+
+ML methods significantly improve CI tasks, but human
+involvement remains crucial, as evidenced by 30 out of
+34 selected papers in this study from 2020 to 2023 employing
+supervised ML algorithms. Human effort cannot be entirely
+replaced, making professional guidance and expertise vital in
+ML-based solutions for validating the ML models, guiding
+the data analyzer in the training phase, and helping with
+feature extraction and data collection.
+
+H. PERSONALIZED SOLUTIONS
+
+Out of the 52 reviewed studies, only 5 addressed individual
+features for modeling (see Table 14). However, these models
+cannot be considered personalized as they focus on individual
+factors within a comparative context, revealing a significant
+gap in truly personalized ML-based methods for CI tasks.
+
+I. DATA DRIFTING CHALLENGE
+
+Agile CI environments introduce data drifting challenges,
+where new data may differ from training data, affecting
+various phases of ML model development [96]. While
+most selected studies considered concept drift, data drifting
+received little attention, except in studies $4 and $36. These
+studies mitigated data drifting by retraining ML models at
+specific intervals in the CI cycle, a crucial consideration for
+industry partners in determining retraining frequencies.
+
+VII. CONCLUSION
+In this paper, we conducted a systematic literature review
+(SLR) to investigate the current state of the application of
+ML methods in CI. We analyzed a total of 52 primary studies
+published between 2000 and 2023 and examined the use of
+ML methods and their properties in this context. While many
+studies have reported successful results, a few studies suffer
+from imperfections in certain dimensions and lack detailed
+information about the presented solutions. These issues can
+be considered significant research gaps in the application of
+ML methods in CI.
+
+In summary, our work comprises the following findings:
+
+(1) A comprehensive depiction of the CI pipeline, which
+begins with the code commitment of the developer and
+progresses through various testing phases until the final
+release of a product that is ready for customers.
+
+VOLUME 12, 2024
+
+(2) An examination of different aspects of data engineer-
+ing, including data sources, data types, and data preparation.
+
+(3) Utilizing thematic analysis, we classify four types of
+features used in ML-based solutions for CI, along with their
+subclasses, and examine five feature engineering techniques
+employed in the selected studies.
+
+(4) Presentation of statistics related to the ML techniques
+implemented and their association with different phases of
+the CI pipeline, as well as an investigation into the methods
+of hyper-parameter tuning.
+
+(5) Finally, in this study, we provide a thorough description
+of the evaluation methods and metrics that were commonly
+used in the primary studies we selected. By demonstrating the
+relationship between the evaluation methods and ML algo-
+rithms used in these studies, our work enables researchers to
+select the most suitable evaluation methods when comparing
+their findings with those of other studies in the literature.
+
+To summarize, this SLR has presented an overview of
+ML-based solutions for improving the CI pipeline concerning
+speed and resource consumption. However, we believe
+that further research is necessary for various stages of
+the CI cycle, as discussed in the Discussion section (see
+section VI). Given that a considerable proportion of the
+studies we reviewed were conducted in industrial settings,
+we encourage practitioners to adapt and implement the
+proposed approaches and solutions in actual CI environments.
+Furthermore, to make additional progress in this research
+domain, we suggest the use of standardized research methods
+and more general approaches, as well as consideration of the
+security aspects of the studies presented.
+
+In the future, we plan to update this SLR with new studies
+and extend our research scope to other libraries.
+
+APPENDIX A
+SELECTED STUDIES
+See Table 22.
+
+APPENDIX B
+DATA EXTRACTION FROM
+See Table 23.
+
+DECLARATION OF COMPETING INTEREST
+
+The authors declare that they have no known competing
+financial interests or personal relationships that could have
+appeared to influence the work reported in this article.
+
+ACKNOWLEDGMENT
+
+The authors acknowledge the contribution of Dr. Zohaib Md.
+Jan and Roshan Namal Rajapakse during the first phase of
+collecting and analyzing data in this study.
+
+REFERENCES
+
+[1] M. Shahin, M. A. Babar, and L. Zhu, “Continuous integration, delivery
+and deployment: A systematic review on approaches, tools, challenges and
+practices,” IEEE Access, vol. 5, pp. 3909-3943, 2017.
+
+135447
+
+--- Page 30 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+[2]
+
+[3]
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+
+[9]
+
+[10]
+
+(11)
+
+[12]
+
+[13]
+
+[14]
+
+{15]
+
+[16]
+
+[17]
+[18]
+
+[19]
+
+[20]
+
+[21]
+
+[22]
+
+[23]
+
+[24]
+
+[25]
+
+X. Jin and F. Servant, “‘A cost-efficient approach to building in continuous
+integration,’ in Proc. IEEE/ACM 42nd Int. Conf. Softw. Eng. (ICSE),
+Oct. 2020, pp. 13-25.
+
+Z. Xie and M. Li, ‘Cutting the software building efforts in continuous
+integration by semi-supervised online AUC optimization,” in Proc. 27th
+Int. Joint Conf. Artif. Intell., Jul. 2018, pp. 2875-2881.
+
+R. Mamata, K. Smith, A. Azim, Y.-K. Chang, Q. Taiseef, R. Liscano,
+and G. Seferi, “Failure prediction using transfer learning in large-scale
+continuous integration environments,” in Proc. 32nd Annu. Int. Conf.
+Comput. Sci. Softw. Eng., 2022, pp. 193-198.
+
+M. Hilton, T. Tunnell, K. Huang, D. Marinov, and D. Dig, “Usage,
+costs, and benefits of continuous integration in open-source projects,” in
+Proc. 31st IEEE/ACM Int. Conf. Automated Softw. Eng. (ASE), Sep. 2016,
+pp. 426-437.
+
+M. Abdelkarim and R. ElAdawi, ““TCP-Net: Test case prioritization using
+end-to-end deep neural networks,” in Proc. IEEE Int. Conf. Softw. Test.,
+Verification Validation Workshops (ICSTW), Apr. 2022, pp. 122-129.
+
+I. Figalist, A. Biesdorf, C. Brand, S. Feld, and M. Kiermeier, “Supporting
+the DevOps feedback loop using unsupervised machine learning,” in Proc.
+IEEE Int. Symp. Innoy. Intell. Syst. Appl. (INISTA), Jul. 2019, pp. 1-6.
+
+S. Shafiq, A. Mashkoor, C. Mayr-Dorn, and A. Egyed, “A literature review
+of using machine learning in software development life cycle stages,” IEEE
+Access, vol. 9, pp. 140896-140920, 2021.
+
+S. Lee, S. Hong, J. Yi, T. Kim, C.-J. Kim, and S. Yoo, ‘‘Classifying false
+positive static checker alarms in continuous integration using convolutional
+neural networks,” in Proc. 12th IEEE Conf. Softw. Test., Validation
+Verification (ICST), Apr. 2019, pp. 391-401.
+
+Y. Yang, Z. Li, Y. Shang, and Q. Li, “Sparse reward for reinforcement
+learning-based continuous integration testing,” J. Softw., Evol. Process,
+vol. 35, no. 6, 2021, Art. no. e2409.
+
+M. Brandtner, S. C. Miiller, P. Leitner, and H. C. Gall, “SQA-profiles:
+Rule-based activity profiles for continuous integration environments,” in
+Proc. IEEE 22nd Int. Conf. Softw. Anal., Evol., Reengineering (SANER),
+Mar. 2015, pp. 301-310.
+
+A. K. Arani, M. Zahedi, T. H. M. Le, and M. A. Babar, “SoK: Machine
+learning for continuous integration,” in Proc. IEEE/ACM Int. Workshop
+Cloud Intell. AlOps (AlOps), May 2023, pp. 8-13.
+
+B. Fitzgerald and K.-J. Stol, “Continuous software engineering: A
+roadmap and agenda,” J. Syst. Softw., vol. 123, pp. 176-189, Jan. 2017.
+P. Debois, “Devops: A software revolution in the making,” J. Inf: Technol.
+Manag., vol. 24, no. 8, pp. 3-39, 2011.
+
+T. M. Mitchell, “The discipline of machine learning,” School Comput.
+Sci., Machine Learn., Carnegie Mellon Univ., Pittsburgh, PA, USA, 2006,
+vol. 9.
+
+Y. Bastanlar and M. Ozuysal, “Introduction to machine learning,” in
+miRNomics: MicroRNA Biology and Computational Analysis. Cham,
+Switzerland: Springer, 2014, pp. 105-128.
+
+J. R. Stuart and P. Norvig, Artificial Intelligence: A Modern Approach.
+Upper Saddle River, NJ, USA: Prentice-Hall, 2009.
+
+A. M. Andrew, ‘‘Reinforcement learning: An introduction,” Kybernetes,
+vol. 27, no. 9, pp. 1093-1096, 1998.
+
+F. Hassan and X. Wang, “Change-aware build prediction model for stall
+avoidance in continuous integration,” in Proc. ACM/IEEE Int. Symp.
+Empirical Softw. Eng. Meas. (ESEM), Nov. 2017, pp. 157-162.
+
+R. Pan, M. Bagherzadeh, T. A. Ghaleb, and L. Briand, “Test case selection
+and prioritization using machine learning: A systematic literature review,”
+Empirical Softw. Eng., vol. 27, no. 2, pp. 1-43, Mar. 2022.
+
+V. H. S. Durelli, R. S. Durelli, S. S. Borges, A. T. Endo,
+M. M. Eler, D. R.C. Dias, and M. P. Guimaraes, “Machine learning
+applied to software testing: A systematic mapping study,” [EEE Trans.
+Rel., vol. 68, no. 3, pp. 1189-1212, Sep. 2019.
+
+D. Zhang, “Machine learning and software engineering,” Softw. Qual. J.,
+vol. 11, no. 3, pp. 87-119, 2003.
+
+A. Ali and C. Gravino, “A systematic literature review of software effort
+prediction using machine learning methods,” J. Softw., Evol. Process,
+vol. 31, no. 10, Oct. 2019, Art. no. e2211.
+
+M. Gada, Z. Haria, A. Mankad, K. Damania, and S. Sankhe, “‘Automated
+feature engineering and hyperparameter optimization for machine learn-
+ing,” in Proc. 7th Int. Conf. Adv. Comput. Commun. Syst. (ICACCS), vol. 1,
+Mar. 2021, pp. 981-986.
+
+S. Zhang, C. Zhang, and Q. Yang, “Data preparation for data mining,”
+Appl. Artif. Intell., vol. 17, nos. 5-6, pp. 375-381, 2003.
+
+135448
+
+[26]
+
+[27]
+
+[28]
+
+[29]
+
+[30]
+
+[31]
+
+[32]
+
+[33]
+
+[34]
+
+[35]
+
+[36]
+
+[37]
+
+[38]
+
+[39]
+
+[40]
+
+[41]
+
+[42]
+
+[43]
+
+[44]
+
+[45]
+
+[46]
+
+[47]
+
+U. Khurana, F. Nargesian, H. Samulowitz, E. Khalil, and D. Turaga,
+“Automating feature engineering,” Transformation, vol. 10, no. 10, p. 10,
+2016.
+
+E. Alpaydin, Introduction to Machine Learning. Cambridge, MA, USA:
+MIT Press, 2020.
+
+B. A. Kitchenham and S. Charters, “Guidelines for performing systematic
+literature reviews in software engineering technical report,’ Keele Univ.
+Dept. Comput. Sci. Univ. Durham, Softw. Eng. Group, EBSE, Keele, U.K.,
+Tech Rep. 4ve, Feb. 2007.
+
+B. Kitchenham, R. Pretorius, D. Budgen, O. P. Brereton, M. Turner,
+M. Niazi, and S. Linkman, ““Systematic literature reviews in software
+engineering—A tertiary study,” Inf: Softw. Technol., vol. 52, no. 8,
+pp. 792-805, 2010.
+
+T. van Klompenburg, A. Kassahun, and C. Catal, “Crop yield prediction
+using machine learning: A systematic literature review,” Comput. Electron.
+Agricult., vol. 177, Oct. 2020, Art. no. 105709.
+
+S. Wang, L. Huang, A. Gao, J. Ge, T. Zhang, H. Feng, I. Satyarth, M. Li,
+H. Zhang, and V. Ng, ““Machine/deep learning for software engineering:
+A systematic literature review,” JEEE Trans. Softw. Eng., vol. 49, no. 3,
+pp. 1188-1231, Mar. 2023.
+
+R. Malhotra, “A systematic review of machine learning techniques for
+software fault prediction,’ Appl. Soft Comput., vol. 27, pp. 504-518,
+Feb. 2015.
+
+C. Wohlin, “Guidelines for snowballing in systematic literature studies
+and a replication in software engineering,” in Proc. 18th Int. Conf. Eval.
+Assessment Softw. Eng., May 2014, pp. 1-10.
+
+V. Braun and V. Clarke, “Using thematic analysis in psychology,”
+Qualitative Res. Psychol., vol. 3, no. 2, pp. 77-101, Jan. 2006.
+
+D. S. Cruzes and T. Dyba, “Recommended steps for thematic synthesis in
+software engineering,” in Proc. Int. Symp. Empirical Softw. Eng. Meas.,
+Sep. 2011, pp. 275-284.
+
+A. Hassan and K. Zhang, “Using decision trees to predict the certification
+result of a build,” in Proc. 21st IEEE/ACM Int. Conf. Automated Softw.
+Eng. (ASE), Sep. 2006, pp. 189-198.
+
+A. A. Philip, R. Bhagwan, R. Kumar, C. S. Maddila, and N. Nagppan,
+“FastLane: Test minimization for rapidly deployed large-scale online
+services,” in Proc. IEEE/ACM 41st Int. Conf. Softw. Eng. (ICSE),
+May 2019, pp. 408-418.
+
+W. A. Firestone, ““Meaning in method: The rhetoric of quantitative
+and qualitative research,’ Educ. Researcher, vol. 16, no. 7, pp. 16-21,
+Oct. 1987.
+
+M. Dixon-Woods, S. Agarwal, D. Jones, B. Young, and A. Sutton,
+“Synthesising qualitative and quantitative evidence: A review of possible
+methods,” J. Health Services Res. Policy, vol. 10, no. 1, pp. 45-53,
+Jan. 2005.
+
+S. Stolberg, “Enabling agile testing through continuous integration,” in
+Proc. Agile Conf., Aug. 2009, pp. 369-374.
+
+K. W. Al-Sabbagh, M. Staron, R. Hebig, W. Meding, A. Tarhan, and
+A. Coskungay, ‘‘Predicting test case verdicts using textual analysis of
+committed code churns,” in Proc. WSM-Mensura, 2019, pp. 138-153.
+
+S. Ali, Y. Hafeez, S. Hussain, and S. Yang, “Enhanced regression testing
+technique for agile software development and continuous integration
+strategies,” Softw. Qual. J., vol. 28, no. 2, pp. 397-423, Jun. 2020.
+
+D. Elsner, F. Hauer, A. Pretschner, and S. Reimer, ‘Empirically evaluating
+readily available information for regression test optimization in continuous
+integration,” in Proc. 30th ACM SIGSOFT Int. Symp. Softw. Test. Anal.,
+Jul. 2021, pp. 491-504.
+
+C. Pan, Y. Yang, Z. Li, and J. Guo, ‘““Dynamic time window based reward
+for reinforcement learning in continuous integration testing,” in Proc. 12th
+Asia-Pacific Symp. Internetware, Nov. 2020, pp. 189-198.
+
+J. A. P. Lima, W. D. F. Mendonga, S. R. Vergilio, and W. K. G. Assungio,
+“Learning-based prioritization of test cases in continuous integration of
+highly-configurable software,” in Proc. 24th ACM Conf. Syst. Softw.
+Product Line, Oct. 2020, pp. 1-11.
+
+R. Martins, R. Abreu, M. Lopes, and J. Nadkarni, “‘Supervised learning
+for test suit selection in continuous integration,’ in Proc. IEEE Int.
+Conf. Softw. Test., Verification Validation Workshops (ICSTW), Apr. 2021,
+pp. 239-246.
+
+J. Finlay, R. Pears, and A. M. Connor, “Data stream mining for predicting
+software build outcomes using source code metrics,” Inf: Softw. Technol.,
+vol. 56, no. 2, pp. 183-198, Feb. 2014.
+
+VOLUME 12, 2024
+
+--- Page 31 ---
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+IEEE Access:
+
+[48]
+
+[49]
+
+[50]
+
+[51]
+
+[52]
+
+[53]
+
+[54]
+
+[55]
+
+[56]
+
+[57]
+
+[58]
+
+[59]
+
+[60]
+
+[61]
+
+[62]
+
+[63]
+
+[64]
+
+[65]
+
+[66]
+
+[67]
+
+[68]
+
+[69]
+
+[70]
+
+[71]
+
+J. Xia, Y. Li, and C. Wang, “‘An empirical study on the cross-project
+predictability of continuous integration outcomes,” in Proc. 14th Web Inf.
+Syst. Appl. Conf. (WISA), Nov. 2017, pp. 234-239.
+
+M. Schwabacher, “A survey of data-driven prognostics,” in Proc.
+Infotech @ Aerospace, Sep. 2005, p. 7002.
+
+C. Vassallo, ‘Enabling continuous improvement of a continuous integra-
+tion process,” in Proc. 34th IEEE/ACM Int. Conf. Automated Softw. Eng.
+(ASE), Nov. 2019, pp. 1246-1249.
+
+F. Chen, Z. Li, Y. Shang, and Y. Yang, ‘“‘Focus on new test cases
+in continuous integration testing based on reinforcement learning,” in
+Proc. IEEE 22nd Int. Conf. Softw. Qual., Rel. Secur. (QRS), Dec. 2022,
+pp. 830-841.
+
+H. Kaur, H. S. Pannu, and A. K. Malhi, “A systematic review on
+imbalanced data challenges in machine learning: Applications and
+solutions,” ACM Comput. Surv., vol. 52, no. 4, pp. 1-36, Jul. 2020.
+
+A. Sharif, D. Marijan, and M. Liaaen, ‘“DeepOrder: Deep learning for test
+case prioritization in continuous integration testing,” in Proc. IEEE Int.
+Conf. Softw. Maintenance Evol. (ICSME), Sep. 2021, pp. 525-534.
+
+L. Xiao, H. Miao, T. Shi, and Y. Hong, ““LSTM-based deep learning for
+spatial-temporal software testing,” Distrib. Parallel Databases, vol. 38,
+no. 3, pp. 687-712, Sep. 2020.
+
+Z. Wu, Y. Yang, Z. Li, and R. Zhao, “‘A time window based reinforcement
+learning reward for test case prioritization in continuous integration,” in
+Proc. Ith Asia-Pacific Symp. Internetware, Oct. 2019, pp. 1-6.
+
+V. Vig and A. Kaur, “Test effort estimation and prediction of traditional and
+rapid release models using machine learning algorithms,” J. Intell. Fuzzy
+Syst., vol. 35, no. 2, pp. 1657-1669, Aug. 2018.
+
+G. Grano, T. V. Titov, S. Panichella, and H. C. Gall, ““How high will it be?
+Using machine learning models to predict branch coverage in automated
+testing,” in Proc. IEEE Workshop Mach. Learn. Techn. Softw. Quality Eval.
+(MaLTeSQuE), Mar. 2018, pp. 19-24.
+
+S. R. Chidamber and C. F. Kemerer, “‘A metrics suite for object oriented
+design,” IEEE Trans. Softw. Eng., vol. 20, no. 6, pp. 476-493, Jun. 1994.
+M. H. Halstead, Elements of Software Science (Operating and Program-
+ming Systems Series). Amsterdam, The Netherlands: Elsevier, 1977.
+J.-M. Kim and A. Porter, “‘A history-based test prioritization technique for
+regression testing in resource constrained environments,” in Proc. 24th Int.
+Conf. Softw. Eng. (ICSE), 2002, pp. 119-129.
+
+A. Haghighatkhah, M. Mantylé, M. Oivo, and P. Kuvaja, “Test prioriti-
+zation in continuous integration environments,” J. Syst. Softw., vol. 146,
+pp. 80-98, Dec. 2018.
+
+M. Bagherzadeh, N. Kahani, and L. Briand, “Reinforcement learning for
+test case prioritization,” 2020, arXiv:2011.01834.
+
+Y. Koroglu, A. Sen, D. Kutluay, A. Bayraktar, Y. Tosun, M. Cinar, and
+H. Kaya, “Defect prediction on a legacy industrial software: A case study
+on software with few defects,” in Proc. IEEE/ACM 4th Int. Workshop
+Conducting Empirical Stud. Ind. (CESI), May 2016, pp. 14-20.
+
+K. W. Al-Sabbagh, R. Hebig, and M. Staron, “The effect of class noise
+on continuous test case selection: A controlled experiment on industrial
+data,” in Proc. Int. Conf. Product-Focused Softw. Process Improvement.
+Cham, Switzerland: Springer, 2020, pp. 287-303.
+
+M. Treveil, N. Omont, C. Stenac, K. Lefevre, D. Phan, J. Zentici,
+A. Lavoillotte, M. Miyazaki, and L. Heidmann, Introducing MLOps.
+Sebastopol, CA, USA: O’Reilly Media, 2020.
+
+C. M. Bishop, Pattern Recognition and Machine Learning. Cham,
+Switzerland: Springer, 2006.
+
+O. Chapelle, B. Scholkopf, and A. Zien, ‘“‘Semi-supervised learning
+(Chapelle, O. Et al., Eds.; 2006) [book reviews], JEEE Trans. Neural
+Netw., vol. 20, no. 3, p. 542, Mar. 2009.
+
+A. Ratner, S. Bach, P. Varma, and C. Ré. (2019). Weak Supervision: The
+New Programming Paradigm for Machine Learning. Hazy Research.
+[Online]. Available: —_ https://dawn.cs.stanford.edu//2017/07/16/weak-
+supervision/
+
+A. S. Yaraghi, M. Bagherzadeh, N. Kahani, and L. C. Briand, “Scalable
+and accurate test case prioritization in continuous integration contexts,”
+IEEE Trans. Softw. Eng., vol. 49, no. 4, pp. 1615-1639, Apr. 2023.
+
+I. Porres, T. Ahmad, H. Rexha, S. Lafond, and D. Truscan, ‘‘Automatic
+exploratory performance testing using a discriminator neural network,”
+in Proc. IEEE Int. Conf. Softw. Test., Verification Validation Workshops
+(ICSTW), Oct. 2020, pp. 105-113.
+
+I. H. Witten and E. Frank, ‘“Data mining: Practical machine learning tools
+and techniques with Java implementations,” ACM SIGMOD Rec., vol. 31,
+no. 1, pp. 76-77, Mar. 2002.
+
+VOLUME 12, 2024
+
+[72]
+
+[73]
+
+[74]
+
+[75]
+
+[76]
+
+[77]
+
+[78]
+
+[79]
+
+[80]
+
+[81]
+
+[82]
+
+[83]
+
+[84]
+
+[85]
+
+[86]
+
+[87]
+
+[88]
+
+[89]
+
+[90]
+
+[91]
+
+[92]
+
+[93]
+
+[94]
+
+D. Marijan, A. Gotlieb, and S. Sen, “Test case prioritization for continuous
+regression testing: An industrial case study,” in Proc. IEEE Int. Conf:
+Softw. Maintenance, Sep. 2013, pp. 540-543.
+
+H. Spieker, A. Gotlieb, D. Marijan, and M. Mossige, “Reinforcement
+learning for automatic test case prioritization and selection in continuous
+integration,” 2018, arXiv: 1811.04122.
+
+A. K. Mondal, B. Roy, and K. A. Schneider, “An exploratory study
+on automatic architectural change analysis using natural language
+processing techniques,” in Proc. 19th Int. Work. Conf. Source Code Anal.
+Manipulation (SCAM), Sep. 2019, pp. 62-73.
+
+J. Bergstra, R. Bardenet, Y. Bengio, and B. Kégl, “Algorithms for hyper-
+parameter optimization,” in Proc. Adv. Neural Inf. Process. Syst., 2011,
+pp. 1-9.
+
+K. Eggensperger, “Towards an empirical foundation for assessing
+Bayesian optimization of hyperparameters,” in Proc. NIPS Workshop
+Bayesian Optim. Theory Practice, 2013, pp. 1-5.
+
+C.-S. Foo and A. Ng, “Efficient multiple hyperparameter learning for log-
+linear models,” in Proc. Adv. Neural Inf. Process. Syst., 2007, pp. 377-384.
+R. G. Mantovani, A. L. D. Rossi, E. Alcobaga, J. C. Gertrudes, S. B. Junior,
+and A. C. P. de Leon Ferreira de Carvalho, “Rethinking default values:
+A low cost and efficient strategy to define hyperparameters,’” 2020,
+arXiv:2008.00025.
+
+L. Yang and A. Shami, “On hyperparameter optimization of machine
+learning algorithms: Theory and practice,’ Neurocomputing, vol. 415,
+pp. 295-316, Nov. 2020.
+
+L. Cheng and Q. Shi, ‘‘Towards overfitting avoidance: Tuning-free
+tensor-aided multi-user channel estimation for 3D massive MIMO
+communications,” IEEE J. Sel. Topics Signal Process., vol. 15, no. 3,
+pp. 832-846, Apr. 2021.
+
+O. A. M. Lopez, A. M. Lopez, and J. Crossa, ‘“‘Overfitting, model tuning,
+and evaluation of prediction performance,” in Multivariate Statistical
+Machine Learning Methods for Genomic Prediction. Cham, Switzerland:
+Springer, 2022, pp. 109-139.
+
+S. Ashok, S. Ezhumalai, and T. Patwa, “Remediating data drifts and
+re-establishing ML models,” Proc. Comput. Sci., vol. 218, pp. 799-809,
+Jan. 2023.
+
+B. Nougnanke, Y. Labit, M. Bruyere, U. Aivodji, and S. Ferlin, ‘““ML-
+based performance modeling in SDN-enabled data center networks,” IEEE
+Trans. Netw. Service Manage., vol. 20, no. 1, pp. 815-829, Mar. 2023.
+
+G. Grano, T. V. Titov, S. Panichella, and H. C. Gall, “Branch coverage
+prediction in automated testing,” J. Softw., Evol. Process, vol. 31, no. 9,
+Sep. 2019, Art. no. e2158.
+
+C. Pan and M. Pradel, “‘Continuous test suite failure prediction,” in Proc.
+30th ACM SIGSOFT Int. Symp. Softw. Test. Anal., Jul. 2021, pp. 553-565.
+B. Chen, L. Chen, C. Zhang, and X. Peng, ““BUILDFAST: History-aware
+build outcome prediction for fast feedback and reduced cost in continuous
+integration,” in Proc. 35th IEEE/ACM Int. Conf. Automated Softw. Eng.
+(ASE), Sep. 2020, pp. 42-53.
+
+X. Qu, M. B. Cohen, and K. M. Woolf, “Combinatorial interaction
+regression testing: A study of test case generation and prioritization,” in
+Proc. IEEE Int. Conf. Softw. Maintenance, Oct. 2007, pp. 255-264.
+
+E. Mortaz, “Imbalance accuracy metric for model selection in multi-
+class imbalance classification problems,” Knowl.-Based Syst., vol. 210,
+Dec. 2020, Art. no. 106490.
+
+M. A. Mor, “Evaluate the effectiveness of test suite prioritization
+techniques using APFD metric,” JOSR J. Comput. Eng., vol. 16, no. 4,
+pp. 47-51, 2014.
+
+Z. Yang, Q. Xu, S. Bao, X. Cao, and Q. Huang, “Learning with multiclass
+AUC: Theory and algorithms,” [EEE Trans. Pattern Anal. Mach. Intell.,
+vol. 44, no. 11, pp. 7747-7763, Nov. 2022.
+
+T. O. Hodson, “Root-mean-square error (RMSE) or mean absolute error
+(MAE): When to use them or not,” Geosci. Model Develop., vol. 15, no. 14,
+pp. 5481-5487, Jul. 2022.
+
+Y. Yang, C. Pan, Z. Li, and R. Zhao, “Adaptive reward computation
+in reinforcement learning-based continuous integration testing,’ [EEE
+Access, vol. 9, pp. 36674-36688, 2021.
+
+A. Ampatzoglou, S. Bibi, P. Avgeriou, and A. Chatzigeorgiou, “Guidelines
+for managing threats to validity of secondary studies in software engi-
+neering,” in Contemporary Empirical Methods in Software Engineering.
+Cham, Switzerland: Springer 2020, pp. 415-441.
+
+X. Zhou, Y. Jin, H. Zhang, S. Li, and X. Huang, “A map of threats to
+validity of systematic literature reviews in software engineering,” in Proc.
+23rd Asia-Pacific Softw. Eng. Conf. (APSEC), Dec. 2016, pp. 153-160.
+
+135449
+
+--- Page 32 ---
+IEEE Access’
+
+A. K. Arani et al.: Systematic Literature Review on Application of Learning-Based Approaches
+
+[95] X. Wang, J. Li, X. Kuang, Y.-A. Tan, and J. Li, “The security of machine
+learning in an adversarial setting: A survey,” J. Parallel Distrib. Comput.,
+vol. 130, pp. 12-23, Aug. 2019.
+
+[96] S. Ackerman, E. Farchi, O. Raz, M. Zalmanovici, and P. Dube, “Detection
+of data drift and outliers affecting machine learning model performance
+over time,” 2020, arXiv:2012.09258.
+
+ALI KAZEMI ARANI is currently pursuing
+the Ph.D. degree with the School of Computer
+Science, Centre for Research on Engineering
+Software Technologies (CREST), The University
+of Adelaide, Australia. He is also a Researcher
+with CREST. His current research interests include
+mining software repositories, data drift, and
+automating continuous integration environments.
+
+TRIET HUYNH MINH LE received the Ph.D.
+degree from The University of Adelaide. He is
+a Researcher with the Centre for Research on
+Engineering Software Technologies (CREST),
+The University of Adelaide. He has published in
+top-quality (CORE A/A*) venues, such as the
+International Conference on Automated Software
+Engineering (ASE), ACM Computing Surveys
+(CSUR), International Conference on Mining
+Software Repositories (MSR), and International
+Conference on Evaluation and Assessment in Software Engineering (EASE).
+His research interests include mining software repositories and software
+security, especially in the area of software vulnerability analytics. His
+research currently focuses on providing automation and knowledge support
+for software vulnerability assessment using data-driven approaches based on
+machine learning, deep learning, and natural language processing. He won
+the Distinguished Reviewer Award in MSR 2022. He has served as a PC
+member for the MSR conferences.
+
+135450
+
+MANSOOREH ZAHEDI (Member, IEEE)
+received the Ph.D. degree from the IT University
+of Copenhagen, Denmark. She is currently a
+Lecturer in software engineering (SE) with the
+School of Computing and Information Systems,
+The University of Melbourne. She has conducted
+extensive field studies with different compa-
+
+\ nies internationally and published empirically
+a : grounded findings. Her work has been published in
+
+— several high-ranking venues, such as EMSE, FSE,
+and CSCW. Her key research interests include human aspects in software
+engineering, socio-technical aspects of cyber security, and SE for AI and
+continuous software engineering. She has served the research community
+extensively in different capacities, such as a PC member, the workshop chair,
+the poster chair, the technical track chair, and a journal reviewer.
+
+M. ALI BABAR received the Ph.D. degree
+in computer science and engineering from the
+School of Computer Science and Engineering,
+University of New South Wales, Australia. He is
+a Professor with the School of Computer Science,
+The University of Adelaide. He has established an
+interdisciplinary research centre called Centre for
+Research on Engineering Software Technologies
+(CREST), where he directs the research, edu-
+cation, and engineering activities of more than
+25 researchers and engineers. He also leads a theme on architecture and
+platform for security as a service with the Cyber Security Cooperative
+Research Centre. He has initiated and led several interdisciplinary R&DI
+programs in collaboration with industry/government partners in Australia
+and Europe. He has authored/co-authored more than 280 peer-reviewed
+papers at premier software journals and conferences.
+
+VOLUME 12, 2024

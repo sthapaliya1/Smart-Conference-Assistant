@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ paper['title'] }}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .paper-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 28px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .paper-title {
+            margin: 0 0 20px 0;
+            font-size: 2rem;
+            line-height: 1.3;
+            color: #111827;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .meta-item {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .meta-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #6b7280;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .meta-value {
+            font-size: 1rem;
+            color: #111827;
+            word-wrap: break-word;
+        }
+
+        .section-card {
+            margin-top: 22px;
+            background: #fcfcfd;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .section-title {
+            margin: 0 0 14px 0;
+            font-size: 1.25rem;
+            color: #111827;
+        }
+
+        .abstract-text {
+            margin: 0;
+            line-height: 1.8;
+            color: #374151;
+            white-space: pre-line;
+        }
+
+        .link-box {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid #dbeafe;
+            background: #eff6ff;
+        }
+
+        .link-box strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #1e3a8a;
+        }
+
+        .paper-link {
+            display: inline-block;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .paper-link:hover {
+            background: #1d4ed8;
+        }
+
+        .no-link-box {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .paper-card {
+                padding: 20px;
+            }
+
+            .paper-title {
+                font-size: 1.6rem;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="paper-card">
+            <h1 class="paper-title">{{ paper['title'] }}</h1>
+
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <span class="meta-label">Authors</span>
+                    <div class="meta-value">{{ paper['authors'] }}</div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">Year</span>
+                    <div class="meta-value">{{ paper['year'] }}</div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">Conference</span>
+                    <div class="meta-value">{{ paper['conference_id'] }}</div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">Publisher</span>
+                    <div class="meta-value">{{ paper['publisher'] if paper['publisher'] else 'N/A' }}</div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">Full Abstract</h2>
+                <p class="abstract-text">{{ paper['abstract'] }}</p>
+            </div>
+
+            {% if paper['paper_url'] %}
+                <div class="link-box">
+                    <strong>External Paper Link</strong>
+                    <a href="{{ paper['paper_url'] }}" target="_blank" rel="noopener noreferrer" class="paper-link">
+                        Open Actual Full Paper
+                    </a>
+                </div>
+            {% else %}
+                <div class="no-link-box">
+                    No external paper link available.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

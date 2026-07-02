@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}">
+</head>
+<body>
+
+    <header>
+    <nav id="top" >
+        <a href="#About">Overview</a>
+        <a href="#Features">Features</a>
+        <a href="#Purpose">Purpose</a>
+    </nav>
+</header>
+
+<main>
+    <section class="home-page">
+        <header>
+            Welcome to UCO's Smart Conference Assistant App!
+        </header>
+        <article>
+            <img src="{{ url_for('static', filename='images/old-north.png') }}" alt="Old North">
+        </article>
+    </section>
+
+    <section id="About">
+
+        <article class="background-image">
+            <img src="{{ url_for('static', filename='images/research2.png') }}" alt="Research image">
+        </article>
+        <p>
+            "UCO's Smart Conference Assistant App helps students and researchers to discover the relevant academic papers across multiple conferences. It supports UCO's mission of transformative learning through research, creative and scholarly activities."
+          </p>
+    </section>
+
+    <section id="Features">
+        <article class="feature-card hidden">
+            <h1>Features of the App</h1>
+            <ul>
+                <li>Offers the ability to search and retrieve the research paper for students/researchers.</li>
+                <li>Allows user to enter the information about the paper with different keywords.</li>
+                <li>Optionally, user can apply filters to narrow search for more specific research.</li>
+                <li>Extract the results of the research paper search.</li>
+            </ul>
+        </article>
+    </section>
+
+    <script>
+        const featureCard = document.querySelector('.feature-card');
+        
+        window.addEventListener('scroll', () => {
+            const cardTop = featureCard.getBoundingClientRect().top;
+            const screenHeight = window.innerHeight;
+        
+            if (cardTop < screenHeight - 100) {
+                featureCard.classList.add('show');
+            }
+        });
+        </script>
+           
+
+        <section id="Purpose">
+            <article class="purpose-image">
+                <img src="{{ url_for('static', filename='images/purpose.png') }}" alt="Purpose of research">
+            </article>
+  
+            <article class="purpose-card">
+                <p>
+                    The main motive behind the app is efficient academic exploration by allowing students/researchers to search articles with different keywords, apply relevant filters and retrieve meaningful conference-related results.
+                </p>
+            </article>
+
+        </section>
+    </main>
+
+    <footer class="footer-section">
+        <article class="uco-logo">
+            <img src="{{ url_for('static', filename='images/uco-logo.png') }}" alt="Logo of UCO">
+        </article>
+        <article>
+            
+        </article>
+            <a href="#top" class="footer-btn">Back to Top</a>
+            <a href="{{ url_for('main_page') }}" class="footer-btn">Back to App</a>
+        <article class="copyright-tag">
+            <p><p>&copy; 2026 University of Central Oklahoma</p>
+        </article>
+    </footer>
+
+   
+</body>
+</html>

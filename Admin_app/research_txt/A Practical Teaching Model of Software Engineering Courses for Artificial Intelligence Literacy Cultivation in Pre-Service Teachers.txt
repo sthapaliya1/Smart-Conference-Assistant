@@ -1,0 +1,1073 @@
+--- Page 1 ---
+2025 IEEE International Conference on Software Services Engineering (SSE) | 979-8-3315-6789-7/25/$31.00 ©2025 IEEE | DOI: 10.1109/SSE67621.2025.00034
+
+2025 IEEE International Conference on Software Services Engineering (SSE)
+
+A Practical Teaching Model of Software
+Engineering Courses for Artificial Intelligence
+Literacy Cultivation in Pre-service Teachers
+
+Junna Zhang!?*, Yulin Sun!, Li Duan*", Hui Liu!?, Chunhong Liu!*", Aili Zhang!?, Peiyan Yuan!?
+'School of Computer and Information Engineering, Henan Normal University, Xinxiang, Henan, China
+*Key Laboratory of Artificial Intelligence and Personalized Learning in Education of Henan Province
+3School of Computing and Information Technology, Beijing Jiaotong University, Beijing, China
+E-mail:jnzhang @htu.edu.cn, 2308283034 @stu.htu.edu.cn, duanli@bjtu.edu.cn, liuhui@htu.edu.cn,
+Ich @htu.edu.cn, zal5148@126.com, peiyan@htu.edu.cn
+
+Abstract—This study aims to guide pre-service teachers in
+effectively utilizing Generative Artificial Intelligence (GAI) tools
+to enhance their Artificial Intelligence (AI) literacy. By ana-
+lyzing the impact of GAI on the AI literacy of pre-service
+teachers, this study proposes a “‘teacher-student-machine” triadic
+interactive teaching model based on self-organized learning and
+deep empowerment through GAI. Using an experimental class
+in a software engineering course as a case study, we construct
+an end-to-end experimental environment for the project-driven
+teaching lifecycle, covering requirement analysis, system design,
+development and implementation, as well as software testing
+and maintenance phases. GAI is used to support the completion
+of experimental tasks while fostering pre-service teachers’ AI
+literacy in five core competencies: data literacy, digital com-
+munication and collaboration, critical thinking, computational
+thinking, and ethical literacy. The study demonstrates that this
+model effectively improves the AI literacy of pre-service teachers,
+provides a reference for innovating software engineering practice
+teaching, and offers a useful framework for the application of
+GAT in education.
+
+Index Terms—artificial intelligence literacy, pre-service teach-
+ers, Self-Organization Learning Theory, generative artificial in-
+telligence, software engineering course
+
+I. INTRODUCTION
+
+China’s policy document, The Outline of the Plan for the
+Construction of a Stronger Educational State (2024-2035),
+explicitly advocates for the deepening of AlI-assisted teach-
+ing capabilities and the promotion of AJ-driven educational
+transformation. Teachers’ AI literacy serves as the cornerstone
+of teacher workforce development and educational transfor-
+mation in the AI era [1].Pre-service teachers, as the back-
+bone of future education, must develop strong AI literacy to
+drive educational change. AI literacy is an extension of both
+information literacy and digital literacy [2]. The AI literacy
+of pre-service teachers refers to the comprehensive set of
+qualities reflected in their ability to master and apply AI
+
+Henan Higher Education Teaching Reform Research and Practice Project
+(Degree and Graduate Education) (2023SJGLX266Y); Henan Teacher Edu-
+cation Reform Project (2024-JSJYYB-006); Henan Normal University Un-
+dergraduate Education Teaching Reform Research and Practice Project in
+2024 (Key Project); Henan Undergraduate Colleges and Universities Research
+Teaching Project in 2023 (Teach Gao [ 2023] 388 No. 21 )
+
+knowledge, as well as in their attitudes, ethics, and moral
+values regarding AI. Al-powered learning technologies are
+increasingly being adopted to automate and scaffold learning
+activities [3].The advent of GAI has revolutionized education
+and teaching, making the reasonable and effective use of
+GAI for enhanced learning a critical issue in contemporary
+education. The wisdom-based knowledge production model
+introduced by GAI has redefined the concept of knowledge
+and further propelled the transformation and upgrading of
+educational objectives [4]. This necessitates the establishment
+of a system of AI literacy objectives to meet the demands of
+the new era, placing it at the core of educational reform.
+
+Facing the challenges posed by the intelligent era, China’s
+higher education institutions are actively promoting reforms
+to the teaching system, focusing on optimizing and innovating
+the practical teaching systems for engineering majors, and
+are committed to building a talent cultivation model that
+meets the needs of modern development and aligns with
+contemporary trends [5]. In this context, software engineering,
+as a core course in engineering disciplines, has undergone
+significant transformations and advancements in its teaching
+mode. Higher education instructors should continuously ex-
+plore methods aligned with modern teaching concepts and
+develop a new educational framework with AI literacy as
+the central goal, aiming to cultivate students’ comprehensive
+abilities and qualities. Taking the experimental class of the
+software engineering course as an example, this study proposes
+a “‘teacher-student-machine” triadic interactive teaching model
+based on self-organized learning and deep empowerment
+through GAI, aiming to cultivate the artificial intelligence
+literacy of pre-service teachers through the completion of
+experiments assisted by GAI tools.
+
+II. PROBLEMS IN THE PRACTICAL TEACHING OF
+SOFTWARE ENGINEERING COURSES
+A. Fragmented Project Practices Constrain the Construction
+of Engineering Thinking Systems
+In traditional instructional settings, practical sessions in soft-
+ware engineering courses are often limited to isolated module-
+
+979-8-33 15-6789-7/25/$3 1.00 ©2025 IEEE 211
+DOI 10.1109/SSE67621.2025.00034
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 2 ---
+based exercises (e.g., independent code writing or testing
+tasks), with little emphasis on guiding students through the
+complete development cycle of requirement analysis, design,
+development, maintenance. This fragmented approach prevents
+students from grasping the logical interconnections among
+different stages of software engineering, leading to a disjointed
+understanding of engineering concepts. As a result, students
+develop fragmented knowledge structures and struggle to
+address complex, system-level problems. For instance, when
+requirement analysis and code implementation are taught sep-
+arately, students fail to establish a coherent mapping between
+business needs and technical solutions, which undermines
+their ability to transfer theoretical knowledge into practical
+applications—leading to a common issue of “knowing the
+theory but struggling to implement it.”
+
+B. Lack of Intelligent Practice Environments Limits AI Liter-
+acy Cultivation
+
+Current experimental environments are primarily based on
+traditional tools (e.g., UML modeling software, code editors),
+with limited integration of GAI technologies. Students are
+often required to perform data processing and algorithm op-
+timization manually, which significantly restricts the devel-
+opment of AI literacy. For example, data literacy: Students
+lack the ability to design effective prompts for GAI input,
+resulting in inefficient requirement analysis and weak knowl-
+edge representation. Computational thinking: The absence
+of GAlI-assisted model training and algorithm tuning tools
+limits students to theoretical problem-solving without practical
+optimization. Human—AI collaboration: Traditional classrooms
+focus on teacher-student interaction, neglecting real-world
+scenarios where collaborative problem-solving between hu-
+mans and AI is essential. Recent studies have demonstrated
+that integrating GAI tools into teaching can effectively en-
+hance students’ AI literacy [6]. Therefore, building intelligent
+practice environments and leveraging GAJ-assisted instruction
+are critical for supporting AI literacy development in software
+engineering education.
+
+C. Supply and Demand of Scaled Instruction vs. Individual-
+ized Instruction
+
+In conventional software engineering laboratory settings,
+large class sizes prevent instructors from offering timely and
+personalized guidance to students with diverse learning needs.
+As a result, students often fail to receive prompt feedback,
+leading to reduced engagement and suboptimal learning out-
+comes [7]. For instance: In the requirement analysis phase, stu-
+dents lack access to intelligent tools for generating requirement
+documents, and teachers must guide groups one-by-one, which
+is time-consuming and inefficient. During code debugging,
+students rely on manual error checking, which results in an
+average troubleshooting time exceeding 30 minutes and leaves
+many students unsupported. This “one-size-fits-all” instruc-
+tional model exacerbates learning polarization: students with
+weaker foundations fall behind, while advanced learners lack
+opportunities to engage in higher-order thinking tasks. There
+
+212
+
+is an urgent need to introduce GAI technologies in lab-based
+instruction to provide real-time, individualized feedback and
+effectively support students through the experimental process
+
+[8].
+
+II. THEORETICAL FOUNDATIONS OF PEDAGOGICAL
+REFORM
+
+A. Project-Driven Learning: A Vehicle for Full-Process Prac-
+tice
+
+Project-driven learning is a student-centered teaching mode,
+which combines theory and practice through the design and
+implementation of actual projects to help students consolidate
+what they have learned [9]. With open-source projects as the
+core, students are guided to experience the full cycle of soft-
+ware development and cultivate engineering thinking. Differ-
+ent from the traditional model, this study introduces GAI tools
+(e.g., DeepSeek) to realize technical empowerment. During the
+requirement analysis phase, GAI tools automatically generate
+initial drafts of requirement specifications, thereby enhancing
+documentation efficiency. In the development phase, they rec-
+ommend reusable components based on the existing codebase,
+effectively reducing redundant workload. This dual driving
+force of “authentic projects + GAI tools” establishes a closed
+loop of theory—practice—application.
+
+B. Outcome-Based Education: Anchoring AI Literacy Objec-
+tives
+
+Outcome-Based Education (OBE) is a pedagogical approach
+that emphasizes the competencies students are expected to
+achieve, guiding teaching practices through clearly defined
+learning objectives and measurable outcomes.
+
+Drawing on the principles of OBE, we align our teaching
+objectives with quantifiable AI literacy outcomes (see Table I)
+and establish a three-tiered “goal-task-assessment” framework.
+For example, Data literacy is developed through cue word
+design training aimed at improving the accuracy of GAI input.
+Computational thinking is enhanced by leveraging GAI’s algo-
+rithm optimization suggestions to reduce code time complex-
+ity. Teaching activities are closely aligned with these literacy
+goals. In the system design session, for instance, we assign
+the task “GAJI-generated interface solution — student evaluation
+and optimization,” which directly fosters the development of
+critical thinking.
+
+C. Self-Organized Learning: The Underlying Logic of Hu-
+man-Al Collaboration
+
+Self-organized learning emphasizes learners’ active con-
+struction of knowledge within open environments [6]. In
+this study, we create a “low-intervention, high-autonomy”
+setting using GAI tools. Interaction rules (see TablelII) guide
+students through a five-step process—communication, evalua-
+tion, reflection, inference, and construction—to solve problems
+independently. For example, during code debugging, students
+first describe the error to the GAI, then analyze the feedback
+independently, and finally propose an optimization plan. The
+teacher’s role is redefined: they intervene only in ethical risk
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 3 ---
+areas (e.g., data privacy) and at critical junctures (e.g., system
+architecture review). Most of the human-AI interactions are
+carried out autonomously by the students.
+
+IV. REFORM IDEAS FOR SOFTWARE ENGINEERING
+EXPERIMENTAL TEACHING
+
+Software engineering, a compulsory course for computer
+science and technology teacher training majors at our uni-
+versity, aims to establish a comprehensive training system
+encompassing theoretical foundations, practical empowerment,
+and literacy enhancement. In this study, “students” refers
+to pre-service teachers. Pre-service teachers refer to student
+teachers who are currently undergoing teacher education but
+have not yet entered the teaching profession. The course not
+only enables students to master the theories, methods, and
+technologies of software engineering, but also equips them
+with the skills to systematically analyze and design complex
+real-world problems and to develop software systems by
+selecting appropriate development platforms and frameworks,
+thereby fostering their engineering practice ability. In the
+context of digital transformation, it is crucial for the curricu-
+lum to break free from the traditional teaching frameworks,
+deeply integrate AI literacy cultivation, and cultivate students’
+competencies to thrive in the AI era. This will prepare them to
+become future educators equipped with both engineering and
+AI literacies. Therefore, this paper proposes a reform of the
+software engineering practical component aimed at fostering
+Al literacy (as shown in “Fig. 1”).
+
+A. Formulation of AI Literacy Objectives
+
+Guided by the Outline of the Plan for the Construction of a
+Powerful Education Nation (2024-2035), this study integrates
+the AI literacy framework for pre-service teachers proposed
+by Duan Yushan et al. [1] and the GAI literacy discussed by
+Sun Li hui et al. [10]. It also incorporates the objectives of
+the software engineering course for pre-service teachers at our
+university. Based on this foundation, the study formulates five
+core AI literacy objectives (see Table I).
+
+e Data Literacy: This dimension emphasizes students’ abil-
+ity to work effectively with large-scale digital data. It
+focuses on students’ sensitivity to data patterns and
+their capacity to retrieve relevant information efficiently.
+Operationally, data literacy refers to the ability to design
+effective prompts, highlighting students’ skills in data
+input and knowledge expression when using GAI tools.
+
+e Digital Communication and Collaboration: This dimen-
+sion highlights the ability to interact, reflect, and collab-
+orate through digital tools [11]. It emphasizes students’
+competence in constructing knowledge during human—AI
+interaction. Practically, this refers to their capacity for
+transitioning from basic information exchange to deep
+collaborative engagement in digital environments.
+
+e Critical Thinking: This refers to students’ ability to
+evaluate GAI-generated content, detect logical flaws or
+biases, and iteratively refine outputs. The study defines
+it as the ability to conduct fine-tuning through reflective
+
+213
+
+thinking, enabling students to critically engage with and
+personalize AI responses according to specific tasks.
+
+e Computational Thinking: This dimension focuses on the
+ability to decompose complex problems, apply logic,
+and model solutions algorithmically. In a diverse digital
+society, the ability to solve complex problems and tackle
+unconventional tasks has become a higher-order skill
+that students must master [11]. Operationally, it refers to
+optimizing models by enhancing solution quality through
+abstraction and systematic reasoning.
+
+e Ethical literacy: This refers to the need for students to
+adhere to data privacy rules and ethical principles in the
+process of using GAI [10]. This highlights the importance
+of ethical awareness in AI use. Practically, it refers to
+students’ sense of digital responsibility, including data
+privacy and algorithmic ethics, supporting the cultivation
+of responsible AI usage and digital citizenship.
+
+TABLE I
+AI-LITERACY GOALS FOR SOFTWARE ENGINEERING COURSES
+
+AI Literacy Practice level Operation definition
+
+Data literacy Cue design skills | Data entry and knowledge rep-
+resentation: Ability to write
+structured prompts (e.g., in-
+cluding task type, input re-
+quirements, and expected out-
+put format) to enhance the ac-
+
+curacy of GAI-generated re-
+
+sponses.
+Digital Human-AlI Knowledge construction: Us-
+communication collaboration ing GAI to interact, share,
+and collaboration skills and co-construct knowledge,
+
+hereby enhancing group col-
+laboration.
+
+Critical thinking Fine-tuning train-
+
+ing skills
+
+Solution evaluation and op-
+imization: Ability to iden-
+ify logical flaws in GAI out-
+puts (e.g., code deadlocks)
+and refine results through at
+least two rounds of instruction-
+based fine-tuning.
+
+Computational
+thinking
+
+Model optimiza-
+tion skills
+
+Problem solving and algo-
+rithm optimization: Ability to
+decompose complex problems
+into no more than five subtasks
+and design algorithms using
+GAI to reduce time complexity
+by at least one order of mag-
+nitude.
+
+Ethical literacy Sense of respon-
+
+sibility
+
+Responsibility awareness: Uti-
+lizing GAI safely and respon-
+sibly.
+
+B. A teacher-student-machine Interactive Teaching Model Em-
+powered by Self-Organized Learning and GAI
+
+Under the guidance of the OBE concept, the practical
+aspects of software engineering focus closely on the core
+goal of cultivating AI literacy. By adopting a project-driven
+learning approach and drawing on Self-Organized Learning
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 4 ---
+Outline of the Plan for Building a Stronger Education State (2024-2035)
+
+Data literacy
+
+Digital communication
+and collaboration
+
+guide
+
+Critical thinking
+
+|__| Artificial Intelligence L iteracy
+
+Software Engineering
+Program Objectives for
+Pre - service Teachers
+
+Com putational
+thinking
+
+Ethical literacy
+
+OBE
+
+Generative Artificial Intelligence(GAI) Enabled Engineering Practices Promote
+Students' Artificial Intelligence Literacy
+
+Project-Driven
+Learning
+
+Requirement
+
+analysis System design
+
+supervise
+
+teachers)
+
+assist
+
+Self-Organization
+Learning Theory
+
+Software testing
+and maintenance
+
+Development and
+implementation
+
+Fig. 1. Software Engineering Curriculum Reform Ideas for AI Literacy Training
+
+Theory, we establish an intelligent, self-organizing exper-
+imental environment based on a “teacher-student-machine”
+triadic interaction model, aiming to promote students’ in-
+depth human—AI collaborative practice. The GAI tools are
+integrated throughout four core stages: requirement analysis,
+system design, development and implementation, and testing
+and maintenance. When students encounter challenges, they
+engage with GAI tools for immediate feedback and contextual
+support. Teachers adopt a role of minimal intervention, provid-
+ing metacognitive guidance and promoting learner autonomy
+[6]. During assessment, instructors evaluate the quality and
+depth of student-GAI interactions, while GAI tools can also
+assist with formative and summative assessment tasks. This
+triadic model enables dynamic and reciprocal collaboration,
+allowing students to gradually develop AI literacy through
+continuous practice and reflective engagement.
+
+V. DESIGN OF EXPERIMENTAL TEACHING ACTIVITIES
+
+A. A Phased Empowerment Framework of GAI Tools within
+a Self-Organized Learning Environment
+
+In the experimental classroom, teachers need to continu-
+ously update their educational concepts, strengthen technol-
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+214
+
+ogy application standards, and enhance their literacy-oriented
+instructional design and implementation abilities [8].In this
+context, we designed a GAlI-enabled experimental teaching
+activity aimed at improving pre-service teachers’ AI literacy
+and engineering practice skills. With the rise of open-source
+culture as an undeniable trend [9], this study leverages open-
+source projects as a foundational carrier, integrating them with
+GAI tools to construct a four-phase self-organized experi-
+mental environment (see Fig. 2). DeepSeek was selected as
+the GAI tool to provide targeted support at all instructional
+stages. Each phase corresponds to specific AI literacy goals
+and instructional tasks: (1) Requirement Analysis develops
+data literacy and collaboration as students use DeepSeek to
+draft requirement documents and collaboratively elaborate on
+business details; (2) System Design cultivates critical and com-
+putational thinking by engaging students in DeepSeek-assisted
+architectural planning; (3) Development and Implementation
+enhances coding skills and computational thinking through
+DeepSeek-assisted code generation and reuse; (4) Testing
+and Maintenance reinforces critical thinking and problem-
+solving by using DeepSeek for bug detection and test case
+generation.Ethical literacy, a core dimension of AI literacy,
+
+--- Page 5 ---
+is integrated throughout the entire process by encouraging
+responsible and reflective use of GAI tools.
+
+B. Human-Computer Interaction Rules Supporting the Culti-
+vation of Students’ AI Literacy
+
+Grounded in Self-Organized Learning Theory, which em-
+phasizes stimulating students’ curiosity while maintaining
+minimal teacher intervention, this study supports active knowl-
+edge construction and deeper understanding through practical,
+student-driven exploration [6].Drawing upon the Interaction
+Analysis Model (IAM) [12], a five-element interaction rule
+was developed (as shown in Table II), transforming abstract
+human-AlI collaboration into a concrete, actionable framework
+comprising five steps: communication, evaluation, reflection,
+inference, and construction. For instance, during the devel-
+opment and implementation phase, students articulate coding
+errors to the GAI (communication), compare the tool’s sug-
+gestions with their own understanding (evaluation), question
+underlying logic flaws (reflection), and ultimately synthesize
+solutions to resolve the issue (inference and construction). The
+final two steps involve not only scrutinizing GAI-generated
+content but also incorporating personal insights [13],thus fos-
+tering computational thinking. This interaction rule is em-
+bedded throughout the learning process and aligns with the
+cultivation of key competencies such as digital communication
+and data literacy.
+
+TABLE II
+STUDENTS’ INTERACTION RULES WITH GAIT
+
+Element Description Associated AI
+Literacy
+Communication (1) Communicate and interact with _ Digital
+
+communication
+and collaboration
+
+GAI (2) Present opinions and facts
+
+Evaluation (1) Be sensitive and insightful Data literacy,
+about the value of information (2) critical thinking
+Find common ground or points of
+difference
+
+Reflection (1) Use critical thinking or rational —_ Critical thinking
+thinking (2) Explain, clarify, and
+restate ideas
+
+Inference (1) Integrate existing information Computational
+systems (2) Try to deduce new so- __ thinking
+lutions
+
+Construction (1) Critically analyze based on Computational
+what was discussed (2) Create new __ thinking
+
+knowledge, discover new prob-
+lems, new patterns
+
+VI. EXPERIMENTAL TEACHING IMPLEMENTATION
+PROCESS
+
+A. Learning Prerequisites
+
+e Student Foundation: Students need to have a certain
+programming foundation (e.g., Java, Python, etc.), have
+studied software engineering theories, and be familiar
+with the core content of requirement analysis, system de-
+sign, code specification, testing methodology, and so on.
+
+215
+
+In addition, students should understand common software
+engineering methodologies (e.g., waterfall model, agile
+development, etc.) and tools (e.g., UML modeling tools,
+code management tools, etc.).
+
+e Platform Preparation: Teachers need to create a project
+space on the Edu Coder platform and import open-source
+projects in advance.
+
+e Tool Configuration: Students need to configure the de-
+velopment environment locally or in the cloud and fa-
+miliarize themselves with the basic operations of the Edu
+Coder platform.
+
+B. Learning Process
+
+The learning process is divided into 4 stages as shown in
+
+(1) Requirement Analysis and Project Introduction: The
+teacher releases the project requirements through the Edu
+Coder platform and guides students to form groups, with each
+group limited to 4-6 students. This group size ensures that
+members can effectively complement each other’s strengths
+and collaborate efficiently. Students engage in group discus-
+sions to clarify their roles and responsibilities in the require-
+ments collection process and gather user requirements through
+methods such as interviews, questionnaires, and observations.
+Throughout this process, the teacher analyzes the requirements
+and introduces the project at appropriate times, ensuring
+students understand the project’s scope and objectives. The
+teacher also provides timely guidance, such as offering tips
+and precautions for effective requirements collection. Subse-
+quently, students utilize the DeepSeek tool to conduct require-
+ment analysis and generate a preliminary technical solution.
+The teacher guides students to compare and modify this
+solution in relation to the existing technology stack, ensuring
+alignment with project constraints and goals. Finally, students
+translate the collected requirements into an SRS (Software
+Requirements Specification) document template and enhance
+it by adding relevant use case diagrams.
+
+(2) System Design: According to the requirements docu-
+ment, students use the principle of “high cohesion and low
+coupling” to divide the modules. Students first brainstorm,
+put forward their own ideas for module division, and then
+jointly discuss to determine the final program. Subsequently,
+DeepSeek generates the interface design of the Open API
+specification, and students add details, such as the descrip-
+tion of the input and output parameters of the interface
+and the exception handling mechanism. When transforming
+module functions into program flowcharts, students first draw
+the initial draft independently, and then improve it through
+team discussions and the auxiliary suggestions provided by
+DeepSeek. This collaborative and iterative approach ensures
+that students not only understand the theoretical aspects of sys-
+tem design but also gain practical experience in implementing
+these concepts effectively.
+
+(3) Development and Implementation: Students utilize open-
+source components (e.g., GitHub repositories) on the ”Edu
+Coder” platform and establish coding standards, including
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 6 ---
+Requirement acquisition: collect user interview recordings/
+questionnaires, input into Deep seek for semantic Analysis.
+
+Requirement analysis: input the original requirements, Deep
+seek generates a preliminary technology implementation
+solution, students compare the solution to the existing
+technology stack and modify i
+
+Requirements Documentation: Use Deep seek to convert
+requirements descriptions into SRS document templates,
+students then add use case diagrams, etc. based on the SRS.
+
+Requirements Validation: Submit requirements document to
+Deep seek and ask to validate logical consistency.
+
+Software Testing and Maintenance
+
+Al Literacy Goals
+Critical thinking
+
+Core tasks
+
+Finding and fixing bugs
+
+Computational thinking
+
+System testing: Verify the functional and non-functional
+requirements of the entire system, students enter the
+requirements document, Deep seek generates 70% of the use
+cases, students need to manually add 30% of the boundary
+
+scenarios.
+
+Integration testing: Verify interactions between
+multiple modules or services to ensure correct
+interfaces and data flow.
+
+Students enter exception logs, DeepSeek analyzes
+system exceptions in real time, and students follow
+prompts to quickly locate and resolve problems.
+
+Requirement analysis —————— — Ethical literacy -_-_-____ System design F —-—-—-—---—-—-— 7
+~------2225-----5------------------+-----+--------- |
+AI Literacy Goals Core tasks Al Literacy Goals ____Core tasks
+Data Literacy Gathering user requirements Critical thinking Bud oe architecture
+Digital communication and and writing requirement Computational thinking ang mo 1 € interaction
+collaboration specifications cee
+
+Overall design: Deep seek generates module division
+suggestions based on the requirements document to complete
+the initial design, and students refine the design based on
+
+“high cohesion and low coupling” and heuristic rules.
+
+Interface design: Students describe the interface functional
+and Deep seek generates a standard interface design based on
+the OpenAI specification.
+
+Detailed design: students enter functional descriptions and
+use Deep seek to translate module functions into program
+flowcharts.
+
+Database design: students input the functional module
+diagram, Deep seek outputs the ER diagram, students
+need to add the index optimization scheme.
+
+Critical thinking
+Computational thinking
+
+Translate designs into
+executable code
+
+Code reuse: Students can reuse open source components
+(e.g. GitHub repositories) in their coding, and can modify
+documentation/interfaces to fit the project with the help of
+Deep seek.
+
+Code Fix: Provide defective code snippets (e.g. unhandled
+exceptions) and students use Deep seek to analyze the
+cause of the error and propose a fix.
+
+Fig. 2. Designing Al-based engineering practice activities to enhance students’ AI literacy
+
+unified code indentation formats and naming conventions.
+During the coding process, students can reuse existing code
+segments efficiently. Additionally, students leverage DeepSeek
+to adapt documentation and interfaces to align with project re-
+quirements, ensuring consistency and functionality. When stu-
+dents encounter defective code fragments, such as unhandled
+exceptions, they submit these issues to DeepSeek. Teachers
+guide students to first analyze the potential causes of errors
+independently and then propose solutions by incorporating
+DeepSeek’s analysis results. Teachers conduct regular code
+reviews to evaluate the quality of students’ code and provide
+constructive feedback, ensuring continuous improvement in
+coding practices.
+
+(4) Testing and Maintenance: Students provide the require-
+
+216
+
+ment document, and DeepSeek generates 70% of the use
+cases based on these requirements. Teachers guide students to
+consider boundary scenarios, and the group divides the work
+to supplement the remaining 30% by identifying boundary
+scenarios use cases. This comprehensive approach ensures
+thorough testing coverage. Students verify inter-module inter-
+actions to ensure correct interface and data flow, a critical step
+in maintaining system integrity and functionality. When issues
+arise, students input exception logs for analysis, and DeepSeek
+analyzes system exceptions in real-time. Students can then
+quickly locate and solve problems according to the prompts
+provided, ensuring efficient and effective system maintenance.
+This process not only enhances students’ troubleshooting
+abilities but also reinforces their understanding of system
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 7 ---
+robustness and reliability.
+
+C. Learning Outcomes
+
+(1) Improvement of Technical Skills: Through project-based
+practice, students significantly improve code readability, adopt
+standardized naming conventions, and develop clearer logic
+structures. Debugging becomes more efficient, with faster error
+detection and resolution. They also gain proficiency in the full
+development process—from requirement analysis and system
+design to implementation, testing, and maintenance.
+
+(2) Enhanced AI Literacy: Students improve data accuracy
+using tools like DeepSeek for requirement analysis. Their crit-
+ical thinking deepens in evaluating and optimizing solutions,
+while computational thinking is applied more effectively in
+module design and algorithm optimization, with better control
+over time and space complexity. In summary, this teaching
+approach enables students to systematically apply AI tools,
+strengthens their engineering practice skills and AI literacy,
+and better prepares them for future academic and professional
+pursuits.
+
+VII. TEACHING EFFECTIVENESS
+
+A. Satisfaction Survey
+
+With the help of GAI and other intelligent technologies,
+the new teaching mode is implemented in the software engi-
+neering experimental classroom of undergraduates majoring
+in computer science and technology in our university, and
+the students’ satisfaction with the reformed teaching mode
+is grasped through a questionnaire survey, which contains
+the following parts: (1) Satisfaction with the practical link:
+to assess the assisting effect of the GAI tools in each ex-
+perimental link. (2) AI literacy enhancement: to understand
+the effect of the GAI-assisted practical teaching mode on the
+enhancement of AI literacy. (3) Teacher Guidance and Overall
+Evaluation: to assess the effectiveness of teacher guidance and
+overall teaching mode. (4) Open-ended questions: to collect
+suggestions and opinions. The questionnaire was distributed
+to 86 undergraduate computer science students as shown in
+Table II].From the data in the table, most of the students
+were satisfied with the timeliness of the lab instruction of
+the GAI tools, and the percentage of those who thought
+they could get timely support during the lab process was
+as high as 90.%. In addition, more than 70%-80% of the
+students believed that data literacy, collaborative skills, critical
+thinking, computational thinking, and ethical literacy were
+significantly improved with the assistance of the GAT tools.
+Student satisfaction with faculty instruction was also higher at
+85%.
+
+In summary, the data fully indicate that the teaching model
+is effective in cultivating students’ AI literacy, which is
+recognized by students and has a good teaching effect. At
+the same time, the study actively collects students’ feedback
+and continuously optimizes the teaching mode, with a view to
+further improving the teaching effect.
+
+217
+
+TABLE III
+CLASSROOM SATISFACTION SURVEY OF NEW TEACHING MODELS
+TOWARD AI LITERACY DEVELOPMENT
+
+Survey questions Selectable Number Ratio
+(person) (%)
+Q: Timely access to experimental Timely 78 90.7
+guidance provided by the GAT tool Moderate 8 9.3
+during each experimental session? .
+Untimely 0 0
+Significant lift 65 75.58
+Whether data lit is ted
+on the ‘id of GAI tons? Promote! Limited improvement 20 23.26
+No improvement 1 1.16
+Q:Whether digital communication and Significant lift 67 7791
+collaboration skills are facilitated with — Limited improvement 18 20.93
+the aid of GAI tools? :
+No improvement 1 1.16
+Significant lift 63 73.26
+Q:Whether critical thinking is ee
+promoted with the aid of GAI tools? Limited improvement 22 25.58
+No improvement 1 1.16
+Significant lift 65 75.58
+Q:Whether computational thinking is . . 6
+facilitated with the aid of GAI tools? Limited improvement 20 23.2
+No improvement 1 1.16
+Significant lift 64 74.42
+Q:Whether ethical literacy is ee
+promoted with the aid of GAI tools? Limited improvement 20 23.26
+No improvement 2 2.33
+Significant lift 73 84.88
+
+Q:How satisfied are you with faculty
+guidance and support in practicum
+instruction?
+
+13.95
+1.16
+
+Limited improvement
+
+No improvement 1
+
+B. Examining the Effect of Cultivating AI Literacy
+
+To test the development of AI literacy, 10 students were
+randomly selected from the class and asked to use the GAI
+tools to solve the “Eight Queens” problem. By analyzing the
+text of the interactions between the students and the GAI tools,
+the study aims to assess the students’ AI literacy in three areas:
+knowledge construction, computational thinking, and critical
+thinking.
+
+The text analysis showed that the 10 students demonstrated
+strong knowledge representation in their communication in-
+teractions and actively constructed knowledge to solve prob-
+lems efficiently. During the problem-solving process, students
+generally demonstrated critical thinking and computational
+thinking(see Table IV ).For example, students raised questions
+about recursive call termination conditions, code error check-
+ing, and algorithm optimization during interaction, demon-
+strating in-depth thinking about algorithmic logic and concern
+for performance. In addition, students explored the context,
+constraints, and applicability of the backtracking algorithm
+for the Eight Queens problem, demonstrating the ability to
+construct knowledge and disassemble problems.
+
+Research data showed that students optimized the initial
+solution at least once during the problem-solving process.
+In addition, students proposed an average of 2-3 suggestions
+for improvement per person in the interaction text regarding
+algorithm performance, code structure, or problem disassem-
+bly methods. Thus, after experiencing a new instructional
+model focused on AI literacy development, the students could
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
+
+--- Page 8 ---
+effectively utilize critical thinking, computational thinking,
+and knowledge construction when using GAI to assist in
+problem-solving.
+
+TABLE IV
+AI LITERACY EMBODIED IN STUDENT PROBLEM SOLVING
+
+Students’ Interactive Text with GAI Embodied AI Literacy
+
+Q: Must a recursive call have a termination
+condition? Is there a convention that must
+be followed when using recursive calls?
+
+Critical thinking
+
+Q: Is there an error in the code, is the value
+of found initialized?
+
+Critical thinking
+
+Q: Is it possible to optimize the time and
+space complexity of the above code?
+
+Critical thinking
+
+Q: Why are backtracking algorithms used
+more often for the Eight Queens problem?
+Can other types of algorithms solve the
+Eight Queens problem?
+
+Computational thinking
+
+Q: How do you handle the boundary condi-
+tions of the board in your algorithm?
+
+Computational thinking
+
+Q: What is the design idea of using recur-
+sive algorithms to solve this problem?
+
+Computational thinking
+
+Q: Can you explain in detail the background
+and constraints of the Eight Queens issue?
+
+Knowledge construction
+
+VIII. CONCLUSION AND FUTURE DIRECTIONS
+A. Summary of Findings
+
+This study proposes a triadic interactive teaching model that
+integrates self-organized learning with GAI-based deep em-
+powerment, marking a shift from traditional project-driven ap-
+proaches. By positioning GAI as an active learning agent, the
+model fosters authentic inquiry, critical evaluation, and knowl-
+edge construction—addressing passive learning patterns com-
+mon in conventional pedagogy. Anchored in Self-Organized
+Learning Theory, the model establishes a five-dimensional in-
+teraction framework—Communication, Evaluation, Reflection,
+Inference, and Construction—and leverages GAI as cognitive
+scaffolding to support student autonomy. It also embeds AI
+literacy into engineering education by aligning intelligent tools
+with key competencies like data literacy, critical thinking, and
+ethics.
+
+Theoretically, the study broadens the application of self-
+organized learning by showing GAI’s potential as a driver
+of autonomous knowledge construction. It also offers a ped-
+agogical framework that integrates tools, literacy goals, and
+instructional processes—addressing gaps in AJI-in-education
+research. Practically, it provides a replicable method for in-
+corporating GAI in engineering instruction, with empirical
+evidence (n=86) demonstrating improved AI literacy.
+
+B. Limitations and Future Work
+
+This study is limited by its sample—computer science pre-
+service teachers from a single institution—and its use of a
+single GAI tool (DeepSeek) without a control group. Future
+work should include diverse disciplines, compare multiple
+
+218
+
+GAI platforms (e.g., ChatGPT), and adopt control groups
+and validated assessment tools to enhance generalizability
+and statistical rigor.Overall, this research provides a theo-
+retically grounded and empirically supported model that not
+only enhances students’ technological engagement but also
+offers a forward-looking pathway for cultivating AI literacy
+in engineering education and beyond.
+
+REFERENCES
+
+[1] Y. S. Duan and X. X. Lu, “Developing Artificial Intelligence Literacy in
+Pre-Service Geography Teachers: Pathway Exploration Under China’s
+Education Power Construction Plan Outline (2024-2035)—A Case
+Study Based on the Geography Education Major at East China Normal
+University,’ Geography Teaching, vol. 2025, no. 6, pp. 4-8, 2025.
+
+B. C. Zhong, X. F. Liu, and M. H. Yang, “What is Artificial Intelligence
+(AI) Competency: Essence, Composition and Evaluation Systems,”
+Journal of East China Normal University (Educational Sciences Edition),
+vol. 42, no. 1, pp. 71-84, 2024.
+
+A. Darvishi, H. Khosravi, S. Sadiq, D. Ga~ sevi’c, and G. Siemens,
+“Impact of AI assistance on student agency,’ Computers & Education,
+vol. 2024, pp. 210104967-, 2024.
+
+H. S. Song and M. Lin, “The Transformation of Teachers’ Work in
+the Era of ChatGPT/AIGC: Opportunities, Challenges, and Responses,”
+Journal of East China Normal University (Educational Sciences Edi-
+tion), vol. 41, no. 7, pp. 78-90, 2023. doi: 10.16382/j.cnki.1000-
+5560.2023.07.008.
+
+S. Wang and H. L. Mo, “Teaching Reform Practices of Software
+Engineering Courses under the Background of New Engineering,”
+Higher Education Journal, vol. 11, no. 4, pp. 129-133, 2025. doi:
+10.19980/j.CN23-1593/G4.2025.04.030.
+
+S. Zhu, J. Y. Li, X. L. Kuang, S. Zhu, and J. Bai, “How generative arti-
+ficial intelligence empowers the cultivation of students’ digital literacy:
+An empirical study based on information technology courses,’ China
+Educational Technology, vol. 2025, no. 2, pp. 75-83, 2025.
+
+C.H. Liu, Z. L. Zhang, W.F. Li, C. P. Zhang, and D. Liu, “Research
+on information literacy evaluation framework and its indicator interac-
+tion relationship,’ Computer Science and Educational Informatization,
+Singapore, Aug. 2023, pp. 192-206.
+
+C. H. Liu, Z. Z. Zhang, S. X. Hong, and P. Y. Yuan, “Practical Teaching
+Mode of Computer Network Courses to Improve Digital Literacy Based
+on Large Models,’ Computer Education, vol. 2024, no. 3, pp. 85-90,
+2024. doi: 10.16512/j.cnki.jsjjy.2024.03.035.
+
+Q. G. Jin, X. J. Fan, J. B. Zheng, Y. Li, C. Y. Ma, and B. Yan,
+“Software engineering course reform under the ’three prominences, three
+integrations’ model,” Computer Education, vol. 2025, no. 3, pp. 211-216,
+2025. doi: 10.16512/j.cnki.jsjjy.2025.03.005.
+
+L. H. Sun and L. Zhou, ”Generative artificial intelligence lit-
+eracy: concept evolution, framework construction, and improve-
+ment paths,’ Modern Distance Education, pp. 1-18, 2025. doi:
+10.13927/j.cnki.yuan.20250319.001.
+
+B. C. Liu and X. X. Yi, “International experience and local sug-
+gestions on the framework of students’ digital literacy,’ China
+Distance Education, vol. 2024, no. 10, pp. 36-45, 2024. doi:
+10.13541/j.cnki.chinade.2024.10.001.
+
+C. N. Gunawardena, C. A. Lowe, and T. Anderson, “Analysis of a global
+online debate and the development of an interaction analysis model for
+examining social construction of knowledge in computer conferencing,”
+Journal of Educational Computing Research, vol. 17, no. 4, pp. 397-431,
+1997. doi: 10.2190/7MQV-X9UJ-C7.
+
+L. Meilu, L. Z. Jun, and B. Christine, “Investigating students’ cognitive
+processes in generative Al-assisted digital multimodal composing and
+traditional writing,’ Computers & Education, vol. 2024, pp. 211104977-
+,2024,
+
+[2]
+
+[3]
+
+[4]
+
+[5]
+
+[6]
+
+[7]
+
+[8]
+
+[9]
+
+[10]
+
+(11)
+
+[12]
+
+(13)
+
+Authorized licensed use limited to: University of Central Oklahoma Chambers Library. Downloaded on April 16,2026 at 08:05:27 UTC from IEEE Xplore. Restrictions apply.
