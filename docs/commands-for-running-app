@@ -1,0 +1,62 @@
+# Running the app locally (without Docker):
+
+cd Admin_app
+python -m venv venv
+
+On macOS :  source venv/bin/activate
+On windows: venv\Scripts\activate
+
+Then : 
+pip install -r requirements.txt 
+python admin-app.py
+
+
+# Running the docker:
+
+docker compose up --Build
+
+Checking containers:
+   docker ps
+
+Rebuilding:
+  docker compose up --build --no-cache
+
+
+# AWS deployment:
+
+SSH:
+
+ssh -i "smart-conference-key.pem" ubuntu@<public-ip>
+
+Update ubuntu:
+   sudo apt upgrade
+   sudo apt upgrade -y
+
+
+Installing git:
+  sudo apt install git -y
+
+Installing docker:
+curl -fsSL https://get.docker.com -o get.docker.sh
+sudo sh get-docker.sh
+
+Adding the docker permissions:
+ sudo usermod -aG docker ubuntu
+
+
+Clone  the repo:
+  git clone https://github.com/sthapaliya1/Smart-Conference-Assistant.git
+  cd SE-project/Admin_app
+
+
+Build containers:
+  docker compose up --build -d
+
+Check containers:
+   docker ps
+
+Pull the qwen model:
+   docker exec -it admin_app-ollama-1 ollama pull qwen3:1.7b
+
+Access the app:
+   http://<EC2-Public-IP-address>:5000
